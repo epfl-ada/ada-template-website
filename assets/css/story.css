@@ -2,8 +2,8 @@
    Less is more — data story styles
    ========================================================= */
 :root {
-  --bg: #070b16;
-  --bg-2: #0c1222;
+  --bg: #08141a;
+  --bg-2: #0c1c23;
   --surface: rgba(255, 255, 255, 0.035);
   --surface-2: rgba(255, 255, 255, 0.06);
   --border: rgba(255, 255, 255, 0.09);
@@ -234,4 +234,66 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 8px 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+/* =========================================================
+   3D world (scene3d.js) — active when <html class="has-3d">
+   ========================================================= */
+#world, #labels3d { display: none; }
+.has-3d #world { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; transition: none; }
+.has-3d #labels3d { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+.has-3d .hero, .has-3d .chapter, .has-3d .outro { position: relative; z-index: 1; }
+.has-3d #hero-canvas, .has-3d #blood-canvas, .has-3d #blood-svg, .has-3d #stage-cite { display: none; }
+
+/* hero: text on the left, virus on the right */
+.has-3d .hero::after { background: linear-gradient(90deg, rgba(8,20,26,.82) 0%, rgba(8,20,26,.45) 40%, rgba(8,20,26,0) 70%), linear-gradient(180deg, rgba(8,20,26,0) 70%, rgba(8,20,26,.6) 100%); }
+.has-3d .hero { place-items: center start; padding: 0 max(32px, 6vw); }
+.has-3d .hero__inner { text-align: left; max-width: 640px; }
+.has-3d .hero__lead { margin-left: 0; color: #c9d6dc; }
+.has-3d .hero__title { font-size: clamp(56px, 10vw, 128px); text-shadow: 0 6px 40px rgba(0,0,0,.35); }
+.has-3d .hero__title em { background: linear-gradient(100deg, #f58a93 10%, #c4a6f5 90%); -webkit-background-clip: text; background-clip: text; }
+.has-3d .eyebrow { color: #c4a6f5; }
+
+/* glass cards over the scene */
+.has-3d .step > p { background: rgba(8, 20, 26, .62); border-color: rgba(255,255,255,.12); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+.has-3d .card { background: rgba(10, 24, 30, .72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.has-3d .outro { background: linear-gradient(180deg, rgba(8,20,26,0) 0%, rgba(8,20,26,.85) 25%, var(--bg-2) 100%); }
+.has-3d .chapnav { background: rgba(8, 20, 26, .7); }
+.has-3d .scrolly__stage { pointer-events: none; }
+.has-3d .scrolly__stage .legend { pointer-events: none; }
+
+/* labels projected from 3D positions */
+.l3d {
+  position: absolute; left: 0; top: 0; white-space: nowrap; pointer-events: none;
+  font-family: var(--mono-font); font-size: 12px; font-weight: 600; color: var(--c, #fff);
+  padding: 3px 9px; border-radius: 999px; background: rgba(8, 20, 26, .78);
+  border: 1px solid color-mix(in srgb, var(--c, #fff) 45%, transparent);
+  opacity: 0; transition: opacity .35s ease; will-change: transform;
+}
+.l3d.is-on { opacity: 1; pointer-events: auto; }
+.l3d--marker, .l3d--free { cursor: help; }
+.l3d--callout { color: #fff; font-family: var(--font); font-weight: 500; border-color: rgba(255,255,255,.3); margin-top: -10px; }
+.tooltip--3d { position: fixed; z-index: 3; }
+
+/* CITE-seq barcode count chart (step 4) */
+.chart3d {
+  position: absolute; left: 4%; right: 4%; bottom: 3%; padding: 16px 18px 12px; border-radius: 14px;
+  background: rgba(8, 20, 26, .82); border: 1px solid var(--border); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  opacity: 0; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease;
+}
+.chart3d.is-visible { opacity: 1; transform: none; }
+.chart3d__head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; margin-bottom: 10px; }
+.chart3d__head span { color: var(--text-3); font-size: 12px; }
+.chart3d__bars { display: grid; grid-template-columns: repeat(12, 1fr); gap: 6px; align-items: end; height: 120px; }
+.chart3d__col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 6px; min-width: 0; }
+.chart3d__col i { display: block; width: 100%; height: 0; border-radius: 3px 3px 0 0; background: var(--c); transition: height .7s cubic-bezier(.2,.8,.2,1) var(--d); }
+.chart3d.is-visible .chart3d__col i { height: calc(var(--h) * 90px + 2px); }
+.chart3d__col span { font-family: var(--mono-font); font-size: 9.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+@media (max-width: 900px) {
+  .has-3d .hero { place-items: center; }
+  .has-3d .hero__inner { text-align: center; }
+  .has-3d .hero__lead { margin: 0 auto 48px; }
+  .has-3d .hero::after { background: radial-gradient(ellipse at center, rgba(8,20,26,.55) 0%, rgba(8,20,26,.8) 100%); }
+  .chart3d { bottom: auto; top: 2%; }
 }

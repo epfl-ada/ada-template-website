@@ -10,10 +10,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}">
+    <script>
+      // Enable the 3D world only when WebGL is available; otherwise the 2D graphics are used.
+      (function () {
+        try {
+          var c = document.createElement('canvas');
+          if (c.getContext('webgl2') || c.getContext('webgl')) document.documentElement.classList.add('has-3d');
+        } catch (e) {}
+      })();
+    </script>
+    <script type="importmap">
+      { "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+    </script>
   </head>
   <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div id="labels3d"></div>
     {{ content }}
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
     <script src="{{ '/assets/js/story.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/scene3d.js' | relative_url }}"></script>
   </body>
 </html>

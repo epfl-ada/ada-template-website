@@ -94,6 +94,7 @@
           current = i;
           steps.forEach((s) => s.classList.toggle('is-active', s === e.target));
           handlers[chapter] && handlers[chapter](i);
+          document.dispatchEvent(new CustomEvent('story:step', { detail: { chapter, step: i } }));
         });
       }, { rootMargin: '-48% 0px -48% 0px' });
       steps.forEach((s) => io.observe(s));
@@ -827,11 +828,12 @@
 
   // ---------- boot ----------
   function boot() {
+    // With WebGL, the hero, blood and CITE-seq visuals are drawn by scene3d.js instead.
+    const use3D = document.documentElement.classList.contains('has-3d');
     initNav();
-    initHero();
+    if (!use3D) initHero();
     initPatient();
-    initBlood();
-    initCite();
+    if (!use3D) { initBlood(); initCite(); }
     initData();
     initCompress();
     initFlow();
