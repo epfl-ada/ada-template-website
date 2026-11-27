@@ -253,7 +253,8 @@
           g.append('path').attr('class', 'ecg').attr('d', d3.line().curve(d3.curveMonotoneX)(pts));
         }
         if (step === 4) {
-          drawTube(g, 520, 300, 1.2);
+          // in 3D mode the tube is rendered by scene3d.js at this exact spot, so we can zoom into it
+          if (!document.documentElement.classList.contains('has-3d')) drawTube(g, 520, 300, 1.2);
           g.append('path').attr('d', 'M370,300 C410,280 430,280 470,296').attr('fill', 'none').attr('stroke', C.text3).attr('stroke-width', 1.5).attr('stroke-dasharray', '4 5');
         }
       });

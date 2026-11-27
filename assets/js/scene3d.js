@@ -319,10 +319,15 @@ function main() {
     };
     const inner = TUBE.r - 0.1;
     const layer = (y0, y1, mat) => { const g = new THREE.CylinderGeometry(inner, inner, y1 - y0, 64); g.translate(0, (y0 + y1) / 2, 0); return new THREE.Mesh(g, mat); };
-    tube.add(new THREE.Mesh(lathe(inner, TUBE.bottom + 0.1, TUBE.rbcTop),
-      new THREE.MeshPhysicalMaterial({ color: '#6e0b16', roughness: 0.32, clearcoat: 0.6, sheen: 0.6, sheenColor: new THREE.Color('#ff6b6b') })));
-    tube.add(layer(TUBE.rbcTop, TUBE.buffyTop, new THREE.MeshPhysicalMaterial({ color: '#f1ebdd', roughness: 0.7, sheen: 1, sheenColor: new THREE.Color('#ffffff') })));
-    tube.add(layer(TUBE.buffyTop, TUBE.plasmaTop, new THREE.MeshPhysicalMaterial({ color: '#e0a521', roughness: 0.2, transparent: true, opacity: 0.85, clearcoat: 0.4 })));
+    // red-cell column, built bottom-anchored at y=0 and full height (whole blood); scaled down as it "centrifuges"
+    const rbcFull = TUBE.plasmaTop - (TUBE.bottom + 0.1);
+    const rbcCol = new THREE.Mesh(lathe(inner, 0, rbcFull),
+      new THREE.MeshPhysicalMaterial({ color: '#6e0b16', roughness: 0.32, clearcoat: 0.6, sheen: 0.6, sheenColor: new THREE.Color('#ff6b6b') }));
+    rbcCol.position.y = TUBE.bottom + 0.1; tube.add(rbcCol);
+    const buffy = layer(TUBE.rbcTop, TUBE.buffyTop, new THREE.MeshPhysicalMaterial({ color: '#f1ebdd', roughness: 0.7, sheen: 1, sheenColor: new THREE.Color('#ffffff') }));
+    const plasma = layer(TUBE.buffyTop, TUBE.plasmaTop, new THREE.MeshPhysicalMaterial({ color: '#e0a521', roughness: 0.2, transparent: true, opacity: 0.85, clearcoat: 0.4 }));
+    plasma.scale.set(0.985, 1, 0.985); tube.add(buffy, plasma);
+    tube.userData = { rbcCol, rbcFull, buffy, plasma };
     const glass = new THREE.Mesh(lathe(TUBE.r, TUBE.bottom, TUBE.top),
       new THREE.MeshPhysicalMaterial({ color: '#e6f3f7', roughness: 0.06, transparent: true, opacity: 0.12, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }));
     glass.renderOrder = 2; tube.add(glass);
@@ -515,7 +520,21 @@ function main() {
   function keyframe() {
     switch (current) {
       case 'hero': return kf(new V3(0, 0.5, 22), HZ, 0.0009, 1, 'hero');
-      case 'patient': return kf(new V3(16, 2, 26), new V3(9.5, 0, 0), 0.0016, 0.32, 'none');
+      case 'patient': {
+        if (steps.patient >= 4 && patientSvg) {
+          // 2D tube: centred at (520, 292) in the 800×600 viewBox, 252 units tall
+          const m = patientSvg.getScreenCTM();
+          if (m && m.d > 0) {
+            const px = m.a * 520 + m.e, py = m.d * 292 + m.f, hPx = m.d * 252;
+            const worldH = TUBE.top + 1.35 - TUBE.bottom, mid = (TUBE.top + 1.35 + TUBE.bottom) / 2;
+            const d = (worldH * innerHeight) / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * hPx);
+            const tgt = TP.clone().add(new V3(0, mid, 0));
+            return Object.assign(kf(tgt.clone().add(new V3(0, 0, d)), tgt, 0.0004, 1, 'point'),
+              { sx: px - innerWidth / 2, sy: py - innerHeight / 2, exact: true, noFog: true, still: true });
+          }
+        }
+        return kf(new V3(16, 2, 26), new V3(9.5, 0, 0), 0.0016, 0.32, 'none');
+      }
       case 'blood': {
         const s = steps.blood;
         if (s >= 4) return kf(BZ.clone().add(new V3(0, 0.25, 4.9)), BZ, 0.0015, 1, 'stage');
@@ -540,6 +559,7 @@ function main() {
       default: return kf(new V3(-12, 4, 30), HZ, 0.0018, 0.26, 'none');
     }
   }
+  const patientSvg = document.getElementById('stage-patient');
   const stageFor = { blood: document.querySelector('#ch-blood .scrolly__stage'), citeseq: citeStage };
 
   // ---------------------------------------------------------
@@ -547,7 +567,7 @@ function main() {
   // ---------------------------------------------------------
   const camPos = camera.position.clone(), camTgt = new V3(), shift = new V2();
   let aperture = 0.0011, opacity = 1, mx = 0, my = 0;
-  let rbcGone = 0, colorMix = 0, speckIn = 0;
+  let rbcGone = 0, colorMix = 0, speckIn = 0, sep = 0;
   addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
 
   function resize() {
@@ -570,10 +590,11 @@ function main() {
     const kc = reduceMotion ? 50 : K.tight ? 6 : 2.1;
     // portrait screens: back the camera off so the subject still fits horizontally
     const aspect = innerWidth / innerHeight;
-    if (aspect < 1) K.pos = K.tgt.clone().add(K.pos.clone().sub(K.tgt).multiplyScalar(clamp(1.15 / aspect, 1, 2.1)));
+    if (aspect < 1 && !K.exact) K.pos = K.tgt.clone().add(K.pos.clone().sub(K.tgt).multiplyScalar(clamp(1.15 / aspect, 1, 2.1)));
     camPos.lerp(K.pos, 1 - Math.exp(-kc * dt));
     camTgt.lerp(K.tgt, 1 - Math.exp(-kc * 1.2 * dt));
-    camera.position.copy(camPos).add(new V3(Math.sin(t * 0.13) * 0.35 + mx * 1.1, Math.cos(t * 0.11) * 0.25 - my * 0.7, 0));
+    const wob = K.still ? 0.15 : 1;
+    camera.position.copy(camPos).add(new V3((Math.sin(t * 0.13) * 0.35 + mx * 1.1) * wob, (Math.cos(t * 0.11) * 0.25 - my * 0.7) * wob, 0));
     camera.lookAt(camTgt);
     aperture = damp(aperture, K.ap, 2, dt);
     opacity = damp(opacity, K.op, reduceMotion ? 50 : 3, dt);
@@ -581,7 +602,8 @@ function main() {
 
     // keep the subject centred on the sticky stage (desktop: right column; mobile: top band)
     let sx = 0, sy = 0;
-    if (K.shift === 'hero') { if (innerWidth > 900) sx = innerWidth * 0.2; else sy = -innerHeight * 0.12; }
+    if (K.shift === 'point') { sx = K.sx; sy = K.sy; }
+    else if (K.shift === 'hero') { if (innerWidth > 900) sx = innerWidth * 0.2; else sy = -innerHeight * 0.12; }
     else if (K.shift === 'stage' && stageFor[current]) {
       const b = stageFor[current].getBoundingClientRect();
       sx = b.left + b.width / 2 - innerWidth / 2; sy = b.top + b.height / 2 - innerHeight / 2;
@@ -593,14 +615,22 @@ function main() {
     bokeh.uniforms.aperture.value = aperture;
 
     // zone culling
-    heroZone.visible = camera.position.distanceTo(HZ) < 110;
+    heroZone.visible = camera.position.distanceTo(HZ) < 110 && !(current === 'patient' && steps.patient >= 4);
     const T = K.T ?? 1;   // dive progress (1 outside the tube phase)
-    bloodZone.visible = camera.position.distanceTo(BZ) < 110 && (T >= 0.5 || steps.blood >= 2 || current !== 'blood');
-    tube.visible = current === 'blood' && T < 0.56 && steps.blood <= 1;
+    const tubeShot = current === 'patient' && steps.patient >= 4;
+    bloodZone.visible = camera.position.distanceTo(BZ) < 110 && !tubeShot && (current !== 'blood' || T >= 0.5 || steps.blood >= 2);
+    tube.visible = tubeShot || (current === 'blood' && T < 0.56 && steps.blood <= 1);
+    // centrifuge: whole blood in chapter 01, separated layers once chapter 02 starts
+    sep = damp(sep, current === 'blood' ? 1 : 0, reduceMotion ? 50 : 1.6, dt);
+    {
+      const u = tube.userData, top = THREE.MathUtils.lerp(TUBE.plasmaTop, TUBE.rbcTop, sep);
+      u.rbcCol.scale.y = Math.max(0.01, (top - (TUBE.bottom + 0.1)) / u.rbcFull);
+      u.buffy.visible = sep > 0.85;
+    }
     const veilA = clamp((T - 0.38) / 0.1, 0, 1) * (1 - clamp((T - 0.6) / 0.3, 0, 1));
     veil.style.opacity = (veilA * 0.92).toFixed(3);
     const emerge = current === 'blood' && T > 0.4 && T < 1 ? clamp((T - 0.55) / 0.45, 0, 1) : 1;
-    scene.fog.far = 8 + 74 * emerge; scene.fog.near = 24 * emerge;
+    scene.fog.far = K.noFog ? 400 : 8 + 74 * emerge; scene.fog.near = K.noFog ? 300 : 24 * emerge;
     scene.fog.color.copy(FOG).lerp(PLASMA, 1 - emerge);
     tubeLabels.forEach((L) => (L.on = current === 'blood' && T < 0.18 && steps.blood <= 1));
     citeZone.visible = camera.position.distanceTo(CZ) < 110;
