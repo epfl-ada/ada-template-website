@@ -239,8 +239,10 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 8px 
 /* =========================================================
    3D world (scene3d.js) — active when <html class="has-3d">
    ========================================================= */
-#world, #labels3d { display: none; }
+#world, #labels3d, #plasma-veil { display: none; }
 .has-3d #world { display: block; position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none; opacity: 0; transition: none; }
+.has-3d #plasma-veil { display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at 50% 45%, #fbe7a6 0%, #e9be55 45%, #b9862a 100%); }
 .has-3d #labels3d { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; }
 .has-3d .hero, .has-3d .chapter, .has-3d .outro { position: relative; z-index: 1; }
 .has-3d #hero-canvas, .has-3d #blood-canvas, .has-3d #blood-svg, .has-3d #stage-cite { display: none; }
@@ -272,6 +274,7 @@ input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 8px 
 }
 .l3d.is-on { opacity: 1; pointer-events: auto; }
 .l3d--marker, .l3d--free { cursor: help; }
+.l3d--tube { color: #e8eef2; font-family: var(--font); font-weight: 500; border-color: rgba(255,255,255,.25); transform-origin: left; }
 .l3d--callout { color: #fff; font-family: var(--font); font-weight: 500; border-color: rgba(255,255,255,.3); margin-top: -10px; }
 .tooltip--3d { position: fixed; z-index: 3; }
 

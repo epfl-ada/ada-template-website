@@ -26,6 +26,7 @@ function main() {
   const clamp = THREE.MathUtils.clamp;
   const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
   const easeOut = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+  const easeInOut = (t) => t * t * (3 - 2 * t);
 
   function rng(seed) {
     return function () {
@@ -190,6 +191,7 @@ function main() {
   const scene = new THREE.Scene();
   scene.background = backgroundTexture();
   scene.fog = new THREE.Fog('#34525b', 24, 82);
+  const FOG = scene.fog.color.clone(), PLASMA = new THREE.Color('#d9ac48');
   const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.3, 220);
   camera.position.set(0, 0.5, 22);
 
@@ -256,7 +258,7 @@ function main() {
   ];
   const pickType = () => { let u = rand(), acc = 0; for (const t of TYPES) { acc += t.p; if (u <= acc) return t; } return TYPES[0]; };
   const GREY = new THREE.Color('#cdd6db');
-  const wbcGeo = roughen(weld(new THREE.IcosahedronGeometry(1, small ? 14 : 22)), { amp: 0.08, freq: 1.5, fine: 0.035, fineFreq: 6.5, ridge: true, tone: 0.55 });
+  const wbcGeo = roughen(weld(new THREE.IcosahedronGeometry(1, small ? 14 : 22)), { amp: 0.08, freq: 1.5, fine: 0.03, fineFreq: 5.5, tone: 0.45 });
   const placed = [{ p: new V3(), r: 3.2 }];
   const freeSpot = (r, box) => {
     for (let tries = 0; tries < 60; tries++) {
@@ -278,25 +280,58 @@ function main() {
   }
   // the T cell we zoom into
   const heroCellMat = bioMat(GREY);
-  const heroCell = new THREE.Mesh(
-    roughen(weld(new THREE.IcosahedronGeometry(1, small ? 28 : 44)), { amp: 0.07, freq: 1.4, fine: 0.05, fineFreq: 11, ridge: true, tone: 0.55 }),
-    heroCellMat);
+  const heroGeo = roughen(weld(new THREE.IcosahedronGeometry(1, small ? 40 : 64)), { amp: 0.06, freq: 1.4, fine: 0.022, fineFreq: 10, tone: 0.5 });
+  const heroCell = new THREE.Mesh(heroGeo, heroCellMat);
   heroCell.scale.setScalar(1.25);
   bloodZone.add(heroCell);
   wbcs.push({ mesh: heroCell, mat: heroCellMat, type: new THREE.Color(TYPES[0].c), base: new V3(), ph: 0, hero: true });
-  // surface-protein specks on that T cell
-  const NSP = small ? 220 : 420;
-  const specks = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.032, 2), new THREE.MeshStandardMaterial({ roughness: 0.4, emissiveIntensity: 0.25 }), NSP);
-  const speckDirs = [];
+  // surface proteins: tiny stalk + head, rooted on random surface vertices along the local normal
+  const NSP = small ? 260 : 520;
+  const speckGeo = proteinGeo(); speckGeo.scale(0.055, 0.04, 0.055);
+  const specks = new THREE.InstancedMesh(speckGeo, new THREE.MeshStandardMaterial({ roughness: 0.55 }), NSP);
+  const speckPos = [], speckQ = [], speckS = [];
   {
     const pal = ['#60a5fa', '#38bdf8', '#a78bfa', '#34d399', '#f59e0b', '#f472b6', '#fb7185', '#fb923c'];
+    const P = heroGeo.attributes.position, Nn = heroGeo.attributes.normal, sr = rng(17);
     for (let i = 0; i < NSP; i++) {
-      const y = 1 - (2 * (i + 0.5)) / NSP, rad = Math.sqrt(1 - y * y), th = i * 2.39996;
-      speckDirs.push(new V3(Math.cos(th) * rad, y, Math.sin(th) * rad).multiplyScalar(1.06));
-      specks.setColorAt(i, new THREE.Color(pal[i % pal.length]));
+      const k = Math.floor(sr() * P.count);
+      const n = new V3(Nn.getX(k), Nn.getY(k), Nn.getZ(k)).normalize();
+      speckPos.push(new V3(P.getX(k), P.getY(k), P.getZ(k)).addScaledVector(n, -0.012));
+      speckQ.push(new THREE.Quaternion().setFromUnitVectors(new V3(0, 1, 0), n));
+      speckS.push(0.7 + sr() * 0.6);
+      specks.setColorAt(i, new THREE.Color(pal[Math.floor(sr() * pal.length)]));
     }
   }
   heroCell.add(specks);
+
+  // ---------------------------------------------------------
+  // The blood tube (in front of the cell field): plasma / buffy coat / red cells
+  // ---------------------------------------------------------
+  const TP = BZ.clone().add(new V3(0, 0, 36));
+  const TUBE = { r: 1.6, bottom: -4.2, top: 3.4, rbcTop: -0.55, buffyTop: -0.3, plasmaTop: 2.5 };
+  const tube = new THREE.Group(); tube.position.copy(TP); scene.add(tube);
+  {
+    const lathe = (r, y0, y1, seg = 64) => {          // rounded-bottom column from y0 to y1
+      const pts = [];
+      for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + (i / 12) * Math.PI / 2; pts.push(new V2(i === 0 ? 0 : Math.cos(a) * r, y0 + r + Math.sin(a) * r)); }
+      pts.push(new V2(r, y1), new V2(0, y1));
+      return new THREE.LatheGeometry(pts, seg);
+    };
+    const inner = TUBE.r - 0.1;
+    const layer = (y0, y1, mat) => { const g = new THREE.CylinderGeometry(inner, inner, y1 - y0, 64); g.translate(0, (y0 + y1) / 2, 0); return new THREE.Mesh(g, mat); };
+    tube.add(new THREE.Mesh(lathe(inner, TUBE.bottom + 0.1, TUBE.rbcTop),
+      new THREE.MeshPhysicalMaterial({ color: '#6e0b16', roughness: 0.32, clearcoat: 0.6, sheen: 0.6, sheenColor: new THREE.Color('#ff6b6b') })));
+    tube.add(layer(TUBE.rbcTop, TUBE.buffyTop, new THREE.MeshPhysicalMaterial({ color: '#f1ebdd', roughness: 0.7, sheen: 1, sheenColor: new THREE.Color('#ffffff') })));
+    tube.add(layer(TUBE.buffyTop, TUBE.plasmaTop, new THREE.MeshPhysicalMaterial({ color: '#e0a521', roughness: 0.2, transparent: true, opacity: 0.85, clearcoat: 0.4 })));
+    const glass = new THREE.Mesh(lathe(TUBE.r, TUBE.bottom, TUBE.top),
+      new THREE.MeshPhysicalMaterial({ color: '#e6f3f7', roughness: 0.06, transparent: true, opacity: 0.12, clearcoat: 1, side: THREE.DoubleSide, depthWrite: false }));
+    glass.renderOrder = 2; tube.add(glass);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(TUBE.r + 0.18, TUBE.r + 0.18, 1.3, 64), new THREE.MeshPhysicalMaterial({ color: '#7b5cc4', roughness: 0.45, clearcoat: 0.5 }));
+    cap.position.y = TUBE.top + 0.5; tube.add(cap);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(TUBE.r + 0.18, 0.06, 12, 64), cap.material);
+    ring.rotation.x = Math.PI / 2; ring.position.y = TUBE.top + 1.15; tube.add(ring);
+  }
+  const buffyY = (TUBE.rbcTop + TUBE.buffyTop) / 2;
   const rbcMat = bioMat('#b8232f', { rough: 0.42, coat: 0.35 });
   const rbcG = rbcGeo();
   const rbcs = [];
@@ -421,6 +456,20 @@ function main() {
   const callout = addLabel('DNA barcode · unique sequence per antibody', '#ffffff', 'l3d--callout',
     () => calloutM.bc.localToWorld(tmp.set(0, BARCODE_LEN * 0.95, 0)));
 
+  const tubeLabels = [
+    ['Plasma', '#f2d27a', (TUBE.buffyTop + TUBE.plasmaTop) / 2],
+    ['PBMCs (buffy coat)', '#ffffff', buffyY],
+    ['Red blood cells', '#fb7185', (TUBE.bottom + TUBE.rbcTop) / 2],
+  ].map(([txt, c, y]) => addLabel(txt, c, 'l3d--tube', () => tmp.set(TP.x + TUBE.r + 1.5, TP.y + y + 0.25, TP.z)));
+  const veil = document.getElementById('plasma-veil');
+  const bStep0 = document.querySelector('#ch-blood [data-step="0"]'), bStep1 = document.querySelector('#ch-blood [data-step="1"]');
+  /** 0 → 1 while the reader scrolls from the tube step to the first cell step: drives the dive into the tube. */
+  function tubeT() {
+    if (!bStep0 || !bStep1) return 1;
+    const c = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2; };
+    const a = c(bStep0), b = c(bStep1);
+    return clamp((innerHeight / 2 - a) / Math.max(1, b - a), 0, 1);
+  }
   const legend = document.getElementById('blood-legend');
   if (legend) legend.innerHTML = TYPES.map((t) => `<span><i style="background:${t.c}"></i>${t.k}</span>`).join('');
 
@@ -469,10 +518,15 @@ function main() {
       case 'patient': return kf(new V3(16, 2, 26), new V3(9.5, 0, 0), 0.0016, 0.32, 'none');
       case 'blood': {
         const s = steps.blood;
-        if (s >= 3) return kf(BZ.clone().add(new V3(0, 0.3, 4.6)), BZ, 0.0042, 1, 'stage');
-        if (s === 2) return kf(BZ.clone().add(new V3(0, 0, 17)), BZ, 0.0014, 1, 'stage');
-        if (s === 1) return kf(BZ.clone().add(new V3(0, 0.5, 20)), BZ, 0.0012, 1, 'stage');
-        return kf(BZ.clone().add(new V3(0, 1, 27)), BZ, 0.001, 1, 'stage');
+        if (s >= 4) return kf(BZ.clone().add(new V3(0, 0.25, 4.9)), BZ, 0.0015, 1, 'stage');
+        if (s === 3) return kf(BZ.clone().add(new V3(0, 0, 17)), BZ, 0.0014, 1, 'stage');
+        if (s === 2) return kf(BZ.clone().add(new V3(0, 0.5, 20)), BZ, 0.0012, 1, 'stage');
+        // scroll-scrubbed dive: tube overview → through the plasma into the buffy coat → among the cells
+        const T = tubeT(), e1 = easeInOut(clamp(T / 0.55, 0, 1)), e2 = easeInOut(clamp((T - 0.55) / 0.45, 0, 1));
+        const pA = TP.clone().add(new V3(0, 0.4, 19)), pB = TP.clone().add(new V3(0, buffyY, 0.4)), pC = BZ.clone().add(new V3(0, 1, 27));
+        const tA = TP.clone().add(new V3(0, -0.2, 0)), tB = TP.clone().add(new V3(0, buffyY, -6)), tC = BZ.clone();
+        const pos = T < 0.55 ? pA.lerp(pB, e1) : pB.lerp(pC, e2), tgt = T < 0.55 ? tA.lerp(tB, e1) : tB.lerp(tC, e2);
+        return Object.assign(kf(pos, tgt, T < 0.4 ? 0.0012 : 0.001, 1, 'stage'), { tight: true, T });
       }
       case 'citeseq': {
         const s = steps.citeseq;
@@ -513,7 +567,7 @@ function main() {
     const K = keyframe();
 
     // camera
-    const kc = reduceMotion ? 50 : 2.1;
+    const kc = reduceMotion ? 50 : K.tight ? 6 : 2.1;
     // portrait screens: back the camera off so the subject still fits horizontally
     const aspect = innerWidth / innerHeight;
     if (aspect < 1) K.pos = K.tgt.clone().add(K.pos.clone().sub(K.tgt).multiplyScalar(clamp(1.15 / aspect, 1, 2.1)));
@@ -540,7 +594,15 @@ function main() {
 
     // zone culling
     heroZone.visible = camera.position.distanceTo(HZ) < 110;
-    bloodZone.visible = camera.position.distanceTo(BZ) < 110;
+    const T = K.T ?? 1;   // dive progress (1 outside the tube phase)
+    bloodZone.visible = camera.position.distanceTo(BZ) < 110 && (T >= 0.5 || steps.blood >= 2 || current !== 'blood');
+    tube.visible = current === 'blood' && T < 0.56 && steps.blood <= 1;
+    const veilA = clamp((T - 0.38) / 0.1, 0, 1) * (1 - clamp((T - 0.6) / 0.3, 0, 1));
+    veil.style.opacity = (veilA * 0.92).toFixed(3);
+    const emerge = current === 'blood' && T > 0.4 && T < 1 ? clamp((T - 0.55) / 0.45, 0, 1) : 1;
+    scene.fog.far = 8 + 74 * emerge; scene.fog.near = 24 * emerge;
+    scene.fog.color.copy(FOG).lerp(PLASMA, 1 - emerge);
+    tubeLabels.forEach((L) => (L.on = current === 'blood' && T < 0.18 && steps.blood <= 1));
     citeZone.visible = camera.position.distanceTo(CZ) < 110;
 
     // hero
@@ -555,9 +617,9 @@ function main() {
     // blood
     if (bloodZone.visible) {
       const s = steps.blood;
-      rbcGone = damp(rbcGone, s >= 0 ? 1 : 0, reduceMotion ? 50 : 0.55, dt);
-      colorMix = damp(colorMix, s >= 2 ? 1 : 0, reduceMotion ? 50 : 2.2, dt);
-      speckIn = damp(speckIn, s >= 3 ? 1 : 0, reduceMotion ? 50 : 1.8, dt);
+      rbcGone = damp(rbcGone, s >= 2 ? 1 : 0, reduceMotion ? 50 : 0.55, dt);
+      colorMix = damp(colorMix, s >= 3 ? 1 : 0, reduceMotion ? 50 : 2.2, dt);
+      speckIn = damp(speckIn, s >= 4 ? 1 : 0, reduceMotion ? 50 : 1.8, dt);
       for (const c of rbcs) {
         const f = clamp(rbcGone * 1.7 - c.k * 0.7, 0, 1), fall = f * f;
         c.mesh.position.set(c.base.x, c.base.y - fall * 34 + Math.sin(t * 0.4 + c.k * 9) * 0.3, c.base.z);
@@ -571,13 +633,12 @@ function main() {
       }
       const ss = easeOut(speckIn);
       for (let i = 0; i < NSP; i++) {
-        const sc = clamp(ss * 1.6 - (i / NSP) * 0.6, 0, 1);
-        q4.setFromUnitVectors(up, speckDirs[i].clone().normalize());
-        m4.compose(speckDirs[i], q4, new V3(sc, sc, sc)); specks.setMatrixAt(i, m4);
+        const sc = clamp(ss * 1.6 - (i / NSP) * 0.6, 0, 1) * speckS[i];
+        m4.compose(speckPos[i], speckQ[i], new V3(sc, sc, sc)); specks.setMatrixAt(i, m4);
       }
       specks.instanceMatrix.needsUpdate = true;
       specks.visible = ss > 0.01;
-      legend && legend.classList.toggle('is-visible', current === 'blood' && s === 2);
+      legend && legend.classList.toggle('is-visible', current === 'blood' && s === 3);
     }
 
     // CITE-seq
@@ -607,7 +668,7 @@ function main() {
       callout.on = citeOn && s === 2 && calloutM.grow.v > 0.7;
       chart.classList.toggle('is-visible', citeOn && s === 3);
     } else {
-      labels.forEach((L) => (L.on = false));
+      labels.forEach((L) => { if (!tubeLabels.includes(L)) L.on = false; });
       chart.classList.remove('is-visible');
     }
 
