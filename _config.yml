@@ -6,6 +6,6 @@ show_downloads: False
 navigation:
   - title: Home
     url: /
-  - title: Example
-    url: example
+  - title: test
+    url: test
 ---
