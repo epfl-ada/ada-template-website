@@ -1,9 +1,11 @@
+---
 theme: jekyll-theme-minimal
-title: ADAddicts732
-description: A template website for ADA P3
-show_downloads: True
+title: Shared Interests, Shared Enemies: Exploring Reddit’s Social Landscape
+description: How Negative Interactions Shape Relationships Between Reddit Communities
+show_downloads: False
 navigation:
   - title: Home
     url: /
   - title: Example
     url: example
+---
