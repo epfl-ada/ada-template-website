@@ -7,5 +7,5 @@ navigation:
     url: /
   - title: Example
     url: example
-  - title: README
-    url: readme
+  - title: readme
+    url: README
