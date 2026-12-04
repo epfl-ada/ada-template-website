@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <!-- living background: deep blue gradient with slowly moving halos of light -->
@@ -38,6 +38,6 @@
 
   <footer class="footer">ADA 2026 · Group 74 · The Heartbeat of Chicago</footer>
 
-  <script src="{{ '/assets/js/story.js' | relative_url }}"></script>
+  <script src="{{ '/assets/js/story.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

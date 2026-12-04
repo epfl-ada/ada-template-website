@@ -72,7 +72,7 @@
     <p class="kicker">Data cleaning</p>
     <h2>What the kidneys filtered</h2>
     <div class="panel">
-      <div class="figure"><iframe src="{{ '/assets/plots/cleaning.html' | relative_url }}" height="360" loading="lazy" title="Share of trips removed per year"></iframe></div>
+      <div class="figure"><iframe src="{{ '/assets/plots/cleaning.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="Share of trips removed per year"></iframe></div>
       <p class="caption">Since 2020, 1.6 to 2.8 % of trips are removed each year, almost all shorter than 60 s. Older files contain almost none: they seem to have been filtered by Divvy already. In 2022–2025, between 2.2 and 2.8 % are removed each year: far too little to create an anomaly, which needs about twice the expected trips.</p>
     </div>
   </div>
@@ -91,12 +91,12 @@
       </div>
 
       <div class="figure" data-captions='["Fast growth until 2019, a COVID dip, then a plateau since 2022.", "The same summer peak and winter low every year.", "The network keeps growing, even after trips stopped growing.", "Casual riders come back every summer; e-bikes replace classic bikes without adding trips."]'>
-        <iframe src="{{ '/assets/plots/growth.html' | relative_url }}" height="440" loading="lazy" title="Growth of the network"></iframe>
+        <iframe src="{{ '/assets/plots/growth.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="440" loading="lazy" title="Growth of the network"></iframe>
       </div>
       <p class="caption">Fast growth until 2019, a COVID dip, then a plateau since 2022.</p>
 
       <div class="figure" data-captions='["Very different before COVID, almost unchanged since 2023. 2022 is a bit apart, but we count trips per day, so it does not affect our analysis.", "Different before 2021, stable since.", "Since 2022, every year has the same balance between weekdays and weekends.", "The seasons vary a bit every year with the weather, but less since 2022. 2020 (COVID) stands apart."]'>
-        <iframe src="{{ '/assets/plots/rhythm_stability.html' | relative_url }}" height="380" loading="lazy" title="Stability of the rhythms"></iframe>
+        <iframe src="{{ '/assets/plots/rhythm_stability.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="380" loading="lazy" title="Stability of the rhythms"></iframe>
       </div>
       <p class="caption">Very different before COVID, almost unchanged since 2023. 2022 is a bit apart, but we count trips per day, so it does not affect our analysis.</p>
     </div>
@@ -121,8 +121,8 @@
           <span class="tag ml">R</span>
           <span class="tag mr">L</span>
           <div class="compare">
-            <iframe class="after" src="{{ '/assets/plots/xray_37.html' | relative_url }}" title="37 cells"></iframe>
-            <iframe class="before" src="{{ '/assets/plots/xray_77.html' | relative_url }}" title="77 community areas"></iframe>
+            <iframe class="after" src="{{ '/assets/plots/xray_37.html' | relative_url }}?v={{ site.time | date: '%s' }}" title="37 cells"></iframe>
+            <iframe class="before" src="{{ '/assets/plots/xray_77.html' | relative_url }}?v={{ site.time | date: '%s' }}" title="77 community areas"></iframe>
             <span class="side-label left">77 community areas</span>
             <span class="side-label right">37 cells</span>
             <div class="handle" role="slider" aria-label="Compare 77 areas and 37 cells" tabindex="0"><span class="knob">‹ ›</span></div>
