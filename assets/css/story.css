@@ -103,7 +103,7 @@ p { margin: 0 0 14px; }
 /* doctors */
 .doctors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
 .doctor { text-align: center; }
-.avatar { width: 92px; height: 92px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+.avatar { width: 120px; height: 120px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
   background: radial-gradient(circle at 30% 30%, #4f8fff, #1b3c86); border: 2px solid rgba(160, 200, 255, 0.45);
   box-shadow: 0 0 22px rgba(61, 139, 255, 0.4); font-family: var(--mono); font-size: 24px; color: #fff; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
@@ -211,6 +211,19 @@ p { margin: 0 0 14px; }
   background: linear-gradient(transparent, #cfe3ff 15%, #cfe3ff 85%, transparent); box-shadow: 0 0 14px rgba(160, 200, 255, 0.9); }
 .handle .knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
   display: grid; place-items: center; font-size: 14px; color: #0a1630; background: #e8f1ff; box-shadow: 0 0 18px rgba(160, 200, 255, 0.9); }
+
+/* RQ2: same text size everywhere, red rule box, tighter spacing */
+.tight .section { padding-top: 46px; padding-bottom: 46px; }
+.rule { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--red); background: rgba(255, 77, 94, 0.06); border-radius: 0 12px 12px 0; }
+.rule p { margin: 0 0 8px; }
+.rule b { font-weight: 500; }
+.behind { font-size: 13.5px; color: var(--muted); margin: 0 !important; }
+.behind span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-right: 8px; }
+.signs.compact .card { padding: 10px 14px; }
+.signs.compact p { font-size: 13px; margin-top: 4px; }
+.replay { position: absolute; right: 6px; bottom: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--text);
+  background: var(--glass-strong); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.replay:hover { border-color: var(--blue); color: #fff; }
 
 /* team placeholders */
 .placeholder { border-style: dashed; }

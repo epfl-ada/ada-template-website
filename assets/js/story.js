@@ -4,7 +4,8 @@
    3. stethoscope: over .listen plots the mouse becomes a stethoscope; on a red day the diagnosis appears
    4. the body: each point opens its own bubble; "Show all" opens them all
    5. captions that change with the plot's dropdown (.figure[data-captions])
-   6. X-ray: before/after slider (77 areas | 37 cells) */
+   6. X-ray: before/after slider (77 areas | 37 cells)
+   7. triage board: the 96 irregular days sort themselves when scrolled into view */
 (function () {
   "use strict";
   var BLUE = "#3d8bff", RED = "#ff4d5e";
@@ -109,13 +110,14 @@
           " { cursor: url('" + cursorUrl + "') 10 114, crosshair !important; }";
         iframe.contentDocument.head.appendChild(style);
 
-        var found = false;
+        var found = false, multi = fig.hasAttribute("data-multi");   // multi: a pulse on every red day, not only the first
         var hide = function () {
           found = false; pulse.classList.remove("on");
           if (gd._fullLayout.annotations && gd._fullLayout.annotations.length) Plotly.relayout(gd, { "annotations[0].visible": false });
         };
         hide();
         gd.on("plotly_buttonclicked", function () { setTimeout(hide, 60); });
+        if (multi) gd.on("plotly_unhover", function () { found = false; });
         gd.on("plotly_hover", function (e) {
           if (found) return;
           var xa = gd._fullLayout.xaxis, ya = gd._fullLayout.yaxis;
@@ -128,7 +130,7 @@
           var i = redDays.indexOf(xa.d2l(hit.x));
           pulse.style.left = (xa._offset + xa.l2p(redDays[i])) + "px";
           pulse.style.top = (ya._offset + ya.l2p(red.y[i])) + "px";
-          void pulse.offsetWidth; pulse.classList.add("on");
+          pulse.classList.remove("on"); void pulse.offsetWidth; pulse.classList.add("on");
           if (gd._fullLayout.annotations && gd._fullLayout.annotations.length) Plotly.relayout(gd, { "annotations[0].visible": true });
         });
       });
@@ -217,5 +219,29 @@
       if (e.key === "ArrowRight") setX(x + 30);
     });
     window.addEventListener("resize", function () { setX((parseFloat(box.dataset.x) || 0.5) * box.clientWidth); });
+  });
+
+  /* ---------- 7. triage board ---------- */
+  document.querySelectorAll(".triage").forEach(function (fig) {
+    var iframe = fig.querySelector("iframe"), replay = fig.querySelector(".replay");
+    iframe.addEventListener("load", function () {
+      whenPlot(iframe, function (gd, Plotly) {
+        var ready = function (cb) {                             // frames (sorted, mixed) are added just after the plot is drawn
+          if (gd._transitionData && gd._transitionData._frames && gd._transitionData._frames.length) return cb();
+          setTimeout(function () { ready(cb); }, 100);
+        };
+        ready(function () {
+          var go = function (name) {
+            Plotly.animate(gd, [name], { transition: { duration: reduceMotion ? 0 : 1400, easing: "cubic-in-out" }, frame: { duration: reduceMotion ? 0 : 1400, redraw: false }, mode: "immediate" });
+          };
+          var sorted = false;
+          onVisible(fig, function () { setTimeout(function () { go("sorted"); sorted = true; replay.textContent = "Mix again"; }, 400); });
+          replay.addEventListener("click", function () {
+            sorted = !sorted; go(sorted ? "sorted" : "mixed");
+            replay.textContent = sorted ? "Mix again" : "Sort";
+          });
+        });
+      });
+    });
   });
 })();

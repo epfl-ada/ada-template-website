@@ -22,7 +22,7 @@
       <div class="doctor card"><div class="avatar">B</div><b>Dr. Beth</b><span>Specialist in climate</span></div>
       <div class="doctor card"><div class="avatar">S</div><b>Dr. Sophie</b><span>Specialist in symptoms</span></div>
       <div class="doctor card"><div class="avatar">G</div><b>Dr. Gresi</b><span>Specialist in symptoms</span></div>
-      <div class="doctor card"><div class="avatar">J</div><b>Dr. Jeanne</b><span>Specialist in irregular beats</span></div>
+      <div class="doctor card"><div class="avatar"><img src="{{ '/assets/img/doctor-jeanne.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Jeanne"></div><b>Dr. Jeanne</b><span>Specialist in irregular beats</span></div>
     </div>
   </div>
 
@@ -61,7 +61,7 @@
       <p>Listen to three days from our examination: a festival, a race and a storm.</p>
       <p class="hint">Move the stethoscope along the curve and listen: some days beat differently.</p>
       <div class="figure listen" data-days='["2023-09-16", "2025-10-12", "2022-02-02"]'>
-        <iframe src="{{ '/assets/plots/hook.html' | relative_url }}" height="420" loading="lazy" title="Three irregular days"></iframe>
+        <iframe src="{{ '/assets/plots/hook.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="Three irregular days"></iframe>
       </div>
       <p class="caption">Each button shows a few weeks in one neighbourhood. The shaded band is the usual range; red days are far outside it.</p>
     </div>

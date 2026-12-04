@@ -31,14 +31,7 @@ permalink: /
 </section>
 
 <!-- 3. RQ2 (Jeanne) -->
-<section class="section" id="rq2">
-  <p class="kicker">3 · Abnormal findings</p>
-  <h2>When the rhythm breaks</h2>
-  <div class="panel placeholder">
-    <p class="owner">To write · Jeanne</p>
-    <p class="muted">The stethoscope listens to every day of 2022–2025 and stops on each irregular beat.</p>
-  </div>
-</section>
+{% include rq2.html %}
 
 <!-- 4. RQ3/4 (Sophie + Gresi) -->
 <section class="section" id="rq3">
