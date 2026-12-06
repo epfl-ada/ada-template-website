@@ -17,11 +17,7 @@ navigation:
   - title: Data
     url: /#data
   - title: RQ1
-    children:
-      - title: Normal day
-        url: /#rq1
-      - title: Weather analysis
-        url: /#weather-analysis
+    url: /#rq1
   - title: RQ2
     url: /#rq2
   - title: RQ3
