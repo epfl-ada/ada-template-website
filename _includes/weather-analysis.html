@@ -1,0 +1,135 @@
+<!-- Weather analysis for Chicago's Heartbeat. Asset URLs respect Jekyll baseurl. -->
+<style>
+.weather-story { --wx-ink:#173044; --wx-muted:#536777; --wx-red:#aa3343; --wx-deep:#781f32; --wx-teal:#176d75; --wx-paper:#f4f8f8; --wx-border:#d9e5e5; color:var(--wx-ink); margin:5rem 0; font-family:inherit; }
+.weather-story * { box-sizing:border-box; }
+.weather-story .wx-hero { background:linear-gradient(135deg,#f4f9f9,#eaf2f2); border:1px solid var(--wx-border); border-radius:16px; overflow:hidden; }
+.weather-story .wx-accent { height:7px; background:linear-gradient(90deg,var(--wx-red) 0%,#d0797b 40%,var(--wx-teal) 100%); }
+.weather-story .wx-hero-inner { padding:clamp(1.35rem,4vw,2.6rem); }
+.weather-story .wx-kicker { color:var(--wx-red); font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.13em; margin:0 0 .8rem; }
+.weather-story h2 { color:var(--wx-ink); font-size:clamp(2rem,4.8vw,3.15rem); line-height:1.1; letter-spacing:-.035em; margin:0 0 1.1rem; }
+.weather-story h3 { color:var(--wx-ink); font-size:clamp(1.4rem,2.8vw,1.8rem); line-height:1.2; margin:0 0 .65rem; }
+.weather-story h4 { color:var(--wx-ink); font-size:1.05rem; margin:0 0 .4rem; }
+.weather-story p,.weather-story li { font-size:1rem; line-height:1.75; }
+.weather-story .wx-deck { font-size:1.1rem; max-width:65ch; margin:0; }
+.weather-story .wx-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--wx-border); border-top:1px solid var(--wx-border); }
+.weather-story .wx-stat { background:#fff; padding:1.15rem 1.5rem; }
+.weather-story .wx-stat strong { display:block; color:var(--wx-red); font-size:1.7rem; line-height:1.1; }
+.weather-story .wx-stat span { color:var(--wx-muted); display:block; font-size:.89rem; margin-top:.35rem; line-height:1.4; }
+.weather-story .wx-block { margin:3rem 0; }
+.weather-story .wx-label { color:var(--wx-teal); font-size:.78rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; margin:0 0 .6rem; }
+.weather-story .wx-copy { max-width:72ch; }
+.weather-story figure { margin:1.3rem 0; padding:1rem; border:1px solid var(--wx-border); background:#fff; border-radius:12px; }
+.weather-story figure img { display:block; width:100%; height:auto; }
+.weather-story .wx-plot { display:block; width:100%; border:0; background:#101e30; border-radius:8px; }
+.weather-story .wx-plot-short { height:360px; }
+.weather-story .wx-plot-episodes { height:530px; }
+.weather-story .wx-plot-models { height:650px; }
+.weather-story figcaption { color:var(--wx-muted); font-size:.87rem; line-height:1.6; padding:.7rem .3rem .1rem; }
+.weather-story .wx-takeaway { background:#f8eeef; border-left:4px solid var(--wx-red); padding:1rem 1.25rem; border-radius:0 10px 10px 0; margin:1.2rem 0; }
+.weather-story .wx-takeaway p { margin:.1rem 0; }
+.weather-story .wx-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.5rem 0; }
+.weather-story .wx-card { background:var(--wx-paper); border:1px solid var(--wx-border); border-radius:12px; padding:1.25rem; }
+.weather-story .wx-card p { margin:.3rem 0; }
+.weather-story .wx-formula { background:#183747; border-radius:10px; color:white; padding:1.15rem; overflow:auto; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.95rem; line-height:1.6; }
+.weather-story details { border:1px solid var(--wx-border); border-radius:10px; background:#fff; margin:.7rem 0; }
+.weather-story summary { cursor:pointer; padding:1rem 1.15rem; color:var(--wx-ink); font-size:1rem; font-weight:700; }
+.weather-story summary:hover { color:var(--wx-red); }
+.weather-story .wx-details-body { padding:0 1.15rem 1rem; }
+.weather-story .wx-details-body p:last-child { margin-bottom:0; }
+.weather-story .wx-table-wrap { overflow-x:auto; }
+.weather-story table { width:100%; border-collapse:collapse; font-size:.94rem; min-width:500px; }
+.weather-story th,.weather-story td { padding:.75rem .7rem; border-bottom:1px solid var(--wx-border); text-align:left; }
+.weather-story th { color:var(--wx-muted); font-size:.82rem; }
+.weather-story .wx-note { color:var(--wx-muted); font-size:.9rem; line-height:1.6; }
+.weather-story .wx-end { background:#183747; color:#eef6f6; border-radius:12px; padding:1.5rem; }
+.weather-story .wx-end h3,.weather-story .wx-end p { color:#eef6f6; }
+.weather-story .wx-end p:last-child { margin-bottom:0; }
+@media (max-width:600px) { .weather-story .wx-stats { grid-template-columns:1fr; } .weather-story .wx-grid { grid-template-columns:1fr; } .weather-story figure { padding:.4rem; } }
+</style>
+
+<section class="section weather-story" id="weather-analysis" aria-labelledby="weather-title">
+  <header class="wx-hero">
+    <div class="wx-accent"></div>
+    <div class="wx-hero-inner">
+      <p class="wx-kicker">Environmental exposure · Chicago, 2022–2025</p>
+      <h2 id="weather-title">When the weather changes,<br>does the city's pulse?</h2>
+      <p class="wx-deck">A storm can reshape a day in Chicago. We examined whether recorded weather events coincide with changes in bike-share activity—and whether accounting for everyday weather helps explain the city's unusual days.</p>
+    </div>
+    <div class="wx-stats" aria-label="Key study numbers">
+      <div class="wx-stat"><strong>1,461</strong><span>days in the city-level record</span></div>
+      <div class="wx-stat"><strong>148</strong><span>days with at least one recorded event</span></div>
+      <div class="wx-stat"><strong>9 → 5</strong><span>flagged days in models A and B</span></div>
+    </div>
+  </header>
+
+  <div class="wx-block">
+    <p class="wx-label">Reading the record</p>
+    <h3>The question behind the weather report</h3>
+    <p class="wx-copy">Not every rainy or cold day is an emergency. We linked the daily trip record to the supplied weather-event file by date and counted each date once, even if several events were recorded. A day with <strong>no recorded event</strong> is simply absent from this event file; it can still have rain, cold or wind.</p>
+    <div class="wx-grid">
+      <div class="wx-card"><h4>Any recorded event</h4><p>148 days had at least one event in the supplied file, including storms, floods and other weather events.</p></div>
+      <div class="wx-card"><h4>Selected winter events</h4><p>15 days had a record of <em>Winter Storm</em>, <em>Extreme Cold/Wind Chill</em> or <em>Cold/Wind Chill</em>. This selected group does not include every winter-related event.</p></div>
+    </div>
+  </div>
+
+  <div class="wx-block">
+    <p class="wx-label">Exposure &amp; response</p>
+    <h3>On event days, the pulse was lower</h3>
+    <p class="wx-copy">We compared observed daily trips on event and non-event days while accounting for year-month and weekday. The contrast is estimated on a log scale and expressed as a relative difference in the geometric mean of <em>trips + 1</em>.</p>
+    <figure>
+      <iframe class="wx-plot wx-plot-short" src="{{ '/assets/weather/weather-associations.html' | relative_url }}" title="Calendar-adjusted weather event associations" loading="lazy"></iframe>
+      <p class="wx-note"><a href="{{ '/assets/weather/adjusted-associations.png' | relative_url }}">View the static version</a></p>
+      <figcaption>Dots show calendar-adjusted associations; lines show approximate 95% confidence intervals using HAC standard errors with seven daily lags. The winter comparison uses all days without the selected winter categories as its reference, including days with other events.</figcaption>
+    </figure>
+    <div class="wx-takeaway"><p><strong>A signal, not a diagnosis.</strong> The estimates suggest fewer trips on recorded event days. They do not establish how many trips were caused or prevented by the weather.</p></div>
+    <p class="wx-copy">The selected winter estimate is exploratory: its 15 days belong to only six consecutive-day episodes, and the categories were chosen after reviewing the flagged days. The interval may understate uncertainty when there are so few episodes.</p>
+  </div>
+
+  <div class="wx-block">
+    <p class="wx-label">The method, explained</p>
+    <h3>How did we make days more comparable?</h3>
+    <p class="wx-copy">First we built a separate linear regression using the observed trip counts. It is a complementary analysis: it does not use residuals from model A and is not the original negative-binomial model.</p>
+    <div class="wx-formula" aria-label="Log of one plus daily trips equals intercept plus event coefficient times event indicator plus year-month and weekday effects plus error">log(1 + trips<sub>d</sub>) = intercept + β × event<sub>d</sub> + year–month effects + weekday effects + error<sub>d</sub></div>
+    <p class="wx-note">The displayed percentage is 100 × (exp(β) − 1). It is not necessarily the percentage difference in arithmetic mean trips.</p>
+    <details><summary>Why use a linear regression?</summary><div class="wx-details-body"><p>We wanted an interpretable descriptive comparison between days with and without a recorded event, while accounting for broad calendar patterns. Ordinary least squares provides an easily interpretable coefficient on a transformed outcome. It is one modeling choice, not proof of cause and effect; the original city baseline is a negative-binomial count model.</p></div></details>
+    <details><summary>Why transform trips with log(1 + trips)? Is this standardization?</summary><div class="wx-details-body"><p>Daily trip counts vary widely across the year. A log transformation compresses large values and makes a relative comparison convenient; adding 1 allows zero-trip days to be included. This is a <strong>transformation</strong>, not z-score normalization. We did not subtract the mean or divide by the standard deviation. Transformation alone does not guarantee valid model assumptions.</p></div></details>
+    <details><summary>Why include year-month and weekday?</summary><div class="wx-details-body"><p>Trips differ across years, seasons and days of the week. Year-month indicators account for month-specific differences within each year; weekday indicators account for systematic differences across weekdays. This is a model-based adjustment, not a guarantee that each event day has an identical matched control. The regression does not include a separate holiday indicator, unlike model A.</p></div></details>
+    <details><summary>Why use HAC standard errors and check 7 versus 14 lags?</summary><div class="wx-details-body"><p>Events can span consecutive days, so nearby regression errors may be related. Newey–West HAC standard errors allow unequal error variance and temporal dependence up to a chosen lag. We used 7 days for the displayed intervals and checked 14 as a sensitivity analysis; these choices do not mean that storms lasted 7 or 14 days. Changing the lag changes uncertainty estimates, not the fitted coefficient. HAC does not remove confounding or guarantee reliable intervals with few episodes.</p></div></details>
+    <details><summary>Why repeat the analysis without flagged days?</summary><div class="wx-details-body"><p>As a descriptive sensitivity check, we removed the nine days flagged by model A and refit the regressions. The estimated association remained negative: −18.2% for any recorded event and −55.4% for selected winter events. Flags are defined from trip outcomes, so excluding them introduces selection; this is not a causal estimate. Only eight selected winter days remained.</p></div></details>
+  </div>
+
+  <div class="wx-block">
+    <p class="wx-label">The episodes</p>
+    <h3>Looking closer at winter days</h3>
+    <p class="wx-copy">The aggregate association becomes more tangible when we inspect the days around each recorded episode. Some drops appear during the highlighted periods, but daily patterns do not reveal on their own what caused each change.</p>
+    <figure>
+      <iframe class="wx-plot wx-plot-episodes" src="{{ '/assets/weather/weather-episodes.html' | relative_url }}" title="Trip counts around winter weather episodes" loading="lazy"></iframe>
+      <p class="wx-note"><a href="{{ '/assets/weather/winter-episodes.png' | relative_url }}">View the static version</a></p>
+      <figcaption>Select an episode using the dropdown. Blue: observed trips. Grey dotted line: model A's out-of-fold predictions, <code>mu_oof</code>. Shading: recorded event dates, not exact event hours. Crosses: flags computed using model A's <code>mu</code>, not the dashed <code>mu_oof</code> line. Vertical scales differ between panels.</figcaption>
+    </figure>
+    <p class="wx-copy">We also refit the winter regression after leaving out one episode at a time. Estimates ranged from −72.2% to −78.8%: no single excluded episode erased the overall pattern. This descriptive check does not establish causality or remove uncertainty from the small number of episodes.</p>
+  </div>
+
+  <div class="wx-block">
+    <p class="wx-label">A second reading</p>
+    <h3>What changes when the baseline knows the weather?</h3>
+    <p class="wx-copy">Model A uses calendar information, including weekday, season and holidays. Model B also includes weather variables. We compared their supplied predictions and flags for the same days; this comparison describes the models rather than isolating a causal weather effect.</p>
+    <div class="wx-table-wrap"><table>
+      <thead><tr><th scope="col">Days</th><th scope="col">Model A flags</th><th scope="col">Model B flags</th></tr></thead>
+      <tbody><tr><th scope="row">All 1,461 days</th><td>9</td><td>5</td></tr><tr><th scope="row">15 selected winter days</th><td>7</td><td>3</td></tr></tbody>
+    </table></div>
+    <p class="wx-copy">The five days flagged by B were also flagged by A; four A flags were not flagged by B. That is consistent with weather information helping account for some unusual patterns, but it does not tell us what fraction was caused by weather. The models also have different estimated dispersions, which affect standardized residuals and flags.</p>
+    <figure>
+      <iframe class="wx-plot wx-plot-models" src="{{ '/assets/weather/weather-model-comparison.html' | relative_url }}" title="Model A and B flagged-day predictions and residuals" loading="lazy"></iframe>
+      <p class="wx-note"><a href="{{ '/assets/weather/model-comparison.png' | relative_url }}">View the static version</a></p>
+      <figcaption>Upper panel: observed trips (blue) and fitted means from A (grey) and B (red). Lower panel: Pearson residuals, standardized using each model's own variability. The flags come from each model's adjusted p-values; these selected days are not a representative test of overall performance.</figcaption>
+    </figure>
+    <details><summary>Did the weather model predict better?</summary><div class="wx-details-body"><p>Across the available 1,461 days, the mean absolute error was 2,648 trips for A and 2,048 for B. On the 15 selected winter days it was 3,194 for A and 737 for B. These are descriptive errors for the supplied predictions. The files do not establish that B's <code>mu_B</code> is out-of-fold; a fair generalization test requires both models to be evaluated on the same held-out dates.</p></div></details>
+  </div>
+
+  <div class="wx-end">
+    <p class="wx-kicker" style="color:#f1b2b7">Clinical note</p>
+    <h3>Evidence of a connection, not proof of a cause</h3>
+    <p>Weather-event days often coincided with a slower bike-share pulse, and incorporating weather changed several model flags. But dates alone cannot separate weather from holidays, concurrent events, service disruptions or other influences. Event records cover Cook County and may not represent exposure across all of Chicago.</p>
+  </div>
+</section>
