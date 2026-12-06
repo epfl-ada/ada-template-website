@@ -113,7 +113,7 @@
       <div class="figure">
         <iframe src="{{ '/assets/plots/weather-episodes.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="530" loading="lazy" title="Observed and expected trips around winter weather episodes"></iframe>
       </div>
-      <p class="caption">Blue: observed trips. Dotted line: model A predictions (<code>mu_oof</code>). Shading: recorded event dates. Red crosses: flags calculated using model A</p>
+      <p class="caption">Blue: observed trips. Dotted line: model A predictions. Shading: recorded event dates. Red crosses: flags calculated using model A</p>
       <p>When we refit the winter regression excluding one episode at a time, estimates ranged from −72.2% to −78.8%. The association remained negative, although this check cannot establish causality and only a few episodes are available.</p>
     </div>
     
@@ -144,14 +144,10 @@
     <p class="kicker">The weather report</p>
     <h2>A clue, not a final diagnosis</h2>
     <div class="panel">
-      <p class="lead">  Recorded weather events coincide with changes in Chicago's bike-share
-        activity, and weather information changes some model predictions. These
+      <p class="lead">  Recorded major weather events coincide with changes in Chicago's bike-share
+        activity, having an association with the detected anomalies, changing some model predictions. These
         findings offer clues about the city's rhythm, but they do not establish
-        causality.</p>
-        <p>
-        The winter analysis includes only 15 days across six episodes, and the
-        selected event categories were chosen after inspecting the flagged days.
-</p>
+        causality. We could therefore test other events that might influence bike-share usage.</p>
     </div>
   </div>
 
