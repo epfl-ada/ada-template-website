@@ -30,6 +30,9 @@ permalink: /
   </div>
 </section>
 
+<!-- Weather analysis (Beth) -->
+{% include weather-analysis.html %}
+
 <!-- 3. RQ2 (Jeanne) -->
 {% include rq2.html %}
 
