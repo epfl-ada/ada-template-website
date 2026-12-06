@@ -21,6 +21,7 @@ permalink: /
 </section>
 
 <!-- 2. RQ1 (Laure + Beth) -->
+{% include rq1.html %}
 <section class="section" id="rq1">
   <p class="kicker">2 · Vital signs</p>
   <h2>What is a normal day?</h2>
@@ -29,9 +30,6 @@ permalink: /
     <p class="muted">Zoom on the heart: the normal heartbeat, then the organs that make it beat faster or slower (calendar, weather), and the model.</p>
   </div>
 </section>
-
-<!-- Weather analysis (Beth) -->
-{% include weather-analysis.html %}
 
 <!-- 3. RQ2 (Jeanne) -->
 {% include rq2.html %}
