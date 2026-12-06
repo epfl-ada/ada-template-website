@@ -1,0 +1,88 @@
+<!-- WEATHER ANALYSIS (Beth) -->
+<section id="weather-analysis">
+
+  <!-- Screen 1: research question -->
+  <div class="section">
+    <p class="kicker">Environmental exposure</p>
+    <h2>When the weather changes, does the city's pulse?</h2>
+    <div class="panel">
+      <p class="lead">A storm can change how Chicago moves. We examine whether recorded weather events coincide with changes in bike-share trips, and whether adding weather to our baseline helps explain unusual days.</p>
+      <p>We linked the daily city-level trip record to the weather-event file by date. Our examination covers 1,461 days from 2022 to 2025; 148 days have at least one recorded weather event. A date is counted once even when several events are recorded.</p>
+      <p>A day with no recorded event is simply a day without an entry in this file. It can still be rainy, cold or windy.</p>
+    </div>
+  </div>
+
+  <!-- Screen 2: adjusted association -->
+  <div class="section">
+    <p class="kicker">Weather and the city's pulse</p>
+    <h2>Do event days look different?</h2>
+    <div class="panel">
+      <p class="lead">We compared observed trips on days with and without recorded weather events, accounting for year-month and day of the week.</p>
+      <p>Days with any recorded event were associated with a 25.6% lower geometric mean of trips plus one than days with no event in the file. For 15 days with selected winter storms or cold events, the estimated difference was 76.5% compared with days without those categories.</p>
+      <p class="hint">Hover over each point to see the estimate and its approximate confidence interval.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-associations.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="Associations between weather events and daily trips"></iframe>
+      </div>
+      <p class="caption">Points show adjusted relative differences; lines show approximate 95% confidence intervals calculated using seven HAC lags. The winter reference group includes days with other types of events.</p>
+      <p>This is a pattern of association, not proof that weather caused the observed difference. The selected winter events were chosen after reviewing the anomalies, so this comparison is exploratory.</p>
+    </div>
+  </div>
+
+  <!-- Screen 3: regression choices -->
+  <div class="section">
+    <p class="kicker">Behind the examination</p>
+    <h2>How did we compare the days?</h2>
+    <div class="panel">
+      <p class="lead">The weather comparison is a separate linear regression on observed daily trips. It complements our negative-binomial models; it does not use model A's residuals as its outcome.</p>
+      <p><strong>The model:</strong> log(1 + daily trips) = intercept + event indicator + year-month effects + weekday effects + error.</p>
+      <p>We fit this model separately for any recorded event and for selected winter events. In each fit, the event indicator equals 1 on days in that category and 0 on other days. We express its coefficient as a relative difference using <strong>100 × [exp(coefficient) − 1]</strong>.</p>
+      <p><strong>Why linear regression?</strong> It provides an interpretable association between event days and trips while accounting for broad calendar patterns. It is a descriptive modeling choice, not a causal test.</p>
+      <p><strong>Why log(1 + trips)?</strong> Daily counts vary widely. The logarithm compresses large values and makes relative comparisons convenient; adding 1 allows zero-trip days. This is a transformation, not z-score normalization, and it does not by itself guarantee that model assumptions hold.</p>
+      <p><strong>Why year-month and weekday?</strong> Riding changes across years, seasons and days of the week. Year-month indicators account for differences between months and years, while weekday indicators account for typical weekly patterns. This regression does not include a separate holiday indicator, although model A does.</p>
+      <p><strong>Why HAC standard errors?</strong> Events and regression errors on nearby days may be related. Newey–West HAC standard errors allow for unequal error variance and temporal dependence. We displayed seven lags and checked 14; changing the lag changes the uncertainty estimates, not the fitted coefficient.</p>
+    </div>
+  </div>
+
+  <!-- Screen 4: winter episodes -->
+  <div class="section">
+    <p class="kicker">A closer examination</p>
+    <h2>When winter interrupts the rhythm</h2>
+    <div class="panel">
+      <p class="lead">The 15 selected winter-event days belong to six episodes of consecutive days. Looking around each episode lets us see when the city's trips changed.</p>
+      <p class="hint">Choose an episode and move the cursor along the curves to inspect each day.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-episodes.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="530" loading="lazy" title="Observed and expected trips around winter weather episodes"></iframe>
+      </div>
+      <p class="caption">Blue: observed trips. Dotted line: model A out-of-fold predictions (<code>mu_oof</code>). Shading: recorded event dates. Red crosses: flags calculated using model A's <code>mu</code>, not the dotted prediction.</p>
+      <p>When we refit the winter regression excluding one episode at a time, estimates ranged from −72.2% to −78.8%. The association remained negative, although this check cannot establish causality and only a few episodes are available.</p>
+      <p>We also repeated the comparison after removing model A's flagged days. The estimate remained negative, but excluding flags selects days based on the trip outcome; this is a descriptive sensitivity check, not a causal estimate.</p>
+    </div>
+  </div>
+
+  <!-- Screen 5: calendar and weather models -->
+  <div class="section">
+    <p class="kicker">Comparing the readings</p>
+    <h2>What changes when the model knows the weather?</h2>
+    <div class="panel">
+      <p class="lead">Model A considers calendar information. Model B also includes weather variables. We compare their predictions and flags on the same dates.</p>
+      <p>Model A flagged nine days; model B flagged five. All five days flagged by B were also flagged by A. On four dates, the flag present in A was no longer present in B, consistent with weather information helping account for some deviations.</p>
+      <p class="hint">Hover over the bars to compare observed trips, predictions and Pearson residuals.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-model-comparison.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="650" loading="lazy" title="Predictions and Pearson residuals for flagged days"></iframe>
+      </div>
+      <p class="caption">Upper panel: observed trips and predicted means from A and B. Lower panel: Pearson residuals, standardized using each model's estimated variability. Labels identify which model flagged each day.</p>
+      <p>A flag disappearing does not mean that weather explains the entire anomaly. The models have different estimated dispersions, which also affect residuals and flags. A remaining flag does not rule out a contribution from weather.</p>
+    </div>
+  </div>
+
+  <!-- Screen 6: limits and transition -->
+  <div class="section">
+    <p class="kicker">The weather report</p>
+    <h2>A clue, not a final diagnosis</h2>
+    <div class="panel">
+      <p class="lead">Recorded weather events coincide with changes in Chicago's bike-share activity, and weather information changes some model predictions. These findings give us clues about the city's rhythm, but they do not establish causality.</p>
+      <p>Holidays, concurrent events, service disruptions and other factors may matter. The weather records cover Cook County and do not necessarily describe exposure throughout Chicago. The 15 selected winter-event days come from only six episodes, and the files do not establish that model B's predictions are out-of-fold.</p>
+    </div>
+  </div>
+
+</section>
