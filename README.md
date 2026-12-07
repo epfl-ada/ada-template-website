@@ -63,3 +63,28 @@ permalink: /
     <p class="muted">What bikes can and can't tell us, limits, why it matters.</p>
   </div>
 </section>
+
+<!-- 6. Data sources (lab records) -->
+<section class="section" id="sources">
+  <p class="kicker">Data sources</p>
+  <h2>The patient's lab records</h2>
+  <div class="panel">
+    <div class="record">
+      <span class="part">Bike trips · Divvy</span>
+      <p>Every trip of Chicago's bike-share system, 2013–2026, published as monthly or quarterly files by Divvy (operated by Lyft for the City of Chicago). We merged 116 files into one format and removed trips under 60 s or over 24 h, test stations and duplicates.</p>
+      <a class="source-link" href="https://divvybikes.com/system-data" target="_blank" rel="noopener">About the data (Divvy) ↗</a> · <a class="source-link" href="https://divvy-tripdata.s3.amazonaws.com/index.html" target="_blank" rel="noopener">Raw trip files ↗</a>
+    </div>
+    <div class="record todo">
+      <span class="part">Weather · NOAA</span>
+      <p>To write · Beth: where the storm reports come from and how they were prepared.</p>
+    </div>
+    <div class="record todo">
+      <span class="part">Calendar</span>
+      <p>To write · Laure: holidays, school breaks and other calendar days.</p>
+    </div>
+    <div class="record todo">
+      <span class="part">Events</span>
+      <p>To write · Sophie + Gresi: games, concerts, festivals, races, parades and their sources.</p>
+    </div>
+  </div>
+</section>
