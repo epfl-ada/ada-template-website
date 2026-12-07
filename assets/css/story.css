@@ -225,6 +225,35 @@ p { margin: 0 0 14px; }
   background: var(--glass-strong); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
 .replay:hover { border-color: var(--blue); color: #fff; }
 
+/* method panels ("case file"): darker than the text, blue edge, explicit open button */
+.casefile { margin-top: 18px; border-left: 3px solid var(--blue); background: rgba(3, 10, 26, 0.55); }
+.casefile summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; padding: 12px 16px; }
+.casefile summary::-webkit-details-marker { display: none; }
+.cf-label { grid-column: 1; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.cf-title { grid-column: 1; font-size: 15.5px; color: var(--text); }
+.cf-btn { grid-column: 2; grid-row: 1 / span 2; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--blue); border: 1px solid var(--blue); padding: 3px 9px; }
+.cf-btn::after { content: "OPEN +"; }
+.casefile[open] .cf-btn::after { content: "CLOSE −"; }
+.casefile summary:hover .cf-btn { background: var(--blue-soft); }
+.cf-body { padding: 2px 16px 14px; }
+.cf-body p { font-size: 14.5px; color: var(--muted); margin: 0 0 10px; }
+.cf-body p.lead { font-size: 14.5px; }
+.cf-body b, .cf-body strong { color: var(--text); font-weight: 500; }
+
+/* data labels ("lab record") pointing to the Data sources section */
+.lab-label { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #bfe0ff; text-decoration: none;
+  border: 1px solid var(--blue); background: rgba(61, 139, 255, 0.12); padding: 3px 9px; }
+.lab-label:hover { background: rgba(61, 139, 255, 0.28); color: #fff; }
+
+/* Data sources section */
+.record { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.record:last-child { border-bottom: 0; }
+.record .part { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.record p { margin: 4px 0 6px; font-size: 14.5px; color: var(--muted); }
+.record.todo p { font-style: italic; opacity: 0.7; }
+.source-link { font-family: var(--mono); font-size: 12px; color: var(--blue); text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
 /* team placeholders */
 .placeholder { border-style: dashed; }
 .owner { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
