@@ -11,10 +11,7 @@ permalink: /
 <section class="section" id="events">
   <p class="kicker">Medical history</p>
   <h2>What happened to the patient</h2>
-  <div class="panel placeholder">
-    <p class="owner">To write · Sophie + Gresi</p>
-    <p class="muted">The events: what happened where (games, festivals, races, concerts…).</p>
-  </div>
+  {% include events.html %}
   <div class="panel">
     <p class="lead">We now know who the patient is, how its records were made, where we listen to it, and what has happened to it. Next, we take its pulse: what does a normal day look like, and what makes the heart beat faster or slower?</p>
   </div>
@@ -46,13 +43,7 @@ permalink: /
 {% include rq2.html %}
 
 <!-- 4. RQ3/4 (Sophie + Gresi) -->
-<section class="section" id="rq3">
-  <p class="kicker">4 · Symptoms and causes</p>
-  <h2>Does each event leave its own trace?</h2>
-  <div class="panel placeholder">
-    <p class="owner">To write · Sophie + Gresi</p>
-  </div>
-</section>
+{% include rq3.html %}
 
 <!-- 5. Conclusion -->
 <section class="section" id="conclusion">
@@ -82,9 +73,10 @@ permalink: /
       <span class="part">Calendar</span>
       <p>To write · Laure: holidays, school breaks and other calendar days.</p>
     </div>
-    <div class="record todo">
+    <div class="record">
       <span class="part">Events</span>
-      <p>To write · Sophie + Gresi: games, concerts, festivals, races, parades and their sources.</p>
+      <p>1,931 event-days in 2022–2025. Home games of the 7 teams (Cubs, White Sox, Bears, Fire, Bulls, Blackhawks, Sky) from the MLB and ESPN schedules; concerts in clubs and theatres from Showspace, placed on the map from their venue's address; festivals, races, parades, stadium concerts, protests and the Democratic National Convention collected by hand from news and official sites, with one source per event. The routes of races and parades come from their official route maps (38 sources), with the neighbourhoods they cross.</p>
+      <a class="source-link" href="https://statsapi.mlb.com" target="_blank" rel="noopener">MLB Stats API ↗</a> · <a class="source-link" href="https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/chi/schedule" target="_blank" rel="noopener">ESPN API (Bulls) ↗</a> · <a class="source-link" href="https://showspace.org" target="_blank" rel="noopener">Showspace ↗</a>
     </div>
   </div>
 </section>
