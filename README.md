@@ -22,8 +22,10 @@ permalink: /
 
   <!-- Laure's section -->
   <div class="section">
-    <p class="kicker">2 · Vital signs</p>
-    <h2>What is a normal day?</h2>
+  <p class="kicker">2 · Vital signs</p>
+  <h2>What is a normal day?</h2>
+</div>
+{% include normal_day.html %}
 
     <div class="panel placeholder">
       <p class="owner">To write · Laure (+ Beth for weather)</p>
@@ -32,7 +34,6 @@ permalink: /
         make it beat faster or slower (calendar, weather), and the model.
       </p>
     </div>
-  </div>
 
   <!-- Beth's weather analysis -->
   {% include rq1.html %}
