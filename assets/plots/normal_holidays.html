@@ -1,0 +1,57 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>What each holiday does to a normal day</title></head><body><div id='c' role='img' aria-label="Dot plot of holiday multipliers with 95 percent intervals: Christmas, Thanksgiving, New Year and Labor Day"></div><script>
+
+const Q=new URLSearchParams(location.search);
+const THEME=Q.get('theme')||'dark';           // 'dark' or 'light': change the default here to match the site
+const PAL={dark:{text:'#d9e0ea',muted:'#9aa6b6',grid:'rgba(255,255,255,.10)',blue:'#5ab0ee',orange:'#f0a05a',red:'#ff5a4d',grey:'#8793a3',band:'rgba(150,165,185,.24)',tipbg:'#111a28',tipbd:'rgba(255,255,255,.18)'},
+           light:{text:'#1d2733',muted:'#5b6776',grid:'rgba(0,0,0,.10)',blue:'#1f6fb5',orange:'#c8651b',red:'#c62d22',grey:'#8a94a0',band:'rgba(90,110,135,.17)',tipbg:'#ffffff',tipbd:'rgba(0,0,0,.18)'}};
+const C=PAL[THEME]||PAL.dark;
+document.documentElement.style.setProperty('--text',C.text);
+const st=document.createElement('style');
+st.textContent=`html,body{margin:0;height:100%;background:transparent;color:${C.text};font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#c{position:absolute;inset:0}
+svg{display:block}text{font-family:inherit}
+.tip{position:fixed;display:none;pointer-events:none;background:${C.tipbg};border:1px solid ${C.tipbd};border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip b{font-weight:600}
+.btns{position:absolute;right:10px;top:4px;display:flex;gap:6px;z-index:5}
+.btns button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.btns button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.btns button:focus-visible{outline:2px solid ${C.blue}}`;
+document.head.appendChild(st);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,s,attrs){const e=el('text',attrs,parent);e.textContent=s;return e}
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const pathOf=(xs,ys)=>xs.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+ys[i].toFixed(1)).join('');
+const DAY=864e5;
+const dstr=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+14,t=y-h-10;if(l+w>innerWidth-4)l=x-w-14;if(l<4)l=4;if(t<4)t=y+16;tip.style.left=l+'px';tip.style.top=t+'px'}
+function hideTip(){tip.style.display='none'}
+function cross(parent,x,y,col){el('path',{d:`M${x-4.5} ${y-4.5}L${x+4.5} ${y+4.5}M${x-4.5} ${y+4.5}L${x+4.5} ${y-4.5}`,stroke:col,'stroke-width':2,fill:'none','stroke-linecap':'round'},parent)}
+function legend(parent,items,x0,y0){let x=x0;items.forEach(it=>{
+  if(it.kind==='cross')cross(parent,x+7,y0,it.col);
+  else if(it.kind==='band')el('rect',{x:x,y:y0-5,width:14,height:10,fill:it.col,rx:2},parent);
+  else el('line',{x1:x,x2:x+14,y1:y0,y2:y0,stroke:it.col,'stroke-width':2,'stroke-dasharray':it.dash||''},parent);
+  const t=txt(parent,it.label,{x:x+20,y:y0+4,fill:C.muted,'font-size':11.5});x+=24+t.getComputedTextLength()+14})}
+const root=document.getElementById('c');
+function timeAxis(svg,x,m,W,H,yearsFrom,yearsTo){for(let yr=yearsFrom;yr<=yearsTo;yr++){const t=Date.UTC(yr,0,1);el('line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:C.grid},svg);txt(svg,yr,{x:x(t)+4,y:H-8,fill:C.muted,'font-size':11})}}
+function yAxis(svg,y,ticks,m,W,f){ticks.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v===0?C.muted:C.grid},svg);txt(svg,f?f(v):fmt(v),{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})})}
+
+const D=[{"name":"Christmas","m":0.272,"lo":0.207,"hi":0.358},{"name":"Thanksgiving Day","m":0.37,"lo":0.27,"hi":0.5},{"name":"Rest of Thanksgiving week","m":0.712,"lo":0.624,"hi":0.811},{"name":"New Year","m":0.914,"lo":0.696,"hi":1.201},{"name":"Labor Day","m":1.095,"lo":0.807,"hi":1.487}];
+
+function render(){root.innerHTML='';const W=innerWidth,H=innerHeight,m={l:Math.min(200,W*.36),r:W-96,t:36,b:30};const svg=el('svg',{width:W,height:H},root);
+ const x=lin(0,1.6,m.l,m.r),rh=(H-m.t-m.b)/D.length;
+ [0,.5,1,1.5].forEach(v=>{el('line',{x1:x(v),x2:x(v),y1:m.t-4,y2:H-m.b,stroke:v===1?C.muted:C.grid,'stroke-dasharray':v===1?'4 3':''},svg);txt(svg,'×'+v,{x:x(v),y:H-m.b+16,'text-anchor':'middle',fill:C.muted,'font-size':11})});
+ txt(svg,'a normal day',{x:x(1)+5,y:m.t-8,fill:C.muted,'font-size':11});
+ legend(svg,[{label:'clear effect (interval excludes ×1)',col:C.red},{label:'small or uncertain',col:C.grey}],m.l-150<4?4:4,12);
+ D.forEach((r,i)=>{const cy=m.t+rh*(i+.5),clear=r.hi<1||r.lo>1,col=clear?C.red:C.grey;
+  txt(svg,r.name,{x:m.l-12,y:cy+4,'text-anchor':'end',fill:C.text,'font-size':12.5});
+  el('line',{x1:x(r.lo),x2:x(r.hi),y1:cy,y2:cy,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'},svg);
+  el('circle',{cx:x(r.m),cy:cy,r:6,fill:col,stroke:THEME==='dark'?'#0b1220':'#fff','stroke-width':2},svg);
+  const pc=Math.round((r.m-1)*100);txt(svg,(pc>0?'+':'−')+Math.abs(pc)+' %',{x:W-84,y:cy+4,fill:clear?C.text:C.muted,'font-size':12.5,'font-weight':clear?600:400});
+  const hit=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'},svg);
+  hit.addEventListener('pointermove',e=>showTip(`<b>${r.name}</b><br>×${r.m.toFixed(2)} a normal day (${pc>0?'+':'−'}${Math.abs(pc)} %)<br>95 % interval: ×${r.lo.toFixed(2)} to ×${r.hi.toFixed(2)}`,e.clientX,e.clientY));hit.addEventListener('pointerleave',hideTip)})}
+render();addEventListener('resize',render);
+
+</script></body></html>

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Heartbeat of Chicago · A medical case report</title>
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/story.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+  <!-- living background: deep blue gradient with slowly moving halos of light -->
+  <div class="bg" aria-hidden="true">
+    <div class="halo h1"></div><div class="halo h2"></div><div class="halo h3"></div>
+  </div>
+
+  <!-- floating menu (glass icons) -->
+  <nav class="menu" aria-label="Sections">
+    <a href="#intro" data-section="intro" title="Introduction">
+      <svg viewBox="0 0 24 24"><path d="M2 12h4l2-5 4 10 2-5h8"/></svg><span>Intro</span></a>
+    <a href="#data" data-section="data" title="Data">
+      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8.5 12h7M8.5 16h5"/></svg><span>Data</span></a>
+    <a href="#rq1" data-section="rq1" title="RQ1: a normal day">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>RQ1</span></a>
+    <a href="#rq2" data-section="rq2" title="RQ2: when the rhythm breaks">
+      <svg viewBox="0 0 24 24"><path d="M2 13h4l1.5-3 2 7 2.5-14 2.5 12 1.5-2H22"/></svg><span>RQ2</span></a>
+    <a href="#rq3" data-section="rq3" title="RQ3/4: reading the symptoms">
+      <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5M8 10.5h5"/></svg><span>RQ3/4</span></a>
+    <a href="#conclusion" data-section="conclusion" title="Conclusion">
+      <svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13l2 2 3-4"/></svg><span>Report</span></a>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="footer">ADA 2026 · Group 74 · The Heartbeat of Chicago</footer>
+
+  <script src="{{ '/assets/js/story.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+</body>
+</html>
