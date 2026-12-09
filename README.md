@@ -25,15 +25,7 @@ permalink: /
   <p class="kicker">2 · Vital signs</p>
   <h2>What is a normal day?</h2>
 </div>
-{% include normal_day.html %}
-
-    <div class="panel placeholder">
-      <p class="owner">To write · Laure (+ Beth for weather)</p>
-      <p class="muted">
-        Zoom on the heart: the normal heartbeat, then the organs that
-        make it beat faster or slower (calendar, weather), and the model.
-      </p>
-    </div>
+  {% include normal_day.html %}
 
   <!-- Beth's weather analysis -->
   {% include rq1.html %}
