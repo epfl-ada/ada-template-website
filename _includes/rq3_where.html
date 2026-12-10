@@ -1,10 +1,39 @@
 <!-- 4. RQ3/4, where (Gresi): does the change stay in the event's neighbourhood or spread?
      Analysis: spatial_analysis.ipynb, src/models/spatial.py (main repo) -->
-<div class="section">
-  <p class="kicker">Space</p>
-  <h2>Where it spreads</h2>
-  <div class="panel placeholder">
-    <p class="owner">To write · Gresi</p>
-    <p class="muted">Does the change stay in the event's neighbourhood or spread around it (up to 2.5 km, 2.5–5 km), and along the route for races and parades? Plots: change vs distance per type, and one route map (the Marathon).</p>
+
+<!-- 1. Spatial footprint by event type -->
+  <div class="section">
+    <p class="kicker">Spatial footprints</p>
+    <h2>How each illness spreads through the body</h2>
+    <div class="panel">
+      <p>Every illness has its own way of spreading through the body and symptoms not only differ in intensity but also in with body part they affect. 
+      We will examine how each event spreads through Chicago.</p>
+      <p>Stadium concerts, outdoor games and parades exhibit a local increment of expected activity that returns to baseline around 2.5 km for the event location. 
+        Races goes from increased activity on the areas they passed through to activity below excepted in areas around the route. Festivals have an almost constant
+      increased in activity all around Chicago with slightly higher levels at the event location. Finally, club concerts and indoor games stay at baseline levels. </p>
+      <p class="hint">Choose a type of event.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_spatial_decay.html' | relative_url }}" height="450" loading="lazy" title="Spatial footprint by event type"> </iframe>
+      </div>
+      <p class="caption">Median observed/expected ratio across event location / route, 0–2.5 km from the event or route and 2.5–5 km from the event or route. Dotted line is the expected activity (ratio 1).</p> <br> 
+      
+      <!-- 2. Individual event maps -->
+      <p>To see where the symptoms appear, a radiograph of our patient is taken. These scans reveal if changes in bike trips are concentrated around a venue, follow the route of a race or parade, or spread into surrounding neighborhoods.</p>
+      <p class="hint">Choose a type of event.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_spatial_maps.html' | relative_url }}" height="650" loading="lazy" title="Spatial maps of individual events"></iframe>
+      </div>
+      <p class="caption">Observed-to-expected bike trips ratio of representative events across Chicago. For point events, the event venue is marked with a star. 
+        For route events, cells crossed by the event route are outlined in white. Blue indicates fewer trips than expected, while red indicates more trips than expected. </p>
+    </div>
+      
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How is the spatial footprint generated?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>For point events: specific location.</b> The event coordinates were used to calculated the distance fron event location to all cells in out hybrid model. Cells were divided into event cells (0 km), nearby cells (within 2.5 km of the event location) and distant cells (2.5 - 5 km from event location). </p>
+        <p><b>For route events: route zones mapped to spatial cells.</b> The cells were divided into crossed cells, neighbouring cells and other cells. Two cells are neighbors if they share an edge or a vertex.</p>
+        <p><b>Observed / expected activity ratio.</b> The ratio was calculated for each event-cell datapoint and divided into the mentioned spatial groups (event cells, nearbyc cells, distant cells, crossed cells, neighbouring cells or other cells). A ratio of 1 means the observed activity equals the expected activity, a ratio greater than one means there was an increment in activity while a ratio lower than 1 shows decreased observed activity.</p>
+        <p><b>What did we plotted?</b> All events were aggregated by type and the median ratio of each spatial group was plotted.</p>
+      </div>
+    </details>
   </div>
-</div>
