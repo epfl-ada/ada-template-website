@@ -1,0 +1,81 @@
+<!-- 0. INTRO (Jeanne) -->
+<section id="intro">
+
+  <!-- Screen 1: title over the moving ECG -->
+  <div class="hero">
+    <canvas id="ecg" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>The Heartbeat of Chicago</h1>
+      <p class="subtitle">A medical case report</p>
+      <p class="caption-hero">Today, we open a rather unusual medical file: Chicago's. This patient has a very particular heartbeat. It speeds up every morning and evening, slows down at weekends and grows stronger in summer. But sometimes, without warning, the pulse changes. What is happening?</p>
+    </div>
+    <div class="scroll-hint">SCROLL ↓</div>
+  </div>
+
+  <!-- Screen 2: meet the doctors -->
+  <div class="section">
+    <p class="kicker">The medical team</p>
+    <h2>Meet the doctors</h2>
+    <p class="lead">To get to the bottom of this case, we can count on our medical team.</p>
+    <div class="doctors">
+      <div class="doctor card"><div class="avatar">L</div><b>Dr. Laure</b><span>Specialist in normal rhythms</span></div>
+      <div class="doctor card"><div class="avatar"><img src="{{ '/assets/img/doctor-beth.png' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Beth"></div><b>Dr. Beth</b><span>Specialist in climate</span></div>
+      <div class="doctor card"><div class="avatar">S</div><b>Dr. Sophie</b><span>Specialist in symptoms</span></div>
+      <div class="doctor card"><div class="avatar">G</div><b>Dr. Gresi</b><span>Specialist in symptoms</span></div>
+      <div class="doctor card"><div class="avatar"><img src="{{ '/assets/img/doctor-jeanne.jpg' | relative_url }}?v={{ site.time | date: '%s' }}" alt="Jeanne"></div><b>Dr. Jeanne</b><span>Specialist in irregular beats</span></div>
+    </div>
+  </div>
+
+  <!-- Screen 3: patient identification -->
+  <div class="section">
+    <div class="panel">
+      <div class="file-head">
+        <p class="kicker">Patient identification</p>
+        <span class="id">FILE Nº 2022–2025 / CHI</span>
+      </div>
+      <div class="patient-row">
+      <figure class="id-photo">
+        <img src="{{ '/assets/img/chicago.jpg' | relative_url }}" alt="Chicago skyline over Lake Michigan">
+        <figcaption>CHI · ID</figcaption>
+      </figure>
+      <dl class="patient">
+        <div><dt>Patient</dt><dd>Chicago, Illinois</dd></div>
+        <div><dt>Born</dt><dd>1837 (age 189)</dd></div>
+        <div><dt>Size</dt><dd>2.7 M inhabitants, 77 neighbourhoods</dd></div>
+        <div><dt>Circulation</dt><dd>Divvy bike-share since 2013 · 57 M trips</dd></div>
+        <div><dt>Period examined</dt><dd>2022–2025</dd></div>
+        <div><dt>Known conditions</dt><dd>Extreme seasons</dd></div>
+        <div><dt>Lifestyle</dt><dd>Busy calendar of events</dd></div>
+        <div><dt>Examined by</dt><dd>Group 74, ADA 2026</dd></div>
+      </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 4: why listen to bikes -->
+  <div class="section">
+    <p class="kicker">Why listen to bikes</p>
+    <h2>Bikes as a stethoscope</h2>
+    <div class="panel">
+      <p class="lead">Each bike trip is recorded with a time and a place. Together, millions of them follow Chicago's routines, seasons and weather, and when something unusual happens, they react within the same day. That makes them a good stethoscope: they let us hear the city's rhythm, and notice when it breaks.</p>
+      <p>Listen to three days from our examination: a festival, a race and a storm.</p>
+      <p class="hint">Move the stethoscope along the curve and listen: some days beat differently.</p>
+      <div class="figure listen" data-days='["2023-09-16", "2025-10-12", "2022-02-02"]'>
+        <iframe src="{{ '/assets/plots/hook.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="Three irregular days"></iframe>
+      </div>
+      <p class="caption">Each button shows a few weeks in one neighbourhood. The shaded band is the usual range; red days are far outside it.</p>
+    </div>
+  </div>
+
+  <!-- Screen 5: reason for examination -->
+  <div class="section">
+    <p class="kicker">Reason for examination</p>
+    <h2>Our examination follows three questions</h2>
+    <div class="questions">
+      <a class="question card" href="#rq1"><span class="n">01 · VITAL SIGNS</span><b>What does a normal day look like, and what shapes it?</b><span>→ RQ1</span></a>
+      <a class="question card" href="#rq2"><span class="n">02 · ABNORMAL FINDINGS</span><b>When does the rhythm break, and can we find out why?</b><span>→ RQ2</span></a>
+      <a class="question card" href="#rq3"><span class="n">03 · SYMPTOMS AND CAUSES</span><b>Can we tell the illness from its symptoms?</b><span>→ RQ3</span></a>
+    </div>
+  </div>
+
+</section>
