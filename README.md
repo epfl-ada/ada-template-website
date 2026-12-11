@@ -55,13 +55,12 @@ permalink: /
   <div class="panel">
     <div class="record">
       <span class="part">Bike trips · Divvy</span>
-      <p>Every trip in Chicago’s bike-share system from 2013 to 2026, published in monthly or quarterly files by Divvy, which is operated by Lyft for the City of Chicago. We standardized and merged 116 files, removing trips shorter than 60 seconds or longer than 24 hours, trips involving test stations, and duplicates. To account for major weather events in Chicago, we also incorporated a second dataset from NOAA.</p>
-      <a class="source-link" href="https://open-meteo.com/en/docs/gfs-api?timezone=America%2FChicago&amp;latitude=41.85&amp;longitude=-87.65&amp;time_mode=time_interval&amp;start_date=2026-01-01&amp;end_date=2026-10-21&amp;api_mode=historical_forecast&amp;hourly=&amp;minutely_15=rain,temperature_2m,snowfall,sunshine_duration,weather_code,is_day&amp;daily=weather_code" target="_blank" rel="noopener">Open-Meteo Historical Forecast API ↗</a> · <a class="source-link" href="https://www.ncei.noaa.gov/access/storm-events-database/search?d=N4IgzgLghhCmAyBLSIBcBtEBJANjxAdgPbIgC6ANCLAG6wERIoYgASUiO5VARrAOaEAIjFhoQAJgAMEgKwBaKQoCMskFXoATEXHHS5ilWqoALDjgBinOACdxygHRSp6kEQIAVE8hEBPNABmUDhgsAC%2BQA" target="_blank" rel="noopener">NOAA Storm Events Database ↗</a>
+      <p>Every trip of Chicago's bike-share system, 2013–2026, published as monthly or quarterly files by Divvy (operated by Lyft for the City of Chicago). We merged 116 files into one format and removed trips under 60 s or over 24 h, test stations and duplicates.</p>
+      <a class="source-link" href="https://divvybikes.com/system-data" target="_blank" rel="noopener">About the data (Divvy) ↗</a> · <a class="source-link" href="https://divvy-tripdata.s3.amazonaws.com/index.html" target="_blank" rel="noopener">Raw trip files ↗</a>
     </div>
     <div class="record todo">
-      <span class="part">Weather · Open-Meteo · API NOAA</span>
-      <p>We collected historical weather forecast data for Chicago from the Open-Meteo API.
-      The dataset includes daily weather information for 2022–2025, such as temperature, rainfall, snowfall, precipitation, wind speed, daylight duration and weather codes.</p>
+      <span class="part">Weather · NOAA</span>
+      <p>To write · Beth: where the storm reports come from and how they were prepared.</p>
     </div>
     <div class="record ">
       <span class="part">Calendar</span>
