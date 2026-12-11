@@ -1,8 +1,8 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>What each holiday does to a normal day</title></head><body><div id='c' role='img' aria-label="Dot plot of holiday multipliers with 95 percent intervals: Christmas, Thanksgiving, New Year and Labor Day"></div><script>
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>What each holiday does to a normal day</title></head><body><div id='c' role='img' aria-label="Dot plot of holiday multipliers with 95 percent intervals"></div><script>
 
 const Q=new URLSearchParams(location.search);
 const THEME=Q.get('theme')||'dark';           // 'dark' or 'light': change the default here to match the site
-const PAL={dark:{text:'#d9e0ea',muted:'#9aa6b6',grid:'rgba(255,255,255,.10)',blue:'#5ab0ee',orange:'#f0a05a',red:'#ff5a4d',grey:'#8793a3',band:'rgba(150,165,185,.24)',tipbg:'#111a28',tipbd:'rgba(255,255,255,.18)'},
+const PAL={dark:{text:'#e8f0ff',muted:'#9fb4d8',grid:'rgba(130,175,255,.16)',blue:'#3d8bff',orange:'#cfe3ff',red:'#ff4d5e',grey:'#8fa3c7',band:'rgba(130,175,255,.22)',tipbg:'#0a1630',tipbd:'rgba(130,175,255,.32)'},
            light:{text:'#1d2733',muted:'#5b6776',grid:'rgba(0,0,0,.10)',blue:'#1f6fb5',orange:'#c8651b',red:'#c62d22',grey:'#8a94a0',band:'rgba(90,110,135,.17)',tipbg:'#ffffff',tipbd:'rgba(0,0,0,.18)'}};
 const C=PAL[THEME]||PAL.dark;
 document.documentElement.style.setProperty('--text',C.text);
@@ -38,6 +38,16 @@ const root=document.getElementById('c');
 function timeAxis(svg,x,m,W,H,yearsFrom,yearsTo){for(let yr=yearsFrom;yr<=yearsTo;yr++){const t=Date.UTC(yr,0,1);el('line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:C.grid},svg);txt(svg,yr,{x:x(t)+4,y:H-8,fill:C.muted,'font-size':11})}}
 function yAxis(svg,y,ticks,m,W,f){ticks.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v===0?C.muted:C.grid},svg);txt(svg,f?f(v):fmt(v),{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})})}
 
+const st2=document.createElement('style');
+st2.textContent=`.bar{position:absolute;left:8px;right:8px;top:2px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;z-index:5}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.bar button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.bar button:focus-visible{outline:2px solid ${C.blue}}
+.bar .tabs button{border-radius:6px}`;
+document.head.appendChild(st2);
+function mkGroup(bar,cls,items,get,set){const g=document.createElement('div');g.className='grp '+cls;items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{set(v);render()};g.appendChild(b)});bar.appendChild(g);return {g,sync(){[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(get())))}}}
+
 const D=[{"name":"Christmas","m":0.272,"lo":0.207,"hi":0.358},{"name":"Thanksgiving Day","m":0.37,"lo":0.27,"hi":0.5},{"name":"Rest of Thanksgiving week","m":0.712,"lo":0.624,"hi":0.811},{"name":"New Year","m":0.914,"lo":0.696,"hi":1.201},{"name":"Labor Day","m":1.095,"lo":0.807,"hi":1.487}];
 
 function render(){root.innerHTML='';const W=innerWidth,H=innerHeight,m={l:Math.min(200,W*.36),r:W-96,t:36,b:30};const svg=el('svg',{width:W,height:H},root);
@@ -48,7 +58,7 @@ function render(){root.innerHTML='';const W=innerWidth,H=innerHeight,m={l:Math.m
  D.forEach((r,i)=>{const cy=m.t+rh*(i+.5),clear=r.hi<1||r.lo>1,col=clear?C.red:C.grey;
   txt(svg,r.name,{x:m.l-12,y:cy+4,'text-anchor':'end',fill:C.text,'font-size':12.5});
   el('line',{x1:x(r.lo),x2:x(r.hi),y1:cy,y2:cy,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'},svg);
-  el('circle',{cx:x(r.m),cy:cy,r:6,fill:col,stroke:THEME==='dark'?'#0b1220':'#fff','stroke-width':2},svg);
+  el('circle',{cx:x(r.m),cy:cy,r:6,fill:col,stroke:THEME==='dark'?'#061127':'#fff','stroke-width':2},svg);
   const pc=Math.round((r.m-1)*100);txt(svg,(pc>0?'+':'−')+Math.abs(pc)+' %',{x:W-84,y:cy+4,fill:clear?C.text:C.muted,'font-size':12.5,'font-weight':clear?600:400});
   const hit=el('rect',{x:0,y:cy-rh/2,width:W,height:rh,fill:'transparent'},svg);
   hit.addEventListener('pointermove',e=>showTip(`<b>${r.name}</b><br>×${r.m.toFixed(2)} a normal day (${pc>0?'+':'−'}${Math.abs(pc)} %)<br>95 % interval: ×${r.lo.toFixed(2)} to ×${r.hi.toFixed(2)}`,e.clientX,e.clientY));hit.addEventListener('pointerleave',hideTip)})}
