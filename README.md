@@ -59,8 +59,9 @@ permalink: /
       <a class="source-link" href="https://divvybikes.com/system-data" target="_blank" rel="noopener">About the data (Divvy) ↗</a> · <a class="source-link" href="https://divvy-tripdata.s3.amazonaws.com/index.html" target="_blank" rel="noopener">Raw trip files ↗</a>
     </div>
     <div class="record todo">
-      <span class="part">Weather · NOAA</span>
-      <p>To write · Beth: where the storm reports come from and how they were prepared.</p>
+      <span class="part">Weather · Open-Meteo · NOAA</span>
+      <p>We collected historical weather forecast data for Chicago from the Open-Meteo API. The dataset includes daily weather information from 2022 to 2025, such as temperature, rainfall, snowfall, precipitation, wind speed, daylight duration, and weather codes. We also incorporated records of major weather events in Chicago from the NOAA Storm Events Database for the same period.</p>
+      <a class="source-link" href="https://open-meteo.com/en/docs/gfs-api?timezone=America%2FChicago&amp;latitude=41.85&amp;longitude=-87.65&amp;time_mode=time_interval&amp;start_date=2026-01-01&amp;end_date=2026-10-21&amp;api_mode=historical_forecast&amp;hourly=&amp;minutely_15=rain,temperature_2m,snowfall,sunshine_duration,weather_code,is_day&amp;daily=weather_code" target="_blank" rel="noopener">Open-Meteo Historical Forecast API ↗</a> · <a class="source-link" href="https://www.ncei.noaa.gov/access/storm-events-database/search?d=N4IgzgLghhCmAyBLSIBcBtEBJANjxAdgPbIgC6ANCLAG6wERIoYgASUiO5VARrAOaEAIjFhoQAJgAMEgKwBaKQoCMskFXoATEXHHS5ilWqoALDjgBinOACdxygHRSp6kEQIAVE8hEBPNABmUDhgsAC%2BQA" target="_blank" rel="noopener">NOAA Storm Events Database ↗</a>
     </div>
     <div class="record ">
       <span class="part">Calendar</span>
