@@ -1,82 +1,94 @@
-<!-- WHAT IS A NORMAL DAY? (Laure)
+<!-- WHAT IS A NORMAL DAY? (Laure) · version 2, follows the plan: rhythm, calendar, weather (text only), model, cells
      Rule for titles: kicker = the real topic, title = the medical metaphor.
-     Plots: assets/plots/normal_expected.html, normal_week.html, normal_holidays.html, normal_weather.html, normal_range.html -->
+     Plots: assets/plots/normal_rhythm.html, normal_calendar.html, normal_holidays.html, normal_model.html -->
+
+<style>
+  #normal-day.tight .section { padding-top: 26px; padding-bottom: 26px; }
+  #normal-day.tight .section:first-child { padding-top: 0; }
+</style>
 <section id="normal-day" class="tight">
 
-  <!-- Screen 1: the resting heartbeat -->
+  <!-- 1. Zoom on the heart: the rhythm of the city -->
   <div class="section">
-    <p class="kicker">Trips per day</p>
+    <p class="kicker">The rhythm of the city</p>
     <h2>The resting heartbeat</h2>
     <div class="panel">
       <p class="lead">Before we can say that a day is sick, we need to know what a healthy one looks like. A normal day is not a flat line: Chicago's heart slows down and speeds up all the time, and most of these changes are healthy. Our task is to learn this rhythm so well that only the real irregularities stand out.</p>
-      <p>On a typical day, about 14,900 trips start from a Divvy station. The range is wide: 261 trips on the quietest day of 2022–2025 (winter storm Elliott, 23 December 2022) and 35,280 on the busiest. Most of this variation is regular. The median July day has about 5.8 times the trips of the median January day, and the curve rises and falls in the same smooth hump every year.</p>
-      <p class="hint">Move the cursor along the curves to read each day.</p>
+      <p>On a typical day, about 14,900 trips start from a Divvy station, but the range is wide: 261 trips on the quietest day of 2022–2025 (winter storm Elliott, 23 December 2022) and 35,280 on the busiest (9 July 2022). Most of this variation is regular, and it comes in three beats of different speed.</p>
+      <ul>
+        <li><strong>The year.</strong> One smooth wave: the median July day has about 5.8 times the trips of the median January day, with the same shape every year.</li>
+        <li><strong>The week.</strong> It changes with the season. In summer, trips climb through the week and peak on Saturday. In winter, Monday to Thursday are the busiest and the weekend, especially Sunday, is the quietest.</li>
+        <li><strong>The day.</strong> On weekdays, two commuting peaks at 8:00 and 17:00. On weekends, one wide peak in the afternoon. The morning peak comes mostly from members going to work, while casual riders spread their trips over midday and the evening.</li>
+      </ul>
+      <p class="hint">Switch between the tabs, and pick a year or a season. Hover over a box or a bar to read the numbers.</p>
       <div class="figure">
-        <iframe src="{{ '/assets/plots/normal_expected.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="Observed and expected trips per day, 2022 to 2025"></iframe>
+        <iframe src="{{ '/assets/plots/normal_rhythm.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="The rhythm of the city through the year, the week and the day"></iframe>
       </div>
-      <p class="caption">Blue: observed trips. Dotted orange line: trips expected by our final model (calendar and weather). Red crosses: the five days flagged as abnormal. Most of the time, the two lines beat together.</p>
+      <p class="caption">Daily trips in 2022–2025. Through the year: the middle half of the days in each month. Through the week: typical trips on each weekday as a share of the week's average, on ordinary days (no holiday, school break or day around a holiday). Both rhythms must be in the model: a model that thinks every weekday looks the same would be wrong in either season.</p>
     </div>
   </div>
 
-  <!-- Screen 2: the calendar, season, week, year -->
+  <!-- 2. The organs: calendar (and weather in text) -->
   <div class="section">
     <p class="kicker">The calendar</p>
-    <h2>The pulse of the week and of the year</h2>
+    <h2>The organs that make the heart beat faster or slower</h2>
     <div class="panel">
-      <p class="lead">Three slow signals from the calendar explain most of the rhythm: the season, the day of the week, and the year.</p>
-      <p><strong>The season</strong> is the slowest pulse: one smooth wave, from the January low to the July–August peak. <strong>The week</strong> is a faster one, and it changes with the seasons. In summer, trips climb through the week and peak on Saturday. In winter, the busiest days are Monday to Thursday, and the weekend, especially Sunday, is the quietest. <strong>The year</strong> sets the level: 2023 and 2024 were about 9&nbsp;% busier than 2022, and 2025 came back to the 2022 level.</p>
-      <p class="hint">Hover over a bar to see the typical number of trips for that day.</p>
+      <p class="lead">Two things push the beat away from its usual rhythm: the calendar and the weather. We start with the calendar. Not every part of it matters, so we tested them one by one.</p>
+      <p>We built our own calendar of 2022–2025: public holidays, the winter and spring breaks of Chicago's public schools, and the days around the holidays (the day before, the bridge day after, long weekends, Thanksgiving week). Each day is compared with an ordinary day of the same weekday in the same season, so that a July 4th is not compared with a January Monday.</p>
+      <p class="hint">Hover over a day to see what it is.</p>
       <div class="figure">
-        <iframe src="{{ '/assets/plots/normal_week.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="340" loading="lazy" title="Typical trips per weekday in winter and in summer"></iframe>
+        <iframe src="{{ '/assets/plots/normal_calendar.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="270" loading="lazy" title="The calendar of 2022 to 2025, day by day"></iframe>
       </div>
-      <p class="caption">Typical trips on each weekday (median of the days in 2022–2025), as a share of the average of the week in that season. The same week looks very different in winter and in summer, which is why the model needs a weekday effect that changes with the season.</p>
-    </div>
-  </div>
+      <p class="caption">Every day of 2022–2025, one row per year. Most days are ordinary. The special days come in small groups: a handful of holidays, days around them, and the two school breaks.</p>
 
-  <!-- Screen 3: holidays -->
-  <div class="section">
-    <p class="kicker">Holidays</p>
-    <h2>When the heart nearly stops</h2>
-    <div class="panel">
-      <p class="lead">Holidays are the exceptions. Two of them clearly stop the city's heart.</p>
-      <p>Christmas runs at about a quarter of a normal day (−73&nbsp;%). Thanksgiving Day runs at about a third (−63&nbsp;%), and the rest of Thanksgiving week is 29&nbsp;% lower. New Year's Day and Labor Day stay in the model, but once the season and the weekday are taken into account, their effect is small and uncertain. We tested other holidays too: Memorial Day and July 4th show no effect on the total, because members and casual riders move in opposite directions and cancel out.</p>
-      <p class="hint">Hover over a dot to see the interval.</p>
+      <h3 class="signs-title">Which parts of the calendar change the heartbeat?</h3>
+      <div class="signs">
+        <div class="card"><span class="part">Kept in the model</span><p>Christmas, Thanksgiving Day and the rest of Thanksgiving week, New Year, Labor Day. Clear effect, same direction every year.</p></div>
+        <div class="card"><span class="part">Tested, not kept</span><p>Bridge days and the day before a holiday, Juneteenth, Memorial Day and July 4th, and the winter break. They did not make the model better on days it had not seen.</p></div>
+        <div class="card"><span class="part">No effect</span><p>Spring break, long weekends and the minor holidays (Martin Luther King Day, Presidents' Day, Columbus Day, Veterans Day…). Most people still work.</p></div>
+      </div>
+
+      <p><strong>Holidays.</strong> They do not all behave alike. Christmas runs at about a quarter of a normal day (−73&nbsp;%) and Thanksgiving Day at about a third (−63&nbsp;%), and the rest of Thanksgiving week is 29&nbsp;% lower. New Year's Day and Labor Day stay in the model, but once the season and the weekday are taken into account, their effect is small and uncertain. Memorial Day and July 4th look like ordinary days in the total, but this hides two opposite movements: members ride 20–30&nbsp;% less (no commute) while casual riders ride 40–90&nbsp;% more (leisure), and the two cancel out.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/normal_holidays.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="300" loading="lazy" title="Effect of each holiday on a normal day"></iframe>
       </div>
-      <p class="caption">Effect of each holiday on a normal day in the calendar-only model: ×1 is a normal day. Lines show the 95&nbsp;% interval. Red: the interval excludes ×1. Grey: the effect is small or uncertain.</p>
+      <p class="caption">Effect of each kept holiday on a normal day in the calendar-only model: ×1 is a normal day. Lines show the 95&nbsp;% interval. Red: the interval excludes ×1. Grey: the effect is small or uncertain.</p>
+
+      <p><strong>School breaks.</strong> Winter break looks about 16&nbsp;% quieter on weekdays, but this is mixed with the cold of late December and with people who are off between Christmas and New Year. Once Christmas and New Year are in the model, the winter break adds almost nothing and predicts unseen days slightly worse, so we leave it out. Spring break has no effect (−2&nbsp;%, the interval includes zero).</p>
     </div>
   </div>
 
-  <!-- Screen 4: weather -->
+  <!-- 2b. Weather: text only (the weather plots belong to the next section) -->
   <div class="section">
     <p class="kicker">The weather</p>
     <h2>A second organ</h2>
     <div class="panel">
       <p class="lead">The calendar knows that it is a Saturday in July, but not whether it is raining. The weather is the second thing that changes the beat.</p>
-      <p>We add three signals: how far the temperature is from the usual for that date, the rain and the snow. Wind was tested and did not improve the predictions, so it stays out. Each degree warmer than usual brings about 4&nbsp;% more trips. Rain removes trips (roughly 28&nbsp;% fewer with 10&nbsp;mm), and snow removes more (roughly a third fewer with 5&nbsp;cm). <!-- CHECK the units of precipitation_sum (mm) and snowfall_sum (cm) in the weather file before publishing these two figures. --></p>
-      <p>With the weather in the model, the typical error on days it has not seen drops from 16&nbsp;% to 12&nbsp;%, and the noise we expect on a normal day from 31&nbsp;% to 20&nbsp;% of the trips. A smaller noise means that a smaller deviation is already unusual.</p>
-      <p class="hint">Move the cursor along the curve to compare the two expectations on each day.</p>
-      <div class="figure">
-        <iframe src="{{ '/assets/plots/normal_weather.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="340" loading="lazy" title="Change in the expected trips when the weather is added"></iframe>
-      </div>
-      <p class="caption">How much the weather changes the expected trips: expected trips with the weather, compared with the calendar alone. Below zero, the weather lowers the expectation; above zero, it raises it. The three lowest points are marked. The next section follows the cold, the snow and the storms in detail.</p>
+      <p>We add three signals: how far the temperature is from the usual for that date, the rain and the snow. Wind was tested and did not improve the predictions, so it stays out. Each degree warmer than usual brings about 4&nbsp;% more trips. Rain removes trips (roughly 28&nbsp;% fewer with 10&nbsp;mm), and snow removes more (roughly a third fewer with 5&nbsp;cm). <!-- CHECK the units of precipitation_sum (mm) and snowfall_sum (cm) in the weather file before publishing these two figures. --> The next section follows the cold, the snow and the storms in detail.</p>
     </div>
   </div>
 
-  <!-- Screen 5: the model and its normal range -->
+  <!-- 3. The model: calendar only, then + weather -->
   <div class="section">
     <p class="kicker">The model</p>
-    <h2>Reading the normal range</h2>
+    <h2>Does the weather sharpen the pulse?</h2>
     <div class="panel">
-      <p class="lead">The model gives every day an expected number of trips, built from the calendar and the weather. Like the reference range on a lab result, it is not a single value but a range inside which a healthy day falls.</p>
-      <p>Real days scatter around the expectation, and bike trips scatter more than a simple coin-toss model allows. We therefore use a negative binomial distribution, which has its own parameter for the noise. A day is flagged only when it falls so far outside its range that chance is a poor explanation, whether it is a rise or a drop. Because we test every day, we apply the Benjamini–Hochberg correction, which keeps false alarms below 5&nbsp;% of the flagged days.</p>
-      <p class="hint">Choose a year and move the cursor along the curves.</p>
+      <p class="lead">The model gives every day an expected number of trips. Like the reference range on a lab result, it is not a single value but a range inside which a healthy day falls. We build it in two steps, and ask whether the second one measures the pulse better.</p>
+      <p>Real days scatter around the expectation, and bike trips scatter more than a simple coin-toss model allows. We therefore use a negative binomial distribution, which has its own parameter for the noise. A day is flagged only when it falls so far outside its range that chance is a poor explanation, whether it is a rise or a drop.</p>
+      <p><strong>Step 1: calendar only.</strong> Season, weekday, the five kept holidays and the level of each year. <strong>Step 2: calendar and weather.</strong> The same model plus temperature, rain and snow.</p>
+      <p class="hint">Start on 2024 with the calendar only: three days in January are flagged. Then click "Calendar + weather".</p>
       <div class="figure">
-        <iframe src="{{ '/assets/plots/normal_range.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="440" loading="lazy" title="Observed and expected trips with their normal range"></iframe>
+        <iframe src="{{ '/assets/plots/normal_model.html' | relative_url }}?year=2024&model=A&v={{ site.time | date: '%s' }}" height="460" loading="lazy" title="Observed and expected trips with their normal range, with and without the weather"></iframe>
       </div>
-      <p class="caption">Grey band: the range in which 95&nbsp;% of normal days should fall. Dotted orange line: expected trips. Blue: observed trips. Red crosses: flagged days. About one day in twenty falls outside the band just by chance (78 of 1,461 days here, 5.3&nbsp;%). Only 5 are flagged, because a flag needs a much stronger signal once we correct for testing every day.</p>
-      <p>The same model is fitted to each of the 37 cells. Each cell starts from the city's expectation and learns only its own share of it. That is what lets the next sections hear a single neighbourhood.</p>
+      <p class="caption">Grey band: the range in which 95&nbsp;% of normal days should fall. Dotted line: expected trips. Blue: observed trips. Red crosses: flagged days. About one day in twenty falls outside the band just by chance (78 of 1,461 days with the weather), which is why a flag needs a much stronger signal, once we correct for testing every day.</p>
+
+      <h3 class="signs-title">What the weather changes</h3>
+      <div class="signs">
+        <div class="card"><span class="part">Error on unseen days</span><p>The typical error falls from 15.8&nbsp;% to 11.6&nbsp;%.</p></div>
+        <div class="card"><span class="part">Noise of a normal day</span><p>From 31&nbsp;% to 20&nbsp;% of the trips: a smaller deviation is already unusual.</p></div>
+        <div class="card"><span class="part">Flagged days</span><p>From 9 to 5. The four that disappear are the cold wave of 14–16 January 2024 and the snowstorm of 29 November 2025: the weather explains them.</p></div>
+      </div>
+      <p>Yes, the weather measures the pulse better: the model predicts days it has not seen with a smaller error, and it stops crying wolf on bad-weather days. The five days that remain flagged are the ones that neither the calendar nor the weather can explain, and they are the days worth investigating.</p>
     </div>
 
     <!-- Expandable explanation: the model -->
@@ -93,8 +105,8 @@
       <p>
         <strong>The model:</strong>
         trips ~ NegBin(μ, α), with variance μ + αμ².
-        log μ = weekday + smooth annual wave (3 sine and cosine pairs) + weekend × season + 5 holiday flags (Christmas, Thanksgiving Day, Thanksgiving week, New Year, Labor Day) + year level + temperature compared with its usual value (with a curved term) + log(1 + rain) + log(1 + snow).
-        It has 28 parameters. The noise level α is 0.094 with the calendar alone and 0.040 with the weather.
+        log μ = weekday + smooth annual wave (3 sine and cosine pairs) + weekend × season + 5 holiday flags (Christmas, Thanksgiving Day, Thanksgiving week, New Year, Labor Day) + year level, and, in step 2, temperature compared with its usual value (with a curved term) + log(1 + rain) + log(1 + snow).
+        It has 24 parameters with the calendar only and 28 with the weather. The noise level α is 0.094 with the calendar alone and 0.040 with the weather.
       </p>
 
       <p>
@@ -114,7 +126,7 @@
 
       <p>
         <strong>How is a day flagged?</strong>
-        Each day gets a two-sided p-value: how unlikely is a count at least this far from the expectation, if the day is normal? With 1,461 days tested, we use the Benjamini–Hochberg procedure at 5&nbsp;%.
+        Each day gets a two-sided p-value: how unlikely is a count at least this far from the expectation, if the day is normal? With 1,461 days tested, we use the Benjamini–Hochberg procedure at 5&nbsp;%, which keeps false alarms below 5&nbsp;% of the flagged days.
       </p>
 
       <p>
@@ -127,9 +139,14 @@
   </details>
   </div>
 
-  <!-- Screen 6: transition -->
+  <!-- 4. Bridge to the cells -->
   <div class="section">
-    <p class="lead muted">Now that we know what a normal heartbeat sounds like, we can listen for the days when it skips.</p>
+    <p class="kicker">Zooming in</p>
+    <h2>Listening to each part of the city</h2>
+    <div class="panel">
+      <p class="lead">The city's heart is steady, but a festival, a parade or a closed bridge moves one neighbourhood, not the whole city. To hear these, we have to listen closer.</p>
+      <p>We cut Chicago into 37 cells and fit the same model to each one. A cell starts from the city's expectation, with the weather already inside it, and learns only its own rhythm of the week and the season. Cells are very unequal: from a median of 13 trips a day in the quietest cell to 2,775 in the busiest. A quiet cell has a wide normal range, so only a big event stands out there. The next sections follow what these cells hear.</p>
+    </div>
   </div>
 
 </section>

@@ -21,10 +21,10 @@ permalink: /
 <section id="rq1">
 
   <!-- Laure's section -->
-  <div class="section">
-  <p class="kicker">2 · Vital signs</p>
-  <h2>What is a normal day?</h2>
-</div>
+  <div class="section" style="padding-bottom:0">
+    <p class="kicker">2 · Vital signs</p>
+    <h2>What is a normal day?</h2>
+  </div>
   {% include normal_day.html %}
 
   <!-- Beth's weather analysis -->
@@ -62,9 +62,10 @@ permalink: /
       <span class="part">Weather · NOAA</span>
       <p>To write · Beth: where the storm reports come from and how they were prepared.</p>
     </div>
-    <div class="record todo">
+    <div class="record ">
       <span class="part">Calendar</span>
-      <p>To write · Laure: holidays, school breaks and other calendar days.</p>
+      <p>A calendar of 2022–2025 that we built ourselves, one row per day. Public holidays (US federal and Illinois) come from the Python package <code>holidays</code>. The winter and spring breaks come from the official calendars of Chicago Public Schools (CPS), whose first and last days off we entered by hand for each school year. The days around holidays (the day before, bridge days, long weekends, Thanksgiving week) are computed from these two parts.</p>
+      <a class="source-link" href="https://pypi.org/project/holidays/" target="_blank" rel="noopener">Python package holidays ↗</a> · <a class="source-link" href="https://cps.edu/globalassets/cps-pages/calendar/25-26/district-calendar-english_25.26.pdf" target="_blank" rel="noopener">CPS calendar 2025–26 ↗</a> · <a class="source-link" href="https://www.cps.edu/globalassets/cps-pages/calendar/cps-2023-2024-calendar_english-1.pdf" target="_blank" rel="noopener">CPS calendar 2023–24 ↗</a> · <a class="source-link" href="https://www.cps.edu/globalassets/cps-pages/calendar/cps-2022-2023-calendar-english.pdf" target="_blank" rel="noopener">CPS calendar 2022–23 ↗</a>
     </div>
     <div class="record">
       <span class="part">Events</span>
