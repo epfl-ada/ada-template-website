@@ -26,9 +26,10 @@ permalink: /
     <h2>What is a normal day?</h2>
   </div>
   {% include normal_day.html %}
-
-  <!-- Beth's weather analysis -->
   {% include rq1.html %}
+  {% include normal_day_b.html %}
+  {% include rq1_b.html %}
+  {% include normal_day_cells.html %}
 
 </section>
 

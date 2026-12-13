@@ -1,4 +1,4 @@
-<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Does the weather improve the pulse?</title></head><body><div id='c' role='img' aria-label="Observed and expected daily trips with the 95 percent normal range, calendar only or calendar plus weather"></div><script>
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Model A and model B</title></head><body><div id='c' role='img' aria-label="Observed and expected daily trips with the 95 percent normal range, calendar only or calendar plus weather"></div><script>
 
 const Q=new URLSearchParams(location.search);
 const THEME=Q.get('theme')||'dark';           // 'dark' or 'light': change the default here to match the site
@@ -52,8 +52,9 @@ const D={"t0":1640995200000,"obs":[2514,2007,3021,4324,2635,2758,2367,2540,2080,
 
 let YEAR=+(Q.get('year')||2023),MOD=Q.get('model')||'A';
 const bar=document.createElement('div');bar.className='bar';document.body.appendChild(bar);
-const gM=mkGroup(bar,'tabs',[['A','Calendar only'],['B','Calendar + weather']],()=>MOD,v=>MOD=v);
+const gM=mkGroup(bar,'tabs',[['A','Model A'],['B','Model B']],()=>MOD,v=>MOD=v);
 const gY=mkGroup(bar,'sub',[2022,2023,2024,2025].map(v=>[v,String(v)]),()=>YEAR,v=>YEAR=v);
+if(Q.get('lock')){MOD=Q.get('lock');gM.g.style.display='none'}
 function ixr(xs,ys){return [...xs].reverse().map((x,i)=>'L'+x.toFixed(1)+' '+[...ys].reverse()[i].toFixed(1)).join('')+'Z'}
 function render(){root.innerHTML='';gM.sync();gY.sync();const M=D[MOD];
  const W=innerWidth,H=innerHeight,nar=W<560,m={l:46,r:14,t:bar.offsetHeight+(nar?56:38),b:26};const svg=el('svg',{width:W,height:H},root);
@@ -67,7 +68,7 @@ function render(){root.innerHTML='';gM.sync();gY.sync();const M=D[MOD];
  el('path',{d:pathOf(xs,ix.map(i=>y(D.obs[i]))),fill:'none',stroke:C.blue,'stroke-width':1.2},svg);
  let out=0,fl=0;ix.forEach((i,k)=>{if(D.obs[i]<M.lo[i]||D.obs[i]>M.hi[i])out++;if(M.flag[i]){fl++;cross(svg,xs[k],y(D.obs[i]),C.red)}});
  legend(svg,[{label:'Observed',col:C.blue},{label:'Expected',col:C.orange,dash:'2 3'},{label:nar?'Range (95 %)':'Normal range (95 %)',kind:'band',col:C.band},{label:'Flagged',kind:'cross',col:C.red}],m.l-38,bar.offsetHeight+14);
- const lab=`${YEAR}, ${MOD==='A'?'calendar only':'calendar + weather'}: ${out} days outside the range, ${fl} flagged`;
+ const lab=`${YEAR}, ${MOD==='A'?'model A':'model B'}: ${out} days outside the range, ${fl} flagged`;
  txt(svg,lab,nar?{x:8,y:bar.offsetHeight+38,fill:C.text,'font-size':11.5}:{x:W-m.r,y:bar.offsetHeight+18,'text-anchor':'end',fill:C.text,'font-size':11.5});
  const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg),vl=el('line',{y1:m.t,y2:H-m.b,stroke:C.muted,visibility:'hidden'},svg);
  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=ev.clientX-r.left,k=Math.max(0,Math.min(ix.length-1,Math.round((px-m.l)/(W-m.l-m.r)*(ix.length-1)))),i=ix[k];
