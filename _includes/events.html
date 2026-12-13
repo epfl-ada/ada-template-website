@@ -1,0 +1,28 @@
+<!-- 1. DATA, medical history: the events (Sophie + Gresi)
+     Events from data/external/events.csv; plots from website_plots_events.ipynb (main repo) -->
+<div class="panel">
+  <p class="lead">Every crowd is a small shock for the patient. We listed the events of 2022–2025: 1,931 event-days in 66 places, from a Cubs game to the Chicago Marathon.</p>
+  <p>Home games come from the schedules of the city's 7 teams, concerts in clubs and theatres from a concert listing, and the rest (festivals, races, parades, stadium concerts, protests, the Democratic National Convention) was collected by hand, with one source per event. Each event is placed in the neighbourhood of its venue; races and parades at their start.</p>
+  <p>To compare them, we sorted the events into seven types, using only the kind of event and its venue, never its effect on the bikes: <b>stadium concerts</b>, <b>outdoor games</b> (Wrigley Field, Rate Field, Soldier Field), <b>races</b>, <b>parades</b>, <b>festivals</b>, <b>indoor games</b> (United Center, Wintrust Arena) and <b>club concerts</b>.</p>
+  <p class="hint">Hover a dot to see the place and its events. Click a type in the legend to hide it.</p>
+  <div class="figure">
+    <iframe src="{{ '/assets/plots/events_map.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="620" loading="lazy" title="Where the events happen"></iframe>
+  </div>
+  <p class="caption">One dot per place, sized by its number of event-days in 2022–2025. Most events are in the centre and along the lake.</p>
+  <p>The patient's agenda follows the seasons: two thirds of the event-days fall between April and September, when baseball and festivals fill the summer, while indoor games and club concerts keep going all winter. Almost 60 % fall on a Friday, Saturday or Sunday.</p>
+  <p class="hint">Choose per month or per weekday.</p>
+  <div class="figure">
+    <iframe src="{{ '/assets/plots/events_calendar.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="430" loading="lazy" title="When the events happen"></iframe>
+  </div>
+  <p class="caption">Event-days per year, by type of event.</p>
+</div>
+
+<details class="casefile">
+  <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How did we build the list of events?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+  <div class="cf-body">
+    <p><b>Why these sources?</b> No single list covers every event in Chicago. Games have official schedules (MLB and ESPN), and one website lists the concerts of clubs and theatres. Big one-off events have no common list, so we collected them by hand and kept one source per event, to be able to check each one.</p>
+    <p><b>Why one neighbourhood per event?</b> Our trips are counted per neighbourhood (the 37 cells) and per day, so each event goes to the cell of its venue. Races and parades cross several cells: here they sit at their start, and their whole route is used in the examination of symptoms (section 4).</p>
+    <p><b>Why types from the venue?</b> The types must be set before looking at the trips. Grouping events by their effect would be circular: we could no longer ask whether types have different effects. Games are split by venue, because an open-air stadium and an indoor arena do not empty the same way.</p>
+    <p><b>What is missing?</b> The lists are not complete: small neighbourhood events, private events and most street closures are not in them. Shows, protests, the convention and the Marathon expo are too few to form a type, so they are only shown here.</p>
+  </div>
+</details>

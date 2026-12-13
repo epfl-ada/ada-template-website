@@ -1,0 +1,33 @@
+<!-- WEATHER ANALYSIS (Beth), second part: A vs B -->
+<section id="weather-analysis-b" class="tight">
+
+  <!-- Screen 5: calendar and weather models -->
+  <div class="section">
+    <p class="kicker">Comparing the readings</p>
+    <h2>What changes when the model knows the weather?</h2>
+    <div class="panel">
+      <p class="lead">Model A considers calendar information. Model B also includes weather variables. We compare their predictions and flags on the same dates.</p>
+      <p>
+        Four days flagged by model A were no longer flagged by model B. This pattern is consistent with weather information helping to account for some of the deviations from the calendar-based predictions. However, the change in flags cannot be attributed solely to weather, as the models also differ in their estimated variability.
+        Five days remained flagged after weather variables were included. These include days that coincided with a severe winter storm in February 2022, severe winter conditions before Christmas 2022, and flash flooding in July 2023. Weather may have contributed to these anomalies, but it may not have been fully captured by the variables included in model B. Alternatively, other factors may also have played a role.
+        On March 5, 2022, observed bike-share trips were higher than predicted by both models. On the same day, Chicago Fire hosted its season home opener against Orlando City at Soldier Field, with an announced attendance of 25,477. The match is a plausible contributor to the increased activity, although trip-level spatial and temporal analysis would be needed to assess whether bike-share use was associated with the event.
+      </p>
+      <p class="hint">Hover over the bars to compare observed trips, predictions and Pearson residuals.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-model-comparison.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="650" loading="lazy" title="Predictions and Pearson residuals for flagged days"></iframe>
+      </div>
+      <p class="caption">Upper panel: observed trips and predicted means from A and B. Lower panel: Pearson residuals, standardized using each model's estimated variability. Labels identify which model flagged each day.</p>
+      <p>A flag disappearing does not mean that weather explains the entire anomaly. The models have different estimated dispersions, which also affect residuals and flags. A remaining flag does not rule out a contribution from weather.</p>
+    </div>
+  </div>
+
+  <!-- Screen 6: limits and transition -->
+  <div class="section">
+    <p class="kicker">The weather report</p>
+    <h2>A clue, not a final diagnosis</h2>
+    <div class="panel">
+      <p class="lead"> Recorded major weather events coincided with changes in Chicago’s bike-share activity and were associated with anomalies detected by our model. Including weather information also changed some model predictions. These findings offer clues about the city’s rhythm, but they do not establish causality. We could therefore investigate whether other types of events are also associated with changes in bike-share usage.</p>
+    </div>
+  </div>
+
+</section>

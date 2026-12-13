@@ -1,0 +1,98 @@
+<!-- 3. RQ2 (Jeanne): when the rhythm breaks
+     Plots from website_plots.ipynb (RQ2 part), final cell model expected_cells_noevents_B2.csv -->
+<section id="rq2" class="tight">
+
+  <!-- 1. listening to every day -->
+  <div class="section">
+    <p class="kicker">3 · Anomaly detection</p>
+    <h2>When the rhythm breaks</h2>
+    <div class="panel">
+      <p>For each of the 37 neighbourhoods, the model of a normal day from RQ1 tells us how many trips to expect. Now we listen for the days that don't fit.</p>
+      <p>We listened to every neighbourhood, every day of 2022–2025: 54,057 days in total. Only 96 beat differently: 55 with far more trips than expected, 41 with far fewer.</p>
+      <p class="hint">Choose a neighbourhood and move the stethoscope along its four years.</p>
+      <div class="figure listen" data-multi>
+        <iframe src="{{ '/assets/plots/rq2_listen.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="440" loading="lazy" title="Every day of 2022–2025, one neighbourhood at a time"></iframe>
+      </div>
+      <p class="caption">Each red dot is an irregular day: far outside the usual range (blue band).</p>
+      <p>A day counts as irregular when it is far outside its usual range: for a rise, about twice the expected trips (remember Riot Fest: ×8.7).</p>
+    </div>
+
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How did we find the irregular days?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>The expected trips.</b> The model of a normal day from RQ1 gives, for each neighbourhood and each day, how many trips to expect, and how much they usually vary.</p>
+        <p><b>Why change the model?</b> If the model learns from event days, it treats them as normal and can no longer hear them. So we trained it only on days without events, and let temperature count more in winter (+6 % per °C) than in summer (+1.2 %). With these two changes, irregular days went from 75 to 96, the measured effect of games from +5 % to +9 %, and the share of rises with a cause from 40 % to 53 %.</p>
+        <p><b>Why a p-value?</b> For each day, it says how unlikely the observed number of trips is under the model. A quiet neighbourhood needs a bigger change than a busy one to stand out.</p>
+        <p><b>Why Benjamini–Hochberg?</b> With 54,057 days tested, a plain 5 % threshold would flag about 2,700 ordinary days by luck. Bonferroni would be so strict that it misses real events. Benjamini–Hochberg keeps false alarms below 5 % of the flagged days.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 2. the diagnosis: triage + placebo -->
+  <div class="section">
+    <p class="kicker">Matching with events</p>
+    <h2>The diagnosis</h2>
+    <div class="panel">
+      <p>For each irregular day, we looked for a cause on the same day and in the same place: an event (a game, a festival, a race…), a holiday, or a storm.</p>
+      <p class="hint">Hover a square to read its diagnosis.</p>
+      <div class="figure triage">
+        <iframe src="{{ '/assets/plots/rq2_triage.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="The 96 irregular days sorted by cause"></iframe>
+        <button class="replay" type="button">Mix again</button>
+      </div>
+      <p class="caption">The 96 irregular days, sorted by cause. Open squares: no cause found.</p>
+
+      <p>But a cause could also be there by chance: Chicago has events almost every day. So we gave the same test to ordinary days, like a placebo. 53 % of rises have an event or a holiday, against only 10 % of ordinary days. 95 % of drops have bad weather, against 21 % of ordinary days.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq2_placebo.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="290" loading="lazy" title="Irregular days vs placebo"></iframe>
+      </div>
+      <p class="caption">Irregular days have a cause far more often than chance would give.</p>
+
+      <h3 class="signs-title">28 days without a diagnosis</h3>
+      <div class="signs compact">
+        <div class="card"><span class="part">Missing from our list · 10</span><p>Something happened, but not in our event list or not in this cell, like the Marathon route crossing several cells.</p></div>
+        <div class="card"><span class="part">Model error · 4</span><p>The model expected the wrong thing, like the first warm spring days or Christmas.</p></div>
+        <div class="card"><span class="part">Unknown · 14</span><p>We found no cause.</p></div>
+      </div>
+    </div>
+
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How did we match the causes?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>Which causes?</b> Our event list (games, concerts, festivals, races, parades…), NOAA storm reports (without drought, rip current and high surf, which cannot change daily trips), and calendar days the model does not know, such as Christmas Eve or school breaks.</p>
+        <p><b>In which order?</b> A day can have several possible causes, for example a game on a stormy day, so we pick the most likely one. For a rise, an event comes first, then a calendar day: bad weather never brings more riders. For a drop, bad weather comes first, then an event, then a calendar day.</p>
+        <p><b>Why a placebo?</b> Chicago has events almost every day, so a cause can match by chance. The same matching on ordinary days gives that chance level.</p>
+        <p><b>How did we sort the unexplained days?</b> For each one, we looked for clues: an unusually warm day, a race or event in a neighbouring cell, a change in the station network, or a manual check. This gave three kinds: missing from our list, model error, or unknown.</p>
+        <p><b>What else did we check?</b> The strongest days are the most reliable: 64 % of the 25 biggest rises have a cause. Riot Fest weighs a lot: without it, only 2.9 % of Big events are detected. A dispersion that changes with the season was also tried, but brought no gain.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 3. hearing test -->
+  <div class="section">
+    <p class="kicker">Detection limit</p>
+    <h2>Too quiet to hear</h2>
+    <div class="panel">
+      <p>So why are so few events detected? Only 7.7 % of Big events and 0.7 % of games stand out.</p>
+      <p>Events do change the trips: on average +19 % for a Big event, +11 % for a game. But a day needs about ×2.2 to be heard. On a typical day, only two events are that loud: Riot Fest and the Chicago Half Marathon. The others are heard at most on their busiest days. Most events are simply too quiet for one day in one neighbourhood. Other shocks are too spread out: wildfire smoke and the 2024 solar eclipse lowered trips across the whole city, but not enough in any single neighbourhood to be flagged.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq2_hearing.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="410" loading="lazy" title="Hearing test"></iframe>
+      </div>
+      <p class="caption">Each dot is one event, on its typical day. Almost all stay below the line.</p>
+    </div>
+  </div>
+
+  <!-- 4. members vs casual riders -->
+  <div class="section">
+    <p class="kicker">Members vs casual riders</p>
+    <h2>Two blood types, two reactions</h2>
+    <div class="panel">
+      <p>Members and casual riders don't react the same way. Members mostly ride to work: their trips follow the city's routine, so events change them only a little. Casual riders ride for pleasure: they come out for festivals and games, and react about twice as strongly. When a storm hits, everyone stays home.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq2_riders.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="390" loading="lazy" title="Members vs casual riders"></iframe>
+      </div>
+      <p class="caption">Casual riders follow celebrations; storms stop everyone.</p>
+    </div>
+    <p class="lead muted">In short, bikes hear the big shocks well — storms, major festivals — but most of the city's events are too quiet for one day in one neighbourhood. Does each kind of event leave its own trace? That is what our next doctors examine.</p>
+  </div>
+
+</section>

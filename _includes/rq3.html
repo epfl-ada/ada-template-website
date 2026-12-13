@@ -1,0 +1,115 @@
+<!-- 4. RQ3/4 (Sophie + Gresi): event signatures
+     Analysis: event_types.ipynb (Sophie) and spatial_analysis.ipynb (Gresi), main repo.
+     Plots from website_plots_events.ipynb (Sophie); Gresi's part is in rq3_where.html -->
+<section id="rq3" class="tight">
+
+  <!-- 1. the question -->
+  <div class="section">
+    <p class="kicker">4 · Event signatures</p>
+    <h2>Can we tell the illness from its symptoms?</h2>
+    <div class="panel">
+      <p class="lead">Each type of event is an illness, and the trace it leaves in the bike trips is its symptoms. Our question: do different types of events leave different traces in bike trips, and do events of the same type look alike?</p>
+      <p>For every event, we compare the trips of its neighbourhood with a normal day of that neighbourhood, and read four kinds of symptoms: <b>when</b> people ride (time of day), <b>who</b> rides (members or casual riders, e-bikes), <b>how much</b> the trips rise, and <b>where</b> the change spreads. Then comes a blind test: we hide the type of an event and try to guess it from its symptoms alone.</p>
+      <p>Each event counts once, even if it lasts several days: 977 events of the seven types. Days with a storm or a holiday are left out, since the weather or the holiday changes the trips by itself.</p>
+    </div>
+  </div>
+
+  <!-- 2. when -->
+  <div class="section">
+    <p class="kicker">Time of day</p>
+    <h2>Every illness has its own heartbeat</h2>
+    <div class="panel">
+      <p>Events move trips to other hours of the day. After a stadium concert, the share of the day's trips that start at 23 h jumps from 2 % to almost 10 %: the whole crowd rides home at once. Outdoor games and festivals add a smaller evening peak. Races move trips to the morning (at 10 h, 11 % of the day's trips instead of 6 %), and parades a little to midday. Indoor games and club concerts barely change the rhythm.</p>
+      <p class="hint">Choose a type of event.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_heartbeat.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="400" loading="lazy" title="Share of the day's trips per hour, event days vs normal days"></iframe>
+      </div>
+      <p class="caption">Share of the day's trips that start at each hour, on event days (red) and on normal days (dotted), in the event's neighbourhood.</p>
+    </div>
+
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">What is a normal day, hour by hour?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>Why not the model of RQ1?</b> The model of a normal day predicts trips per day, not per hour. To see when people ride, we need a normal day hour by hour.</p>
+        <p><b>Our choice: the median of nearby weeks.</b> For each event day, the normal day is the median of the same weekday, 1 to 4 weeks before and after, in the same neighbourhood. The same weekday, because a Saturday does not look like a Monday; nearby weeks, because the season and the daylight change slowly; the median, because one unusual day among them does not move it. Days with an event in the neighbourhood, holidays and storm days are not used as normal days.</p>
+        <p><b>Shares, not counts.</b> We compare the share of the day's trips at each hour, so that a busier day does not hide a change of rhythm. How much the day grows is measured apart: the size of the effect.</p>
+        <p><b>What we did not choose:</b> a model per hour (most neighbourhoods have only a few trips per hour, so it would mostly fit noise), or the mean of nearby weeks (a single holiday or storm would pull it).</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 3. who -->
+  <div class="section">
+    <p class="kicker">Members vs casual riders</p>
+    <h2>Who catches it</h2>
+    <div class="panel">
+      <p>Remember the two blood types: members mostly ride to work, casual riders ride for pleasure. At events with a crowd outdoors, casual riders react about twice as much as members, or more. After a stadium concert, their trips rise 40 % above the expected level, against 20 % for members; on race days, +99 % against +30 %. At festivals and indoor events, neither group reacts much.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_blood_types.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="390" loading="lazy" title="Members vs casual riders, per type of event"></iframe>
+      </div>
+      <p class="caption">Trips above the expected level, median over the events of each type. Hover a bar for its 95 % interval.</p>
+      <p>The bikes change too: the share of e-bikes rises by about 6 points on parade days, 5 on race days and 3 after stadium concerts.</p>
+    </div>
+
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How did we compare members and casual riders?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>The expected trips.</b> The model of a normal day (the final model of RQ2, trained without event days) gives the expected trips of each neighbourhood and day. RQ2 also fitted it on the trips of casual riders only. The expected trips of members are the difference: all riders minus casual riders.</p>
+        <p><b>The comparison.</b> For each event, we measure how far each group is above its expected trips (in %), then take the median over the events of each type. The 95 % interval comes from resampling the events 2,000 times (bootstrap).</p>
+        <p><b>What we did not choose:</b> the raw share of casual riders. It mixes the reaction to the event with the season and the weather (casual riders ride much more in summer), which the model takes into account.</p>
+      </div>
+    </details>
+  </div>
+
+  <!-- 4. where (Gresi) -->
+  {% include rq3_where.html %}
+
+  <!-- 5. all the symptoms -->
+  <div class="section">
+    <p class="kicker">All the symptoms</p>
+    <h2>The symptom chart</h2>
+    <div class="panel">
+      <p>Put together, the symptoms draw three families. <b>Street events</b> (races, parades) are daytime fevers: more trips in the morning or at midday, many casual riders and e-bikes, and the strongest rise of all. <b>Open-air stadium events</b> (stadium concerts, outdoor games) are evening fevers: the crowd leaves at night. <b>Indoor events</b> leave almost no trace.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_symptoms.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="The symptoms of each type of event"></iframe>
+      </div>
+      <p class="caption">Median change per type: red above normal, blue below, dark when it stays within normal variation. Time of day, casual riders and e-bikes: change in points of the day's trips. Size: in units of the model's normal variation. Last three columns: % above the expected trips, in the event's neighbourhood and around it.</p>
+
+      <h3 class="signs-title">Asymptomatic and atypical cases</h3>
+      <div class="signs compact">
+        <div class="card"><span class="part">Asymptomatic · indoor games and club concerts</span><p>No change in when people ride, who rides or how many: their crowds are probably small next to the usual trips of busy neighbourhoods, or come by other means.</p></div>
+        <div class="card"><span class="part">Atypical · festivals</span><p>Outdoors and crowded, yet in their own neighbourhood they mostly look like indoor events. They last several days in large parks, and they are the only type still felt 2.5 to 5 km away.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. the blind test -->
+  <div class="section">
+    <p class="kicker">Classification test</p>
+    <h2>The blind test</h2>
+    <div class="panel">
+      <p>Now the real question: if we hide the type of an event, can its symptoms tell us what it was? For each event, we look for the event with the most similar symptoms, and guess that it is of the same type.</p>
+      <p>With when, who and how much, the guess is right 32 % of the time, against 14 % by chance (one type in seven). Adding where raises it to 39 %, almost three times better than chance. On 2025, a year kept apart, it is right 51 % of the time.</p>
+      <p class="hint">Choose the symptoms used for the guess.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_blind_test.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="470" loading="lazy" title="The blind test: type of each event vs type of its most similar event"></iframe>
+      </div>
+      <p class="caption">Each row: the events of one type, and the type of their most similar event (% of the row). Right guesses are on the diagonal.</p>
+      <p>From when, who and how much, races are recognised best (53 %). Where helps the street events most: parades go from none to 2 of 6, and festivals from 12 % to 25 %. The mistakes tell a story too: events with a weak trace land on club concerts and indoor games, the asymptomatic types. The symptoms clearly separate crowds outdoors from indoor events, but not street events from stadium events: pairing races with stadium concerts guesses as well as pairing them with parades.</p>
+    </div>
+
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How does the blind test work?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>The symptoms.</b> Ten numbers per event: the change in the share of trips in the morning, at midday, in the evening and at night, the change in the share of casual riders and of e-bikes, the size, and the three "where" numbers. Each number is standardised, so that they all weigh the same.</p>
+        <p><b>The size.</b> How far the trips of the event's neighbourhood are above the expected trips, in units of the model's normal variation (Pearson residual): 0 is a normal day, 2 is twice the usual variation above it. Unlike a percentage, it takes into account that quiet neighbourhoods vary more.</p>
+        <p><b>Why the most similar event?</b> It is the simplest classifier (1-nearest neighbour): nothing to tune, and every guess can be explained by pointing to one real event. Each event is guessed from all the others, never from itself (leave one out).</p>
+        <p><b>Why a balanced score?</b> There are 398 club concerts and only 6 parades. A plain score would reward guessing "club concert" every time, so we average the share of right guesses over the seven types. Chance: the same test with the types shuffled 1,000 times.</p>
+        <p><b>Two checks.</b> A year kept apart: each event of 2025 is guessed only from the events of 2022–2024, so the result does not depend on the years used. A placebo for where: the same three numbers, shuffled between events, give 32 %, as without them, so the gain to 39 % is not luck.</p>
+        <p><b>What we did not choose:</b> a more complex classifier (a random forest, a neural network), which would learn the 6 parades and 19 races by heart; and types found by grouping the events by their effect (clustering), which would come from the trips we want to explain.</p>
+      </div>
+    </details>
+    <p class="lead muted">In short, each type of event has its own symptoms: a late rush home after stadium concerts, a daytime fever of casual riders for races and parades, nothing for indoor events. They are enough to recognise an event far better than chance, but not always: most events are mild, and mild cases look alike.</p>
+  </div>
+
+</section>

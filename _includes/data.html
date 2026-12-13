@@ -1,0 +1,138 @@
+<!-- 1. DATA (Jeanne): the patient's record
+     Rule for titles: kicker = the real topic, title = the medical metaphor -->
+<section id="data">
+
+  <!-- DATA OVERVIEW: what the trip data contains -->
+  <div class="section">
+    <p class="kicker">1 · Data overview</p>
+    <h2>The patient's record</h2>
+    <div class="panel">
+      <p class="lead">Every Divvy trip leaves a record. It says when and where the trip starts and ends, who rode (a member or a casual rider) and which bike was used (classic or electric). Divvy has published these records since 2013. Before using them, we checked and cleaned them.</p>
+    </div>
+
+    <div class="body-controls">
+      <p class="hint">Click on a glowing point to open that page of the record.</p>
+      <button class="show-all" type="button">Show all</button>
+    </div>
+    <div class="body-stage">
+      <svg class="body-lines" aria-hidden="true"></svg>
+      <div class="body-img">
+        <img src="{{ '/assets/img/body.jpg' | relative_url }}" alt="Translucent human body">
+        <!-- organ positions in % of the image (x, y) -->
+        <button class="dot" data-organ="brain" style="left:50%; top:6%" aria-label="Brain"><span>Brain</span></button>
+        <button class="dot" data-organ="eyes" style="left:50%; top:10.5%" aria-label="Eyes"><span>Eyes</span></button>
+        <button class="dot" data-organ="blood" style="left:52.5%; top:24%" aria-label="Blood"><span>Blood</span></button>
+        <button class="dot right" data-organ="kidneys" style="left:50%; top:34%" aria-label="Kidneys"><span>Kidneys</span></button>
+        <button class="dot right" data-organ="vessels" style="left:75%; top:42%" aria-label="Blood vessels"><span>Vessels</span></button>
+        <button class="dot right" data-organ="legs" style="left:42%; top:69%" aria-label="Legs"><span>Legs</span></button>
+      </div>
+
+      <!-- bubbles in fixed slots: 3 on the left, 3 on the right -->
+      <div class="bubble left" data-organ="brain" style="top:1%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Brain · Memory</span>
+        <span class="number">57.3 M <small>trips, 2013–2026</small></span>
+        <p>Published by Divvy in 116 files in 6 formats. We brought them to one common format with 14 columns.</p>
+        <a class="lab-label" href="#sources">Lab record · Divvy ↓</a>
+      </div>
+      <div class="bubble left" data-organ="eyes" style="top:34%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Eyes · What is recorded</span>
+        <span class="number">Time + place</span>
+        <p>Each trip has a start and end time, and a start and end place. Before 2020, the place was only a station name, so we found its position in Divvy's station files.</p>
+      </div>
+      <div class="bubble left" data-organ="blood" style="top:67%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Blood type · Member or casual</span>
+        <span class="number">2 types</span>
+        <p>Members have a yearly pass; casual riders pay for a single ride or a day pass.</p>
+      </div>
+      <div class="bubble right" data-organ="kidneys" style="top:1%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Kidneys · Cleaning</span>
+        <span class="number">1.5 % <small>removed</small></span>
+        <p>We filtered out trips under 60 s or over 24 h, test stations and duplicates. The filter is the same every year, so it creates no fake anomalies.</p>
+      </div>
+      <div class="bubble right" data-organ="vessels" style="top:34%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Blood vessels · Stations</span>
+        <span class="number">2,436 <small>stations</small></span>
+        <p>80–85 % of trips start at a station. The others start from an e-bike parked anywhere; for those, we only know the place to within about 1 km.</p>
+      </div>
+      <div class="bubble right" data-organ="legs" style="top:67%">
+        <button class="close" aria-label="Close">×</button>
+        <span class="part">Legs · Classic or electric</span>
+        <span class="number">2 bikes</span>
+        <p>Classic bikes run on muscle only, e-bikes help the rider. Since 2022, e-bikes have replaced classic bikes without adding trips. They follow the same rhythms, so they don't change what "normal" means.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATA CLEANING -->
+  <div class="section">
+    <p class="kicker">Data cleaning</p>
+    <h2>What the kidneys filtered</h2>
+    <div class="panel">
+      <div class="figure"><iframe src="{{ '/assets/plots/cleaning.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="Share of trips removed per year"></iframe></div>
+      <p class="caption">Since 2020, 1.6 to 2.8 % of trips are removed each year, almost all shorter than 60 s. Older files contain almost none: they seem to have been filtered by Divvy already. In 2022–2025, between 2.2 and 2.8 % are removed each year: far too little to create an anomaly, which needs about twice the expected trips.</p>
+    </div>
+  </div>
+
+  <!-- STUDY PERIOD -->
+  <div class="section">
+    <p class="kicker">Study period</p>
+    <h2>Why 2022–2025</h2>
+    <div class="panel">
+      <p class="lead">Before 2022, the patient was still growing: the network went from about 300 stations in 2013 to 710 in 2021, and COVID changed how people rode. Since 2022, it has behaved like an adult: the network still grows slowly, but yearly trips stay within ±3 %, the share of members and casual riders and the weekly and seasonal rhythms are stable, and e-bikes replace classic bikes rather than adding trips. A stable adult is what we need to define "normal".</p>
+      <h3 class="signs-title">Three signs of a stable patient since 2022</h3>
+      <div class="signs">
+        <div class="card"><span class="part">Same number of trips</span><p>Yearly trips stay within ±3 %.</p></div>
+        <div class="card"><span class="part">Same daily rhythm</span><p>Each year's weekday rhythm is almost identical to the 2022–2025 average. Before COVID, it was far off.</p></div>
+        <div class="card"><span class="part">Same riders</span><p>Casual riders reach about 45 % of trips every summer.</p></div>
+      </div>
+
+      <div class="figure" data-captions='["Fast growth until 2019, a COVID dip, then a plateau since 2022.", "The same summer peak and winter low every year.", "The network keeps growing, even after trips stopped growing.", "Casual riders come back every summer; e-bikes replace classic bikes without adding trips."]'>
+        <iframe src="{{ '/assets/plots/growth.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="440" loading="lazy" title="Growth of the network"></iframe>
+      </div>
+      <p class="caption">Fast growth until 2019, a COVID dip, then a plateau since 2022.</p>
+
+      <div class="figure" data-captions='["Very different before COVID, almost unchanged since 2023. 2022 is a bit apart, but we count trips per day, so it does not affect our analysis.", "Different before 2021, stable since.", "Since 2022, every year has the same balance between weekdays and weekends.", "The seasons vary a bit every year with the weather, but less since 2022. 2020 (COVID) stands apart."]'>
+        <iframe src="{{ '/assets/plots/rhythm_stability.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="380" loading="lazy" title="Stability of the rhythms"></iframe>
+      </div>
+      <p class="caption">Very different before COVID, almost unchanged since 2023. 2022 is a bit apart, but we count trips per day, so it does not affect our analysis.</p>
+    </div>
+  </div>
+
+  <!-- SPATIAL GRID -->
+  <div class="section">
+    <p class="kicker">Spatial grid</p>
+    <h2>X-ray: 37 neighbourhoods</h2>
+    <div class="panel">
+      <p class="lead">Chicago has 77 community areas, but they are very unequal: from 0 to 2,775 trips a day. In a quiet area, a few trips more or less already look like a big change, so we would only hear noise.</p>
+      <p>To hear every part of the city, we grouped quiet neighbouring areas into larger cells. Each cell must have at least 20 trips on 90 % of days from April to October. We set the rule on these months because in winter almost the whole city is quiet: asking for 20 trips in January would merge Chicago into a few huge cells and lose where things happen. Busy areas stay alone, quiet ones are grouped: 37 cells.</p>
+      <p>We also count trips per day, not per hour. Per hour, the city is almost silent: in the 77 areas, 92 % of area-hours have fewer than 20 trips. Per day it is better, but 62 % of area-days are still below 20, which is why quiet areas had to be merged. After merging, 85 % of cell-days have at least 20 trips (38 % with the 77 areas).</p>
+
+      <p class="hint">Drag the handle to compare the city before and after merging.</p>
+      <!-- light box: the X-ray hangs on a lit panel -->
+      <div class="lightbox">
+        <span class="clip c1"></span><span class="clip c2"></span>
+        <div class="film">
+          <span class="tag tl">CHI · 2022–2025</span>
+          <span class="tag tr">AP VIEW</span>
+          <span class="tag ml">R</span>
+          <span class="tag mr">L</span>
+          <div class="compare">
+            <iframe class="after" src="{{ '/assets/plots/xray_37.html' | relative_url }}?v={{ site.time | date: '%s' }}" title="37 cells"></iframe>
+            <iframe class="before" src="{{ '/assets/plots/xray_77.html' | relative_url }}?v={{ site.time | date: '%s' }}" title="77 community areas"></iframe>
+            <span class="side-label left">77 community areas</span>
+            <span class="side-label right">37 cells</span>
+            <div class="handle" role="slider" aria-label="Compare 77 areas and 37 cells" tabindex="0"><span class="knob">‹ ›</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="caption">Bright = at least 20 trips on 90 % of warm days. With 77 areas, only 25 reach this level; once quiet areas are merged, 33 of 37 cells do.</p>
+    </div>
+    <p class="lead muted">One last page of the file before the examination: the patient's medical history.</p>
+  </div>
+
+</section>

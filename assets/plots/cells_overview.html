@@ -1,0 +1,68 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Every anomaly, in every cell</title></head><body><div id='c' role='img' aria-label="Dot chart of flagged days in each cell of the city, cells sorted by size"></div><script>
+
+const Q=new URLSearchParams(location.search);
+const THEME=Q.get('theme')||'dark';           // 'dark' or 'light': change the default here to match the site
+const PAL={dark:{text:'#e8f0ff',muted:'#9fb4d8',grid:'rgba(130,175,255,.16)',blue:'#3d8bff',orange:'#cfe3ff',red:'#ff4d5e',grey:'#8fa3c7',band:'rgba(130,175,255,.22)',tipbg:'#0a1630',tipbd:'rgba(130,175,255,.32)'},
+           light:{text:'#1d2733',muted:'#5b6776',grid:'rgba(0,0,0,.10)',blue:'#1f6fb5',orange:'#c8651b',red:'#c62d22',grey:'#8a94a0',band:'rgba(90,110,135,.17)',tipbg:'#ffffff',tipbd:'rgba(0,0,0,.18)'}};
+const C=PAL[THEME]||PAL.dark;
+document.documentElement.style.setProperty('--text',C.text);
+const st=document.createElement('style');
+st.textContent=`html,body{margin:0;height:100%;background:transparent;color:${C.text};font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#c{position:absolute;inset:0}
+svg{display:block}text{font-family:inherit}
+.tip{position:fixed;display:none;pointer-events:none;background:${C.tipbg};border:1px solid ${C.tipbd};border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip b{font-weight:600}
+.btns{position:absolute;right:10px;top:4px;display:flex;gap:6px;z-index:5}
+.btns button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.btns button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.btns button:focus-visible{outline:2px solid ${C.blue}}`;
+document.head.appendChild(st);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,s,attrs){const e=el('text',attrs,parent);e.textContent=s;return e}
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const pathOf=(xs,ys)=>xs.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+ys[i].toFixed(1)).join('');
+const DAY=864e5;
+const dstr=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+14,t=y-h-10;if(l+w>innerWidth-4)l=x-w-14;if(l<4)l=4;if(t<4)t=y+16;tip.style.left=l+'px';tip.style.top=t+'px'}
+function hideTip(){tip.style.display='none'}
+function cross(parent,x,y,col){el('path',{d:`M${x-4.5} ${y-4.5}L${x+4.5} ${y+4.5}M${x-4.5} ${y+4.5}L${x+4.5} ${y-4.5}`,stroke:col,'stroke-width':2,fill:'none','stroke-linecap':'round'},parent)}
+function legend(parent,items,x0,y0){let x=x0;items.forEach(it=>{
+  if(it.kind==='cross')cross(parent,x+7,y0,it.col);
+  else if(it.kind==='band')el('rect',{x:x,y:y0-5,width:14,height:10,fill:it.col,rx:2},parent);
+  else el('line',{x1:x,x2:x+14,y1:y0,y2:y0,stroke:it.col,'stroke-width':2,'stroke-dasharray':it.dash||''},parent);
+  const t=txt(parent,it.label,{x:x+20,y:y0+4,fill:C.muted,'font-size':11.5});x+=24+t.getComputedTextLength()+14})}
+const root=document.getElementById('c');
+function timeAxis(svg,x,m,W,H,yearsFrom,yearsTo){for(let yr=yearsFrom;yr<=yearsTo;yr++){const t=Date.UTC(yr,0,1);el('line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:C.grid},svg);txt(svg,yr,{x:x(t)+4,y:H-8,fill:C.muted,'font-size':11})}}
+function yAxis(svg,y,ticks,m,W,f){ticks.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v===0?C.muted:C.grid},svg);txt(svg,f?f(v):fmt(v),{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})})}
+
+const st2=document.createElement('style');
+st2.textContent=`.bar{position:absolute;left:8px;right:8px;top:2px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;z-index:5}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.bar button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.bar button:focus-visible{outline:2px solid ${C.blue}}
+.bar .tabs button{border-radius:6px}`;
+document.head.appendChild(st2);
+function mkGroup(bar,cls,items,get,set){const g=document.createElement('div');g.className='grp '+cls;items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{set(v);render()};g.appendChild(b)});bar.appendChild(g);return {g,sync(){[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(get())))}}}
+
+const D={"cells":[{"id":8,"size":2775,"pts":[[1643760000000,-1,0,1,120,446],[1671753600000,-1,0,1,77,287],[1671840000000,-1,0,1,117,380],[1688256000000,-1,0,1,1051,2919],[1717200000000,-1,0,1,1194,3285],[1741996800000,1,0,1,3747,1466]]},{"id":20,"size":1741,"pts":[[1643760000000,-1,0,1,70,390],[1671753600000,-1,0,1,28,251],[1671840000000,-1,0,1,56,209]]},{"id":23,"size":1684,"pts":[[1646438400000,1,0,1,1877,820],[1671753600000,-1,0,1,35,179],[1671840000000,-1,0,1,48,184],[1728777600000,1,0,1,4222,1896],[1760227200000,1,0,1,4564,1883]]},{"id":7,"size":1663,"pts":[[1646438400000,1,0,1,3136,1137],[1671753600000,-1,0,1,18,128],[1671840000000,-1,0,1,25,243],[1688256000000,-1,0,1,587,2520],[1741910400000,1,0,1,2791,1191]]},{"id":6,"size":1434,"pts":[[1643760000000,-1,0,1,53,188],[1671753600000,-1,0,1,20,122],[1671840000000,-1,0,1,41,243]]},{"id":18,"size":1099,"pts":[[1643760000000,-1,0,1,53,175],[1671753600000,-1,0,1,12,111],[1671840000000,-1,0,1,41,163],[1741996800000,1,0,1,1387,638]]},{"id":16,"size":520,"pts":[[1646438400000,1,0,1,822,391],[1671753600000,-1,0,1,5,49],[1671840000000,-1,0,1,25,86]]},{"id":30,"size":489,"pts":[[1671840000000,-1,0,1,4,103],[1735171200000,-1,0,1,39,391]]},{"id":3,"size":451,"pts":[[1671840000000,-1,0,1,10,73],[1766620800000,1,0,1,123,49]]},{"id":24,"size":349,"pts":[[1646438400000,1,0,1,755,248],[1665014400000,1,1,0,532,476],[1665100800000,1,1,0,382,336],[1665187200000,1,1,0,828,520],[1696464000000,1,1,0,633,516],[1696550400000,1,1,0,680,466],[1696636800000,1,1,0,1095,629],[1728518400000,1,1,0,955,560],[1728604800000,1,1,0,1630,601],[1728691200000,1,1,0,1482,820],[1757289600000,1,0,1,1235,450],[1759968000000,1,1,0,739,472],[1760054400000,1,1,0,1302,484],[1760140800000,1,1,0,1157,724]]},{"id":4,"size":220,"pts":[[1688256000000,-1,0,1,68,207]]},{"id":37,"size":210,"pts":[[1688256000000,-1,0,1,94,325]]},{"id":5,"size":206,"pts":[[1658016000000,1,0,1,487,219],[1671840000000,-1,0,1,2,32],[1688256000000,-1,0,1,60,235]]},{"id":22,"size":130,"pts":[[1658016000000,1,0,1,262,120],[1728777600000,1,0,1,376,170],[1760227200000,1,0,1,413,167]]},{"id":31,"size":95,"pts":[[1664064000000,1,1,0,324,105],[1695513600000,1,1,0,366,127],[1727568000000,1,1,0,409,134],[1759017600000,1,1,1,586,129]]},{"id":25,"size":88,"pts":[[1696723200000,1,0,1,361,110],[1728777600000,1,0,1,443,136],[1760227200000,1,0,1,500,134]]},{"id":35,"size":72,"pts":[[1735084800000,1,0,1,34,10]]},{"id":17,"size":39,"pts":[[1641081600000,1,0,1,24,5],[1748736000000,1,0,1,133,40]]},{"id":29,"size":38,"pts":[[1646438400000,1,0,1,79,31],[1759017600000,1,0,1,164,61]]},{"id":19,"size":27,"pts":[[1654387200000,1,0,1,143,46],[1655510400000,1,0,1,152,49],[1663286400000,1,1,1,333,54],[1663372800000,1,1,1,268,51],[1663459200000,1,1,1,229,44],[1685836800000,1,0,1,212,52],[1694736000000,1,1,1,370,44],[1694822400000,1,1,1,374,42],[1694908800000,1,1,1,256,23],[1717891200000,1,0,1,295,51],[1726790400000,1,1,1,346,57],[1726876800000,1,1,1,311,48],[1726963200000,1,1,1,139,25],[1748736000000,1,0,1,279,31],[1758240000000,1,1,1,352,54],[1758326400000,1,1,1,294,41],[1758412800000,1,1,1,283,35]]},{"id":27,"size":25,"pts":[[1647820800000,1,0,1,65,23],[1658016000000,1,0,1,86,30],[1759017600000,1,0,1,151,49]]},{"id":21,"size":21,"pts":[[1694822400000,1,0,1,157,36]]},{"id":10,"size":18,"pts":[[1765670400000,1,0,1,15,2]]},{"id":32,"size":13,"pts":[[1647820800000,1,0,1,49,12]]}],"t0":1640995200000,"t1":1767139200000};
+
+const MN=D.cells;function render(){root.innerHTML='';const W=innerWidth,H=innerHeight,lab=nar=W<560?86:150,m={l:lab,r:12,t:44,b:26};const svg=el('svg',{width:W,height:H},root);
+ const x=lin(D.t0,D.t1,m.l,W-m.r),rh=(H-m.t-m.b)/MN.length;
+ for(let y=2022;y<=2026;y++){const t=Date.UTC(y,0,1),xx=x(Math.min(t,D.t1));el('line',{x1:xx,x2:xx,y1:m.t,y2:H-m.b,stroke:C.grid},svg);if(y<2026)txt(svg,String(y),{x:x(t)+4,y:H-8,fill:C.muted,'font-size':11})}
+ let lx=8;const it=[['up','Rise (flagged)'],['dn','Drop (flagged)'],['ring','Known event day']];
+ it.forEach(([k,l])=>{if(k==='ring')el('circle',{cx:lx+7,cy:18,r:6,fill:'none',stroke:C.text,'stroke-width':1.4},svg);else el('path',{d:k==='up'?`M${lx+7} 11 L${lx+13} 23 L${lx+1} 23Z`:`M${lx+1} 12 L${lx+13} 12 L${lx+7} 24Z`,fill:C.red},svg);const t=txt(svg,l,{x:lx+20,y:22,fill:C.muted,'font-size':11.5});lx+=20+t.getComputedTextLength()+14});
+ MN.forEach((c,i)=>{const cy=m.t+rh*(i+.5);
+  el('line',{x1:m.l,x2:W-m.r,y1:cy,y2:cy,stroke:C.grid,opacity:.6},svg);
+  txt(svg,nar?`cell ${c.id}`:`cell ${c.id} · ${fmt(c.size)}/day`,{x:m.l-8,y:cy+4,'text-anchor':'end',fill:C.muted,'font-size':nar?10:11});
+  c.pts.forEach(([t,dir,test,flag,n,mu])=>{const px=x(t),r=Math.min(6,rh/2.2);
+   if(test)el('circle',{cx:px,cy:cy,r:r+3.5,fill:'none',stroke:C.text,'stroke-width':1.4},svg);
+   if(flag)el('path',{d:dir>0?`M${px} ${cy-r} L${px+r} ${cy+r*.8} L${px-r} ${cy+r*.8}Z`:`M${px-r} ${cy-r*.8} L${px+r} ${cy-r*.8} L${px} ${cy+r}Z`,fill:C.red},svg);
+   const h=el('circle',{cx:px,cy:cy,r:9,fill:'transparent'},svg);
+   h.addEventListener('pointermove',e=>showTip(`<b>Cell ${c.id}</b> · ${dstr(t)}<br>Observed: ${fmt(n)} trips<br>Expected: ${fmt(mu)}<br>${flag?'<b style="color:'+C.red+'">Flagged ('+(dir>0?'rise':'drop')+')</b>':'Not flagged'}${test?'<br>Known event day':''}`,e.clientX,e.clientY));h.addEventListener('pointerleave',hideTip)})})}
+render();addEventListener('resize',render);
+
+</script></body></html>
