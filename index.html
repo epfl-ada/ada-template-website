@@ -93,8 +93,9 @@ layout: bttf
 
         <br>
 
-        <p> Let's use weekly prices adjusted for stock splits, so splitting a share in two won't fool our detector
-          and consider all stocks that ever entered the exchange, even if they later disappeared so we can have the full picture of the history.
+        <p> Let's use weekly prices adjusted for stock splits, so splitting a share in two 
+          won't fool our radar! We'll follow historical NASDAQ stocks in the CRSP dataset from 1980 to 2025, 
+          including companies that later disappeared from the exchange, to get a broader picture of the market's history.
         </p>
 
       <h3>Building the Detector</h3>
@@ -116,7 +117,7 @@ layout: bttf
         <ol class="roadmap">
           <li><strong>1 - Estimate F</strong><span>Residual Income Model: book value plus the extra profits a company makes above what investors require.</span></li>
           <li><strong>2 - Measure the gap</strong><span>$G_t = P_t / \widehat F_t - 1$. A price 50% above F means a gap of 50%.</li>
-          <li><strong>3 - Flag episodes</strong><span>Consecutive weeks with $G_t \gt; 0$ form a candidate bubble.</span></li>
+          <li><strong>3 - Flag episodes</strong><span>Look for a price above F and a valuation ratio unusually high for the stock's own recent history. Keep stretches of at least three consecutive weeks.</span></li>
         </ol>
 
         <details class="deep-dive">
@@ -147,17 +148,28 @@ layout: bttf
             No magic number here: we also vary profitability, the required return and the forecast horizon to see how sensitive F is to our assumptions.
           </p>
 
+          <p>We take the highest value obtained from our central estimate and eight predefined combinations of profitability, required return and forecast horizon. 
+            We call it $F_{\mathrm{high}}$. 
+            It gives us a more demanding threshold to check whether our findings depend on one valuation scenario.</p>
+
           <br>
 
           <p><strong>When does the radar call it a candidate bubble?</strong> 
-            We measure the relative gap between the observed price and our central fundamental estimate:
+            We measure the relative gap with respect to F, $G_t=P_t/\widehat F_t-1$.
           </p>
-          <p>$$G_t=\frac{P_t}{\widehat F_t}-1.$$</p>
-          <p>For example, if $P$ is 50% above our estimate of F, the gap is 50%. 
-            Whenever F is positive and available and $G_t \gt 0$, we flag overvaluation. 
-            Consecutive weeks above F form one candidate episode, and we separately flag those lasting at least three weeks. 
-            We also check whether prices stay above even our highest valuation estimate.
-
+          <p>A positive gap is our first condition and we compare today's valuation ratio 
+            $P_t/\widehat F_t$ with its median over the previous three years, 
+            using only earlier observations and requiring at least 117 valid weeks.
+          </p>
+          <p>The refined radar flags a week if:</p>
+          <p> $$ P_t \gt \widehat F_t \qquad \text{and} \qquad
+          \frac{P_t/\widehat F_t}{\operatorname{median}_{s\lt t}(P_s/\widehat F_s)}\gt1.5,$$
+          </p>
+          <p>where the median uses the trailing 156 calendar weeks. 
+            We retain runs of at least three consecutive flagged weeks. 
+            For a more demanding economic reading, we also require $P_t>F_{\mathrm{high},t}$ 
+            while keeping the same historical reference, and date the resulting runs again. 
+            Our main detection notebook compares alternative windows, thresholds and durations.
           </p>
         </details>
 
@@ -246,15 +258,18 @@ layout: bttf
 
       <p> What better way to understand it than to look at some examples?</p>
     
-      <p>Meet two less familiar names: TCSI and PACK. Both have 52 weeks of estimated overvaluation, but the routes they take to get there are rather different.</p>
+      <p>Meet two less familiar names: MGIC and RIGS. 
+        For both, our radar flags a stretch of weeks where the price sits
+        above even our most generous valuation scenario.</p>
+      <p>You might expect both prices to have skyrocketed, but take a closer look at what happens!</p>
 
       <figure class="plot">
         <img src="{{ '/assets/plots/detection/fundamental_examples.png' | relative_url }}"
             alt="Fundamental examples">
-        <figcaption><strong>Price jumps vs value drops: two ways to be overvalued.</strong><br>
-          Orange line: market price. Navy line: our estimate of fundamental value $F$, with its sensitivity range in grey.
-          The pale orange area marks one 52-week episode of estimated overvaluation (price above F),
-          the hatching marks weeks where the explosive radar also fired.
+        <figcaption><strong>Price runs ahead vs value falls behind: two ways to be overvalued.</strong><br>
+          Orange line: observed price. Navy line: central fundamental estimate $F$.<br>
+          Grey band: range across our valuation scenarios, dashed line: upper scenario.
+        Shaded weeks: refined bubble candidate. Hatching: overlap with a statistically explosive (GSADF) episode.
         </figcaption>
       </figure>
 
@@ -262,14 +277,14 @@ layout: bttf
 
       <div class="data-cards">
         <div class="data-card">
-          <strong>TCSI - the price jumps</strong>
-          <p>In October 1998 its price nearly doubles while F stays flat. The jump is fast enough for the explosive radar too (hatching),
-            and the price then stays above F for about a year after the explosion has faded.</p>
+          <strong>MGIC - the price runs ahead</strong>
+          <p>Between August 2003 and August 2004, its price gains about 33% while $F$ rises only about 18%.
+              Part of the run-up is fast enough for the explosive radar too (hatching).</p>
         </div>
         <div class="data-card">
           <strong>PACK - the value drops</strong>
-          <p>Its price never soars, it actually drifts down. Instead, our estimate of F falls sharply in October 1995 (a weaker annual report),
-            leaving the price above it. No explosion, so no hatching.</p>
+          <p>Between May 2004 and May 2005, its price actually falls by about 10%, but $F$ drops by about 66%!
+            No explosion, so no hatching.</p>
         </div>
       </div>
 
@@ -285,24 +300,25 @@ layout: bttf
 
     <h2>Tuning the Detector</h2>
 
-      <p>However accurately estimating fundamental value requires assumptions about future earnings, cash flows, and discount rates. 
-        Even ratios like Price-to-Sales can look high simply because investors expect strong future growth.
+      <p>No matter how accurately we try to estimate fundamental value, 
+        our answer will always depend on what we assume about future earnings and the return investors require. 
+        So wouldn't it be interesting to see whether the price itself is behaving unusually too?
       </p>
 
-      <p>So maybe our definition of a bubble is too mathematical and the detector must ask a sharper, testable question: 
+      <p>So maybe our definition of a bubble is too mathematical and the detector must ask a different, testable question: 
         <strong>does a stock's price show statistical evidence of explosive behavior during certain periods?</strong>
       </p>  
 
       <p> Time to get into the nitty-gritty of our bubble detector.</p>
       
     
-      <p>Now here's how our radar will proceed:</p>
+      <p>Now here's how our statistical radar will proceed:</p>
 
       <ol class="roadmap">
         <li><strong>Scan</strong><span>Test many overlapping windows for explosive behavior, not the whole history at once.</span></li>
         <li><strong>Test</strong><span>In each window, test whether price moves amplify over time instead of just wandering.</span></li>
         <li><strong>Compare</strong><span>GSADF: is the strongest signal detected stronger than what random walks produce? (p ≤ 5%)</span></li>
-        <li><strong>Date</strong><span>BSADF: mark weeks above the 95% threshold, at least 3 weeks in a row.</span></li>
+        <li><strong>Date</strong><span>BSADF: for stocks passing the GSADF screen, mark weeks above the simulated 95% threshold, at least three weeks in a row.</span></li>
       </ol>
 
       <details class="deep-dive">
@@ -319,54 +335,65 @@ layout: bttf
           A stock passes our first screen if its estimated p-value is at most 5%.</p>
         <p><strong>BSADF</strong> For each ending week, we keep the strongest ADF statistic across possible starting weeks. 
           We then mark an explosive episode when that weekly statistic stays above its simulated 95th-percentile threshold for at least three consecutive weeks.</p>
+
+          <p>The 5% screening level applies to each security under our chosen null model. 
+            We test the longest continuous segment with at least 104 weekly observations, analysing the historical series retrospectively. 
+            The full detection notebook checks the calibration under alternative assumptions and discusses multiple testing across securities.</p>
       </details>
 
       <p>There, our radar is calibrated! Let's take if for a spin and see if we find some different results !</p>
 
       <figure class="plot">
-        <img src="{{ '/assets/plots/detection/bubble_starts_by_decade.png' | relative_url }}"
-              alt="Number of candidate bubbles starting in each decade, 1980s to 2020s. Orange: explosive overlap; navy: no detected overlap; grey: untested segments.">
-        <figcaption>Each candidate is counted once, in the decade where its observed overvaluation begins. 
-          Orange marks candidates with an explosive overlap, navy marks those without a detected overlap in tested segments, and grey marks untested segments. 
-          Remember that the numbers depend on how many stocks we could observe and value in each era, and our last decade stops in 2025.
-        </figcaption>
+      <div class="plot-frame" data-src="{{ '/assets/plots/detection/bubble_starts_by_decade.html' | relative_url }}"></div>
+        <figcaption><strong>Our refined bubble catalogue, 1980–2025.</strong>. 
+            Each bar counts candidates once, in the decade of their first flagged weekly close. 
+            Orange marks candidates with a dated GSADF overlap, navy marks those without one in a tested segment, 
+            and grey marks untested segments.
+          </figcaption>
       </figure>
-      
-      <p><em>For the curious: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/bubble-detection/detection_results.ipynb">how we built and tested the radar</a>.</em></p>
 
       <div class="stats">
-        <div><span>16,615</span>stocks tested</div>
-        <div><span>24,332</span>explosive episodes</div>
-        <div><span>57,207</span>candidate bubbles</div>
+        <div><span>16,615</span>securities tested for explosive prices</div>
+        <div><span>24,332</span>dated explosive episodes</div>
+        <div><span>24,604</span>refined bubble candidates</div>
       </div>
       
-      <p>Across the full catalogue, we find <strong>57,207 candidate bubbles</strong>, but only <strong>9.4%</strong> overlap an explosive signal. 
-      And when we look back at the original explosive episodes, just 38.8% show estimated overvaluation; 46.9% lack enough information for a clear answer.</p>
+      <p>Across our refined catalogue, **2,409 economic candidates also overlap a dated explosive episode**, roughly one in ten. 
+        When we make our economic rule more demanding and require the price to exceed the upper valuation scenario as well, 
+        we still find 18,704 episodes, including 1,502 with an explosive overlap.</p>
     
-      <p>There is a catch: our model can underestimate companies whose future growth is hard to capture, and just 8.8% of candidates remain above even our highest valuation estimate throughout their observed lifetime. 
-      So these are possible bubbles, not 57,207 proven cases. The range in the chart shows how our assumptions change the estimate, not a statistical confidence interval.</p>
+      <p>And if you want to compare decades, try switching from counts to rates in the chart! 
+        The historical coverage changes over time, and the last decade only covers 2020–2025. 
+        For instance, the central radar gives around 377 and 381 candidates per 1,000 eligible stock-years in the 2010s 
+        and 2020–2025 respectively. 
+        That's a much smaller difference than you might expect from their raw counts.</p>
+
+       <p><em>For the curious: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/bubble-detection/detection_results.ipynb"> how we built and tested the radar</a>.</em></p>
     
       <h3>Back to the dot-com boom </h3>
 
-        <p>Remember Cisco? During the dot-com boom, its market value pulled away from our sales-based benchmark. Surely it should light up on the Bubble Radar... right? Let's find out!</p>
+        <p>Remember Cisco? Our valuation radar spotted a distinct stretch around the dot-com boom. 
+          Surely the statistical radar should light up too... right? Let's find out!</p>
 
         <p>Switch between Cisco and Qualcomm. 
           Both charts start at 100 in 1997 so that we can compare how far prices climbed. 
-          The orange band marks a statistically explosive episode detected using the stock's full history.</p>
+          The orange band marks a statistically explosive episode dated using the stock's tested history.</p>
 
         <figure class="plot">
           <div class="plot-frame" data-src="{{ '/assets/plots/detection/dotcom_radar.html' | relative_url }}"></div>
           <figcaption><strong>Cisco vs Qualcomm, 1997–2001: through the Bubble Radar.</strong></figcaption>
         </figure>
 
-        <p>Surprise: Cisco climbed steeply, but its strongest signal was not unusual enough to pass our screen (p ≈ 0.45). 
-          Qualcomm did (p ≈ 0.0033), with a signal from April 1999 to May 2000. 
-          That doesn't mean Cisco was fairly priced or Qualcomm was necessarily in a bubble. 
-          It tells us the radar is measuring something more specific than the gap between a company's price and what it is worth.
+        <p>Surprise: Cisco climbed steeply, but its strongest statistical signal gives a p-value of about 0.45. 
+          Qualcomm passes our screen with a p-value of about 0.0033, 
+          and its explosive episode runs from April 1999 to May 2000. 
+          Both stocks have an economic candidate around the dot-com boom.
         </p>
 
-        <p>Our two radars therefore see different things: the explosive test only catches prices that accelerate, 
-          while the fundamental gap also catches businesses whose value falls away under the price.
+        <p>Our radar now gives us two readings that help us understand the same period. 
+          The economic one picks up unusually large valuation gaps, while the statistical one tells us whether prices exhibit explosive dynamics. 
+          Cisco is a particularly interesting case for the comparison, because its unusual 
+          valuation stretch can be studied even though the statistical screen gives no dated overlap.
         </p>
   </section>
 
