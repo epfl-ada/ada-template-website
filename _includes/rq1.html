@@ -6,7 +6,7 @@
     <p class="kicker">Environmental exposure</p>
     <h2>When the weather changes, does the city's pulse?</h2>
     <div class="panel">
-      <p class="lead">We examine whether recorded weather events coincide with changes in bike-share trips, and whether adding weather to our baseline helps explain unusual days.</p>
+      <p class="lead">We examine whether recorded weather events coincide with changes in bike-share trips, and how adding weather to our baseline helps explain unusual days.</p>
       <p>We linked the daily city-level trip record to the weather-event file by date. Our examination covers 1,461 days from 2022 to 2025; 148 days have at least one recorded weather event.</p>
       <p>A day with no recorded event is simply a day without an entry in this file. It can still be rainy, cold or windy.</p>
     </div>
@@ -54,8 +54,9 @@
       <p>
         We fit this model separately for any recorded event and for selected
         winter events. In each fit, the event indicator equals 1 on days in
-        that category and 0 on other days. We express its coefficient as a
-        relative difference using
+        that category and 0 on other days. The error represents the the residual, or difference between the observed and predicted values on the log scale from the model.</p>
+      <p> 
+        We express its coefficient as a  relative difference using:
         <strong>100 × [exp(coefficient) − 1]</strong>.
       </p>
 
