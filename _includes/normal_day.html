@@ -68,9 +68,76 @@
     <p class="kicker">Weather effects</p>
     <h2>The second organ: the weather</h2>
     <div class="panel">
-      <p class="lead">The calendar knows that it is a Saturday in July, but not whether it is raining. The weather is the second thing that changes the beat.</p>
+      <p class="lead">The calendar knows that it is a Saturday in July, but not whether it is raining. Is the weather the second thing that changes the beat?</p>
+      <p>
+      We first examined the relationship between the number of daily bike-share trips and the available weather variables. Temperature showed the strongest Pearson correlation with daily trips: warmer days were associated with more bike-share activity.
+      </p>
+      <div class="figure">
+      <iframe src="{{ '/assets/plots/weather-variables.html' | relative_url }}?v={{ site.time | date: '%s' }}"
+        height="1150"
+        loading="lazy"
+        title="Weather conditions and daily bike-share trips">
+      </iframe>
+      </div>
+      <p class="caption">
+        Each point represents a daily observation. Hover over a point to inspect
+        its weather value and number of trips. These plots show unadjusted
+        relationships and do not establish causality.
+      </p>
       <p>We use three signals: how far the temperature is from the usual for that date, the rain and the snow. How much they matter is the question of the next screens. We first look at what the calendar alone can explain (model A), then at what the weather adds (model B).</p>
     </div>
+  </div>
+  
+  <!-- Expandable explanation: Temperature, rain and snow -->
+  <details class="casefile">
+    <summary><span class="cf-label">Behind the examination</span><span class="cf-title">Why temperature, rain and snow?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+    <div class="cf-body">
+      <p class="lead">
+      Temperature had a strong positive Pearson correlation with daily trips (<strong>r = 0.88</strong>). 
+      Although snowfall and rainfall showed weaker negative correlations with daily trips, we included them in subsequent linear regression models to examine whether they provided additional information beyond temperature.
+      </p>
+      <p> 
+      The model including temperature, rainfall and snowfall had a higher
+      <strong>adjusted R<sup>2</sup></strong> than the temperature-only model,
+      indicating that it accounted for more variation in daily trip counts after
+      adjusting for the number of predictors. The fitted equation was:
+    </p>
+    <p>
+      <strong> Predicted daily trips = 7,440.48 + 730.27T − 122.36R − 579.56S </strong>
+    </p>
+    <p>
+      Here, <em>T</em> is temperature, <em>R</em> is rainfall and <em>S</em> is
+      snowfall.
+    </p>
+    <p>
+      The coefficients can be interpreted as follows,
+      <strong>holding the other variables in the model constant</strong>:
+    </p>
+    <ul>
+      <li>
+        <strong>Intercept:</strong> Approximately 7,440 predicted daily trips when
+        temperature, rainfall and snowfall are all zero.
+      </li>
+      <li>
+        <strong>Temperature:</strong> A 1°C increase in temperature is associated
+        with approximately 730 more daily trips.
+      </li>
+      <li>
+        <strong>Rainfall:</strong> An additional millimetre of rain is associated
+        with approximately 122 fewer daily trips.
+      </li>
+      <li>
+        <strong>Snowfall:</strong> An additional centimetre of snowfall is
+        associated with approximately 580 fewer daily trips.
+      </li>
+    </ul>
+    <p>
+      In this model, higher rainfall and snowfall are associated with fewer
+      bike-share trips. These relationships are observational and do not by
+      themselves establish causality.
+    </p>
+    </div>
+  </details>
   </div>
 
   <!-- 4a. Model A: the calendar only -->
