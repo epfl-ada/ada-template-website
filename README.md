@@ -44,8 +44,7 @@ permalink: /
   <p class="kicker">5 · The medical report</p>
   <h2>Diagnosis</h2>
   <div class="panel placeholder">
-    <p class="owner">To write · Beth + Jeanne</p>
-    <p class="muted">What bikes can and can't tell us, limits, why it matters.</p>
+  {% include diagnosis.html %}
   </div>
 </section>
 
