@@ -40,13 +40,7 @@ permalink: /
 {% include rq3.html %}
 
 <!-- 5. Conclusion -->
-<section class="section" id="conclusion">
-  <p class="kicker">5 · The medical report</p>
-  <h2>Diagnosis</h2>
-  <div class="panel placeholder">
-  {% include diagnosis.html %}
-  </div>
-</section>
+{% include diagnosis.html %}
 
 <!-- 6. Data sources (lab records) -->
 <section class="section" id="sources">
