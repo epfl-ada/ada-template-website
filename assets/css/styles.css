@@ -255,10 +255,8 @@ body {
 
 /* highlight tags */
 .tag { padding: 1px 8px; border-radius: 4px; color: #fdfbf7; font-weight: 700; }
-.tag-boom  { background: #13184b; }
-.tag-slump { background: #C05212; }
-.tag-bull    { background: #13184b; }
-.tag-bear    { background: #C05212; }
+.tag-blue  { background: #13184b; }
+.tag-orange { background: #C05212; }
 .tag-neutral { background: #d9d9e0; color: #13184b; }
 
 /* numbers for roadmap stops titles*/

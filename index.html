@@ -15,7 +15,7 @@ layout: bttf
   <!-- Section 1: Intro -->
   <section id="intro"  class="chapter">
     <h2>Hey there!</h2>
-  
+
     <p>If you're reading this it probably means you're lost in the current stock market...</p>
 
     <figure class="plot">
@@ -52,9 +52,9 @@ layout: bttf
       <div class="plot-frame" data-src="{{ '/assets/plots/intro/bubble_def_cisco.html' | relative_url }}"></div>
       <figcaption>
         <strong>Cisco, 1995–2003: market value vs estimated fundamental value.</strong>
-        <br>Market value (orange line): share price * number of shares at the end of each month.
-        <br>Fundamental value estimate (blue line): yearly revenue from Compustat  * January 1995 price-to-sales ratio i.e. what Cisco would be worth if investors had kept valuing each dollar of sales as before the mania.
-        <br>Revenue is reported once a year, so the estimate moves in steps, and both lines start equal by construction. The shaded gap is how far the price ran above this estimate. Log scale, US$ billions.
+        <br>Market value : share price * number of shares at the end of each month.
+        <br>Fundamental value estimate: yearly revenue  * January 1995 price-to-sales ratio.
+        <br>Revenue is reported once a year, so the estimate moves in steps, and both lines start equal by construction. The shaded gap is how far the price ran above this estimate.
       </figcaption>
     </figure>
 
@@ -98,7 +98,7 @@ layout: bttf
         <br>
 
         <p> Let's use weekly prices adjusted for stock splits, so splitting a share in two 
-          won't fool our radar! We'll follow historical NASDAQ stocks in the CRSP dataset from 1980 to 2025, 
+          won't fool our radar! We'll follow historical NASDAQ stocks from 1980 to 2025, 
           including companies that later disappeared from the exchange, to get a broader picture of the market's history.
         </p>
 
@@ -106,7 +106,7 @@ layout: bttf
 
       <h3>Building the Detector</h3>
 
-        <p>The first question worth asking is: what does the value of a stock actually represent?</p>
+        <p>The first question worth asking is: <strong>what does the value of a stock actually represent?</strong></p>
 
         <p>A price can go up for good reasons: a company may be earning more, or its prospects may have improved.
           What we really want to know is whether the price is higher than the company's fundamental value.
@@ -194,8 +194,6 @@ layout: bttf
   <section id="timeline" class="chapter" >
 
     <h2>Let's dive into the past!</h2>
-
-      <p>Now comes the fun part of our journey: do bubbles from the 1980s, the dot-com years and more recent markets actually behave alike? Let's find out.</p>
 
       <p>But first let's do a quick technical pitstop, we need to be sure we understand what our detector is showing us.</p>
 
@@ -353,7 +351,7 @@ layout: bttf
 
           {% include fig.html src="/assets/plots/comparison/appendix-case-pandemic-finance.png" 
           alt="Finance group H-130, 2021" 
-          caption="<strong>Finance, 2020–22.</strong>" %}
+          caption="" %}
 
           <p>It looks like the market is reacting to what is going on in the world...</p>
 
@@ -392,7 +390,7 @@ layout: bttf
   <!-- Section 4: Comparison -->
   <section id="comparison"  class="chapter">
 
-    <h2>Let's compare bubbles</h2>
+    <h2>Comparing bubbles</h2>
 
     <p>Let's not forget why we started this journey in the first place, 
       we want to understand how bubbles behave and if they are similar across decades.
@@ -416,8 +414,8 @@ layout: bttf
             alt="Fundamental examples">
         <figcaption><strong>Price runs ahead vs value falls behind: two ways to be overvalued.</strong><br>
           Orange line: observed price. Navy line: central fundamental estimate $F$.<br>
-          Grey band: range across our valuation scenarios, dashed line: upper scenario.
-        Shaded weeks: refined bubble candidate. Hatching: overlap with a statistically explosive (GSADF) episode.
+          Grey band: range across our different valuation scenarios.
+          Shaded weeks: bubble candidate.
         </figcaption>
       </figure>
 
@@ -426,13 +424,11 @@ layout: bttf
       <div class="data-cards">
         <div class="data-card">
           <strong>MGIC - the price runs ahead</strong>
-          <p>Between August 2003 and August 2004, its price gains about 33% while $F$ rises only about 18%.
-              Part of the run-up is fast enough for the explosive radar too (hatching).</p>
+          <p>Between August 2003 and August 2004, its price gains about 33% while $F$ rises only about 18%.</p>
         </div>
         <div class="data-card">
           <strong>PACK - the value drops</strong>
-          <p>Between May 2004 and May 2005, its price actually falls by about 10%, but $F$ drops by about 66%!
-            No explosion, so no hatching.</p>
+          <p>Between May 2004 and May 2005, its price actually falls by about 10%, but $F$ drops by about 66%!</p>
         </div>
       </div>
 
@@ -450,7 +446,7 @@ layout: bttf
         It crashes to \$60: that's a 40% loss, and yet it's still worth twice our estimate.
       </p>
 
-      <p>So what is a burst exactly ?Thankfully my friends <a href="https://www.sciencedirect.com/science/article/pii/S0304405X1830254X">Greenwood, Shleifer and You</a>
+      <p>So what is a burst exactly? Thankfully my friends <a href="https://www.sciencedirect.com/science/article/pii/S0304405X1830254X">Greenwood, Shleifer and You</a>
         already defined it for us.</p>
         <p>According to their research, a burst is a fall of at least 40% from the episode's daily price peak. 
           After the gap peaks, we count it as closed the first time the stock ends a week at or below our fundamental value estimate.
@@ -656,8 +652,6 @@ layout: bttf
 
         <p>Our radar now gives us two readings that help us understand the same period. 
           The economic one picks up unusually large valuation gaps, while the statistical one tells us whether prices exhibit explosive dynamics. 
-          Cisco is a particularly interesting case for the comparison, because its unusual 
-          valuation stretch can be studied even though the statistical screen gives no dated overlap.
         </p>
   </section>
 
@@ -669,7 +663,7 @@ layout: bttf
     <h2>Market study</h2>
 
     <p>But don't think we're finished just yet ! Bubbles are just one way of looking at the NASDAQ. 
-      Those individual stock level events don't explain everything. 
+      Those individual stock level events don't explain everything. <br>
       We need to travel further and go from a micro to a macro view of the market. 
       Our goal now will be to look at how the NASDAQ moves through market cycles and states.
     </p>
@@ -680,8 +674,8 @@ layout: bttf
       To do so we take the data we currently have, consider it from a week to week standpoint and group all the stocks into one single value: the index level.
     </p>
 
-    <p>Think of the index level $P_t$ as the value of a portfolio that owns every NASDAQ stock in proportion to its size, starting at 100.
-        Big companies move it more than small ones.
+    <p>Think of the index level $P_t$ as the value of a portfolio that owns every NASDAQ stock at week $t$ in proportion to its size, starting at 100.
+        This means big companies move it more than small ones.
     </p>
 
     <details class="deep-dive">
@@ -709,7 +703,7 @@ layout: bttf
     <p>See, by viewing the NASDAQ as a market we go from a messy unintelligible representation to a single line.</p>
 
     <p>The index level will be our main indicator throughout this travel 
-      and from it we build 3 additional tools we'll use along the way:</p>
+      and from it we build 3 additional indicators we'll use along the way:</p>
 
     <div class="data-cards">
       <div class="data-card"><strong>Weekly move</strong><p>How much the market went up or down this week.</p></div>   
@@ -725,7 +719,7 @@ layout: bttf
       <li>Drawdown: $DD_t = \frac{P_t}{\max_{s \le t} P_s} - 1$</li>    
       </ul>
 
-      <div class="note">
+      <div class="pinned">
         We always take the logarithm of the index level, this is to ensure same percentage moves have the same size at every week $t$.
       </div>
     </details>
@@ -775,7 +769,7 @@ layout: bttf
       So let's continue our journey and dive into the market !</p>
 
 
-    <p>If you remember, I talked about market cycles and states earlier but this is too generic for us, we're true ADA scientists so we need a plan.</p>
+    <p>If you remember, I talked about market cycles and states earlier, but this is too generic for us, we're true ADA scientists so we need a plan.</p>
     
     <ol class="roadmap">
       <li><strong>Rhythm</strong><span>Does the market move in regular cycles?</span></li>
@@ -787,26 +781,21 @@ layout: bttf
 
     <p>We have previously used the index level $P_t$ to describe the market at each week but we can further decompose it into: $\ln(P_t) = T_t + S_t$</p>
 
-    <p>$T_t$ is the trend, aka long-term direction of the market, whereas $S_t$ is the swing, meaning longer-term fluctuations around the trend,
-      without a fixed duration (e.g. random movements and noise).
+    <p>$T_t$ is the trend, aka long-term direction of the market, whereas $S_t$ is the swing, longer-term fluctuations around the trend,
+      without a fixed duration.
     </p>
 
-    <p>Our first goal is to isolate swings from the trend otherwise we will never be able to see any cycle. 
-      You don't believe me ? Let's look at how the market indicator evolves over time:
-    </p>
+    <p>Let's look at how the market index level evolves over time:</p>
 
     <figure class="plot">
       <img src="{{ '/assets/plots/market/index_levels.png' | relative_url }}"
           alt="NASDAQ index level since 1980, on a linear scale and on a log scale">
-      <figcaption>The NASDAQ index since 1980</figcaption>
+      <figcaption><strong>The NASDAQ index since 1980</strong></figcaption>
     </figure>
 
-    <p>Looking at the index level over the years, the market shows a steady long-run rise, 
-      but don't be fooled, this doesn't mean there are no shorter-term swings.
-    </p>
-    <p> What this tells us is that in order to find cycles, 
-      we first need to remove the overall trend $T_t$!
-    </p>
+    <p>We can see that the market shows a steady long-run rise, but don't be fooled, this doesn't mean there are no shorter-term swings.</p>
+    
+    <p>However what this tells us is that in order to find cycles, we first need to remove the overall trend $T_t$!</p>
 
     <p>Thankfully, my good friends <a href="https://en.wikipedia.org/wiki/Hodrick–Prescott_filter">Hodrick & Prescott</a>
        built a filter for exactly this: it draws the smoothest possible line that still follows the market. 
@@ -829,16 +818,16 @@ layout: bttf
       <img src="{{ '/assets/plots/market/hp_swings.png' | relative_url }}"
           alt="Distance of the log NASDAQ index from its HP trend: booms above, slumps below">
       <figcaption><strong>HP cycle</strong> $S_t = \ln P_t - T_t$.
-        $S_t \gt; 0$: boom, $S_t \lt; 0$: slump. Range from -0.58 (2002) to +0.8 (2000), in log units (~% for small values).</figcaption>
+        $S_t \gt; 0$: boom, $S_t \lt; 0$: slump. Range from -0.58 (2002) to +0.8 (2000), in log units.</figcaption>
     </figure>
 
     <p>Well, this looks interesting... But if you have a bit of trouble understanding what you're seeing, let me help you:</p>
-    <p>A positive swing, a <span class="tag tag-boom">boom</span>, means the index is above its long-run trend: 
+    <p>A positive swing, a <span class="tag tag-blue">boom</span>, means the index is above its long-run trend: 
       prices have grown faster than usual.
-      A negative swing, a <span class="tag tag-slump">slump</span>, means it is below.
+      A negative swing, a <span class="tag tag-orange">slump</span>, means it is below.
     </p>
 
-    <div class="note">
+    <div class="pinned">
       We're not talking about bubbles anymore! A swing measures how far the market has strayed from its normal path,
       not whether it is currently rising or falling.
     </div>
@@ -864,7 +853,7 @@ layout: bttf
     </p>
 
     <p>His idea is to decompose swings into different waves: his methods works like a prism. 
-      A prism splits white light into colours, and a Fourier series splits our swings
+      A prism splits white light into colours, and a <a href="https://en.wikipedia.org/wiki/Fourier_series">Fourier series</a> splits our swings
       into regular waves of different lengths. It also tells us how much of the swinging each wave carries.
     </p>
 
@@ -881,7 +870,7 @@ layout: bttf
         The plot of all these shares is the periodogram.</p>
     </details>
     
-    <div class="note">
+    <div class="pinned">
       We only look for cycles between 1.5 and 15 years: shorter ones are noise,
       and longer ones wouldn't repeat enough times in our 45 years of data.
     </div>
@@ -897,7 +886,7 @@ layout: bttf
 
     <p>Well... Do you understand what this plot is telling us ? </p>
 
-    <p>A peak is a frequency whose power is larger than its neighbours', and it indicates a typical length of the swings. 
+    <p>A <span class="tag tag-orange">peak</span> is a frequency whose power is larger than its neighbours', and it indicates a typical length of the swings. 
       So we define the dominant cycle length as the length $\frac{1}{f}$ of the strongest peak between 1.5 and 15 years.
     </p>
     <p>This means that our candidate cycle lengths are ~3.6 and ~6.6 years; 
@@ -916,8 +905,8 @@ layout: bttf
     <p>Seeing this plot, are you thinking what I am thinking? <br>
       The  sine wave roughly matches the periodicity of cycles but not their size.
     </p>
-    <p> Indeed the periodogram summarizes 46 years of swings in a single number per wave length, 
-      it assumes that every cycle has the same length and size but we still don't know anything about when they start or end.
+    <p> Indeed the periodogram summarizes 45 years of swings in a single number per wave length, 
+      it assumes that every cycle has the same length and size and we still don't know anything about when they start or end.
     </p>
       
     <p>It feels like we're missing something...</p>
@@ -931,7 +920,7 @@ layout: bttf
     </div>
     
     <p>The idea is to cut the market index plot waves into individual rises and falls using turning points: 
-      peaks & throughs of the swings.
+      <span class="tag tag-blue">peak</span> & <span class="tag tag-orange">through</span> of the swings.
     </p>
 
     <figure class="plot">
@@ -955,7 +944,7 @@ layout: bttf
       <img src="{{ '/assets/plots/market/swing_measures.png' | relative_url }}"
           alt="Swings turning points across the whole NASDAQ">
       <figcaption><strong>Duration and amplitude of the 17 trough-to-trough cycles.</strong>
-        Left: median 2.5 y, max ≈ 4.5 y, all below the 6.6 y peak. 
+        Left: median 2.5 y, max ~ 4.5 y. 
         Right: no relation between length and amplitude.</figcaption>
     </figure>
 
@@ -964,31 +953,42 @@ layout: bttf
     <div class="stats">
       <div><span>17</span>swing cycles since 1980</div>
       <div><span>2.5 y</span>typical length</div>
-      <div><span>~4 y</span>longest cycles</div>
+      <div><span>~4.5 y</span>longest cycles</div>
       <div><span>200%</span>dot-com swing above trend</div>
     </div>
 
-    <p>You'll notice that no cycle comes anywhere near 6.6 years, even with a stricter rule (20% deep: 15 cycles, median 2.8 years).
-      And a long cycle is not necessarily a big one: the dot-com cycle lasted just 2.5 years, while the two longest rose less than 30%.</p>
-    <p>So you might be wondering if one of our instrument is broken, well neither is! 
-      They simply measure different things.
-    </p>
+    <hr class="divider">
 
-    <div class="data-cards">
-      <div class="data-card"><strong>Prism</strong><p>Listens for the loudest waves. A few huge booms and crashes drown everything else out.</p></div>
-      <div class="data-card"><strong>Scissors</strong><p>Gives every cycle one vote, however small.</p></div>
-    </div>
-    <p>The 6.6-year "heartbeat" is just the spacing between the market's biggest explosions.
-      Is even that real, or is it noise playing tricks on us? Be patient, we'll test this soon.
-    </p>
+    <h3>Prism v.s. Scissors</h3>
 
-    <p>Does this help you understand the market a little better? As you can see, the market is not a clock:
-      booms and slumps do come and go, but never on a fixed schedule. That's your first lesson as a market scientist:
-      the next time someone tells you "a crash is due, it's been 7 years", be very suspicious!</p>
+      <p>You'll notice that no cycle comes anywhere near 6.6 years and a long cycle is not necessarily a big one: 
+        the dot-com cycle lasted just 2.5 years, while the two longest rose less than 30%.</p>
+      <p>So you might be wondering if one of our instrument is broken, well none is! 
+        They simply measure different things:
+      </p>
 
-    <p>But notice that our prism and scissors only looked at the big picture, months and years at a time.
-      What if the market's secrets hide in much smaller moves? 
-      Time to zoom in, week by week.</p>
+      <div class="data-cards">
+        <div class="data-card"><strong>Prism</strong><p>Listens for the loudest waves. A few huge booms and crashes drown everything else out.</p></div>
+        <div class="data-card"><strong>Scissors</strong><p>Gives every cycle one vote, however small.</p></div>
+      </div>
+
+      <p>The 6.6-year "heartbeat" is just the spacing between the market's biggest explosions.
+        Is even that real, or is it noise playing tricks on us? Be patient, we'll test this soon.
+      </p>
+
+    <hr class="divider">
+
+    <h3>What have we learnt ?</h3>
+
+      <p>As you can see, the market is not a clock:
+        <span class="tag tag-blue">booms</span> and <span class="tag tag-orange">slumps</span> do come and go, but never on a fixed schedule. 
+      </p>
+
+      <p>But notice that our prism and scissors only looked at the big picture, months and years at a time.
+        What if the market's secrets hide in much smaller moves? 
+        Time to zoom in, week by week.</p>
+
+    <hr class="divider">
 
     <div class="data-card tool-card">
       <strong>🔍 Tool 3 - The Magnifying Glass</strong>
@@ -1017,8 +1017,8 @@ layout: bttf
      <figure class="plot">
       <img src="{{ '/assets/plots/market/return_acf.png' | relative_url }}"
           alt="Swings turning points across the whole NASDAQ">
-      <figcaption>Each bar shows the correlation $\rho(k)$ between a week and the week $k$ weeks earlier, 
-        computed over all pairs of weeks from 1980 to 2025. 
+      <figcaption><strong>Autocorrelation of returns.</strong> One bar shows the correlation $\rho(k)$ between a week and the week $k$ weeks earlier, 
+        computed over all pairs of weeks from 1980 to 2025. <br>
         The shaded band is the 95% interval under "no autocorrelation": bars inside it are compatible with zero.
       </figcaption>
     </figure>
@@ -1094,7 +1094,7 @@ layout: bttf
       <div class="data-card"><strong>Bearish</strong><p>The market is falling.</p></div>
     </div>
     
-    <p>Now you might ask: how do we decide which mood the market is in? Remember our trend line (the average price over the last 40 weeks)? That's our referee. If the index level $P$ is above it, today's price is higher than its recent average, so the market has been climbing and we call the week <span class="tag tag-bull">Bullish</span>! And if $P$ is below the trend line? You guessed it, the market has been sliding down and the week is <span class="tag tag-bear">Bearish</span>.</p>
+    <p>Now you might ask: how do we decide which mood the market is in? Remember our trend line (the average price over the last 40 weeks)? That's our referee. If the index level $P$ is above it, today's price is higher than its recent average, so the market has been climbing and we call the week <span class="tag tag-blue">Bullish</span>! And if $P$ is below the trend line? You guessed it, the market has been sliding down and the week is <span class="tag tag-orange">Bearish</span>.</p>
     <p>But we don't want to react to every tiny move though. If $P$ is within 2% of the trend line, we call the week <span class="tag tag-neutral">Neutral</span>, so that small (and probably meaningless) moves don't count as a real change of mood.</p>
     <p>Enough theory, let's see what the NASDAQ's mood looked like over the last 45 years:</p>
     <figure class="plot">
@@ -1139,7 +1139,7 @@ layout: bttf
     </div>
 
     <p>Look closely and you'll notice something: the market is stubborn! Each mood "sticks". A Bullish week is followed by another Bullish week 95.4% of the time, and a Bearish week stays Bearish 89.5% of the time. Once the market picks a mood, it keeps it for a while.</p>
-    <p>And when it finally does change its mind, it almost never jumps straight from one extreme to the other: going directly from <span class="tag tag-bull">Bullish</span> to <span class="tag tag-bear">Bearish</span> happens only 0.6% of the time. Instead, the market usually takes a short break in <span class="tag tag-neutral">Neutral</span> first, and that break really is short: on average a Neutral spell lasts barely 2 and a half weeks before the market picks a side again.</p>
+    <p>And when it finally does change its mind, it almost never jumps straight from one extreme to the other: going directly from <span class="tag tag-blue">Bullish</span> to <span class="tag tag-orange">Bearish</span> happens only 0.6% of the time. Instead, the market usually takes a short break in <span class="tag tag-neutral">Neutral</span> first, and that break really is short: on average a Neutral spell lasts barely 2 and a half weeks before the market picks a side again.</p>
     <p>Remember our bold assumption? We said the market is a bit of a goldfish: to guess next week's mood, all it needs to know is this week's mood. Well, as true ADA scientists, we're not going to just take that for granted. Let's put the goldfish to the test!</p>
     <p>If the market really has no memory beyond the current week, then every single week a Bullish spell has the same 95.4% chance of carrying on, whether it started last week or a whole year ago. A bull run doesn't get "tired", and a crash doesn't get "stuck". This gives us a very precise prediction for how long spells should last.</p>
 
