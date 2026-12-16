@@ -9,12 +9,10 @@ permalink: /
 
 <!-- 1. DATA, continued: medical history (Sophie + Gresi) -->
 <section class="section" id="events">
-  <p class="kicker">Medical history</p>
+  <p class="kicker">Event data</p>
   <h2>What happened to the patient</h2>
   {% include events.html %}
-  <div class="panel">
-    <p class="lead">We now know who the patient is, how its records were made, where we listen to it, and what has happened to it. Next, we take its pulse: what does a normal day look like, and what makes the heart beat faster or slower?</p>
-  </div>
+  <p class="takeaway">We now know who the patient is, how its records were made, where we listen to it, and what it has lived through. Next, we take its pulse: what does a normal day look like, and what makes its heart beat faster or slower?</p>
 </section>
 
 <!-- 2. RQ1 (Laure + Beth) -->
