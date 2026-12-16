@@ -5,10 +5,10 @@
 
   <!-- 1. the question -->
   <div class="section">
-    <p class="kicker">4 · Event signatures</p>
-    <h2>Can we tell the illness from its symptoms?</h2>
+    <p class="kicker">4 · Symptoms and causes</p>
+    <h2>Does each kind of event leave its own trace?</h2>
     <div class="panel">
-      <p class="lead">Each type of event is an illness, and the trace it leaves in the bike trips is its symptoms. Our question: do different types of events leave different traces in bike trips, and do events of the same type look alike?</p>
+      <p class="lead">In RQ2, most events were too quiet to be heard one day at a time. Here, we group the events by type. Each type of event is an illness, and the trace it leaves in the trips is its symptoms. Do different types of events leave different symptoms, and do events of the same type look alike?</p>
       <p>For every event, we compare the trips of its neighbourhood with a normal day of that neighbourhood, and read four kinds of symptoms: <b>when</b> people ride (time of day), <b>who</b> rides (members or casual riders, e-bikes), <b>how much</b> the trips rise, and <b>where</b> the change spreads. Then comes a blind test: we hide the type of an event and try to guess it from its symptoms alone.</p>
       <p>Each event counts once, even if it lasts several days: 977 events of the seven types. Days with a storm or a holiday are left out, since the weather or the holiday changes the trips by itself.</p>
     </div>
@@ -19,8 +19,8 @@
     <p class="kicker">Time of day</p>
     <h2>Every illness has its own heartbeat</h2>
     <div class="panel">
-      <p>Events move trips to other hours of the day. After a stadium concert, the share of the day's trips that start at 23 h jumps from 2 % to almost 10 %: the whole crowd rides home at once. Outdoor games and festivals add a smaller evening peak. Races move trips to the morning (at 10 h, 11 % of the day's trips instead of 6 %), and parades a little to midday. Indoor games and club concerts barely change the rhythm.</p>
-      <p class="hint">Choose a type of event.</p>
+      <p>Events move trips to other hours of the day. After a stadium concert, the share of the day's trips that start at 23:00 jumps from 2 % to almost 10 %: the whole crowd rides home at once. Outdoor games and festivals add a smaller evening peak. Races move trips to the morning (at 10:00, 11 % of the day's trips instead of 6 %), and parades a little to midday. Indoor games and club concerts barely change the rhythm.</p>
+      <p class="hint">Choose a type of event in the menu.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/rq3_heartbeat.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="400" loading="lazy" title="Share of the day's trips per hour, event days vs normal days"></iframe>
       </div>
@@ -43,11 +43,11 @@
     <p class="kicker">Members vs casual riders</p>
     <h2>Who catches it</h2>
     <div class="panel">
-      <p>Remember the two blood types: members mostly ride to work, casual riders ride for pleasure. At events with a crowd outdoors, casual riders react about twice as much as members, or more. After a stadium concert, their trips rise 40 % above the expected level, against 20 % for members; on race days, +99 % against +30 %. At festivals and indoor events, neither group reacts much.</p>
+      <p>Remember the two blood types: members mostly ride to work, casual riders ride for pleasure. At events with a crowd outdoors, casual riders react much more than members. After a stadium concert, their trips rise 40 % above the expected level, against 20 % for members; on race days, +99 % against +30 %. At festivals and indoor events, neither group reacts much.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/rq3_blood_types.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="390" loading="lazy" title="Members vs casual riders, per type of event"></iframe>
       </div>
-      <p class="caption">Trips above the expected level, median over the events of each type. Hover a bar for its 95 % interval.</p>
+      <p class="caption">Trips above the expected level, median over the events of each type. Hover over a bar for its 95 % interval.</p>
       <p>The bikes change too: the share of e-bikes rises by about 6 points on parade days, 5 on race days and 3 after stadium concerts.</p>
     </div>
 
@@ -70,15 +70,16 @@
     <h2>The symptom chart</h2>
     <div class="panel">
       <p>Put together, the symptoms draw three families. <b>Street events</b> (races, parades) are daytime fevers: more trips in the morning or at midday, many casual riders and e-bikes, and the strongest rise of all. <b>Open-air stadium events</b> (stadium concerts, outdoor games) are evening fevers: the crowd leaves at night. <b>Indoor events</b> leave almost no trace.</p>
+      <p class="hint">Each row is a type of event, each column a symptom. Read a row to see the symptoms of one type, and hover over a box for its value.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/rq3_symptoms.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="The symptoms of each type of event"></iframe>
       </div>
-      <p class="caption">Median change per type: red above normal, blue below, dark when it stays within normal variation. Time of day, casual riders and e-bikes: change in points of the day's trips. Size: in units of the model's normal variation. Last three columns: % above the expected trips, in the event's neighbourhood and around it.</p>
+      <p class="caption">Median change per type. Red: above a normal day, blue: below, dark: within normal variation. Time of day, casual riders and e-bikes in points of the day's trips; size in units of normal variation; last three columns in % above the expected trips.</p>
 
       <h3 class="signs-title">Asymptomatic and atypical cases</h3>
       <div class="signs compact">
-        <div class="card"><span class="part">Asymptomatic · indoor games and club concerts</span><p>No change in when people ride, who rides or how many: their crowds are probably small next to the usual trips of busy neighbourhoods, or come by other means.</p></div>
-        <div class="card"><span class="part">Atypical · festivals</span><p>Outdoors and crowded, yet in their own neighbourhood they mostly look like indoor events. They last several days in large parks, and they are the only type still felt 2.5 to 5 km away.</p></div>
+        <div class="card"><span class="part">Asymptomatic · indoor games and club concerts</span><p>No change in when people ride, who rides or how many: their crowds are probably small compared with the usual trips of busy neighbourhoods, or come by car or train.</p></div>
+        <div class="card"><span class="part">Atypical · festivals</span><p>Outdoors and crowded, yet they leave only a weak trace in their own neighbourhood. They last several days in large parks, and they are the only type still felt 2.5 to 5 km away.</p></div>
       </div>
     </div>
   </div>
@@ -88,8 +89,8 @@
     <p class="kicker">Classification test</p>
     <h2>The blind test</h2>
     <div class="panel">
-      <p>Now the real question: if we hide the type of an event, can its symptoms tell us what it was? For each event, we look for the event with the most similar symptoms, and guess that it is of the same type.</p>
-      <p>With when, who and how much, the guess is right 32 % of the time, against 14 % by chance (one type in seven). Adding where raises it to 39 %, almost three times better than chance. On 2025, a year kept apart, it is right 51 % of the time.</p>
+      <p>Can we tell the illness from its symptoms? We hide the type of an event, look for the event with the most similar symptoms, and guess that it is of the same type.</p>
+      <p>With when, who and how much, the guess is right 32 % of the time, against 14 % by chance (one type in seven). Adding where raises it to 39 %, almost three times better than chance, and to 51 % on 2025, a year kept apart.</p>
       <p class="hint">Choose the symptoms used for the guess.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/rq3_blind_test.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="470" loading="lazy" title="The blind test: type of each event vs type of its most similar event"></iframe>
@@ -109,7 +110,7 @@
         <p><b>What we did not choose:</b> a more complex classifier (a random forest, a neural network), which would learn the 6 parades and 19 races by heart; and types found by grouping the events by their effect (clustering), which would come from the trips we want to explain.</p>
       </div>
     </details>
-    <p class="lead muted">In short, each type of event has its own symptoms: a late rush home after stadium concerts, a daytime fever of casual riders for races and parades, nothing for indoor events. They are enough to recognise an event far better than chance, but not always: most events are mild, and mild cases look alike.</p>
+    <p class="takeaway">Each type of event has its own symptoms: a late rush home after stadium concerts, a daytime fever of casual riders for races and parades, a trace far beyond the park for festivals, and nothing for indoor events. They are enough to recognise an event far better than chance, but not always: most events are mild, and mild cases look alike.</p>
   </div>
 
 </section>
