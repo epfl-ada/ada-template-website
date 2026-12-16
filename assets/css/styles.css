@@ -28,7 +28,7 @@ body {
 /* topbar for chapters */
 .chapter-timeline {
   position: sticky; top: 0; z-index: 10;
-  display: flex; align-items: center; gap: 16px;
+  display: flex; align-items: center; gap: 36px;
   padding: 10px 16px;
   background-color: #0c1039;
   border-bottom: 2px solid #C05212;
@@ -43,11 +43,11 @@ body {
 }
 .chapter-timeline a::before {
   counter-increment: chapter;
-  content: "0" counter(chapter) " ";
-  color: #C05212; font-size: .75em; margin-right: 4px;
+  content: "0" counter(chapter);
+  color: #C05212; font-size: .75em; margin-right: 6px;
 }
 .chapter-timeline a:hover { color: #C05212; }
-.chapter-timeline a.active { color: #C05212; }
+.chapter-timeline a.active { color: #C05212; border-bottom: 2px solid #C05212; padding-bottom: 2px; }
 
 /* plots */
 .plot { margin: 28px 0; padding: 8px; background: #fdfbf7; border: 2px solid #13184b; border-radius: 8px; }
@@ -92,11 +92,41 @@ body {
 .eq-box { padding: 10px 18px; border: 2px solid #13184b; border-radius: 8px; text-align: center; min-width: 110px; }
 .eq-box small { display: block; font-family: 'Share Tech Mono', monospace; font-size: .75rem; }
 .eq-f { background: #13184b; color: #fdfbf7; }
-.eq-b { background: #C05212; color: #fdfbf7; }
+.eq-s { background: #C05212; color: #fdfbf7; }
 
 /* collapsing box */
 .deep-dive { border-left: 4px solid #C05212; background: rgba(19,24,75,.04); padding: 10px 16px; margin: 0 0 20px; border-radius: 0 6px 6px 0; }
 .deep-dive summary { cursor: pointer; font-weight: 700; color: #C05212; }
+
+/* pinned note: a reading guide pinned to the lab board */
+.pinned {
+  position: relative;
+  max-width: 640px;
+  margin: 48px auto 36px;
+  padding: 30px 26px 20px;
+  background: #e9d8b8;
+  color: #13184b;
+  font-family: 'Share Tech Mono', monospace;
+  line-height: 1.6;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 10px 18px rgba(19, 24, 75, .18), 0 2px 0 rgba(0, 0, 0, .05);
+  transition: transform .3s ease;
+}
+.pinned:hover { transform: rotate(0deg); }
+
+.pinned::before {
+  content: ""; position: absolute;
+  top: -9px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 18px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e07b45, #C05212 60%, #7a3209);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, .3);
+}
+.pinned > strong {                            /* title */
+  display: block; margin-bottom: 8px;
+  font-family: 'Orbitron', sans-serif; color: #C05212;
+}
+.pinned ul { padding-left: 20px; margin: 8px 0; }
+.pinned p  { margin: 6px 0; }
 
 
 /* "make your guess" box: question visible, answer revealed on click */
@@ -203,7 +233,7 @@ body {
 
 /* decades timeline */
 .era-timeline {
-  position: sticky; top: var(--nav-h, 52px); z-index: 5;   /* 52px = height of the top bar */
+  position: sticky; top: calc(var(--nav-h, 52px) + 10px); z-index: 5;   /* 52px = height of the top bar */
   display: flex; align-items: center; gap: 16px;
   margin: 24px 0; padding: 10px 16px;
   background: #0c1039; border: 2px solid #C05212; border-radius: 8px;
@@ -218,10 +248,11 @@ body {
 .era-timeline__stop:hover, .era-timeline__stop.active { color: #C05212; }
 .era-timeline__marker { position: absolute; top: -8px; left: 0; transform: translateX(-50%);
   color: #C05212; transition: left .8s ease-in-out; }
-.era { min-height: 80vh; }
-.era-fact { padding-left: 0; font-size: .95rem; opacity: .85; }
-.era-fact span { display: block; font-family: 'Orbitron', sans-serif; font-size: 2rem;
-                 color: #C05212; line-height: 1.2; }
+.era { padding: 40px 0 24px; border-bottom: 1px dashed #13184b33; }
+.era:last-child { border-bottom: none; }
+.era-fact { display: flex; align-items: center; gap: 16px; padding-left: 0; font-size: .95rem; opacity: .85; }
+.era-fact span { font-family: 'Orbitron', sans-serif; font-size: 2.4rem;
+                 color: #C05212; line-height: 1; flex-shrink: 0; }
 
 /* highlight tags */
 .tag { padding: 1px 8px; border-radius: 4px; color: #fdfbf7; font-weight: 700; }
@@ -230,6 +261,17 @@ body {
 .tag-bull    { background: #13184b; }
 .tag-bear    { background: #C05212; }
 .tag-neutral { background: #d9d9e0; color: #13184b; }
+
+/* numbers for roadmap stops titles*/
+.step-title { display: flex; align-items: center; gap: 14px; margin-top: 40px; }
+.step-title::before {
+  content: attr(data-step);               /* reads the number from the HTML */
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 44px; height: 44px; border-radius: 50%;
+  background: #13184b; color: #fdfbf7;
+  border: 2px solid #C05212;
+  font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1rem;
+}
 
 /* usual html tags */
 h1, h2, h3, h4, h5, h6 {
