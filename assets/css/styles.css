@@ -229,7 +229,7 @@ body {
 
 /* stats */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 20px 0; text-align: center; }
-.stats span { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: #C05212; }
+.stats div > span:first-child { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.8rem; color: #C05212; }
 
 /* decades timeline */
 .era-timeline {
@@ -257,6 +257,7 @@ body {
 .tag { padding: 1px 8px; border-radius: 4px; color: #fdfbf7; font-weight: 700; }
 .tag-blue  { background: #13184b; }
 .tag-orange { background: #C05212; }
+.tag-pink { background: #B03A6E; }
 .tag-neutral { background: #d9d9e0; color: #13184b; }
 
 /* numbers for roadmap stops titles*/
@@ -278,7 +279,6 @@ body {
   transition: transform .4s ease;
 }
 .crew.open { transform: translate(0, -50%); }
-
 .crew__tab {
   writing-mode: vertical-rl; 
   padding: 14px 8px; border: 0; border-radius: 8px 0 0 8px;
@@ -304,6 +304,8 @@ body {
 .crew__list small { opacity: .6; font-size: .75rem; }
 .crew__link { display: block; margin-bottom: 8px; color: #fdfbf7; text-decoration: none; }
 .crew__link:hover { color: #C05212; }
+
+
 
 /* usual html tags */
 h1, h2, h3, h4, h5, h6 {
@@ -433,3 +435,57 @@ img, figure {
     font-size: 1.75rem;
   }
 }
+
+/* ---------- mini-game card ---------- */
+.game {
+  position: relative;
+  margin: 36px 0; padding: 30px 20px 18px;
+  border: 2px solid #13184b; border-radius: 12px;
+  background: #fff;
+  text-align: center;
+}
+.game::before {                             /* tag sitting on the top border */
+  content: "MINI-GAME";
+  position: absolute; top: -12px; left: 20px;
+  padding: 2px 10px;
+  background: #C05212; color: #fdfbf7;
+  font-family: 'Orbitron', sans-serif; font-size: .7rem; letter-spacing: 2px;
+  border-radius: 4px;
+}
+.game__q {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.15rem; margin: 0 0 6px;
+}
+.game__rule { font-size: .9rem; margin: 18px 0 8px; }
+.game__name {
+  display: inline-block; margin: 0;
+  padding: 4px 12px; border-radius: 20px;
+  background: #13184b; color: #fdfbf7; font-size: .8rem;
+}
+
+/* ---------- week strip inside the card ---------- */
+.memory-strip {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px; flex-wrap: wrap;               /* wraps on small screens */
+  margin: 22px 0 6px;
+}
+.week {
+  display: flex; flex-direction: column; align-items: center;
+  width: 86px; padding: 10px 4px;
+  font-size: 1.8rem; border-radius: 10px;
+  border: 2px solid #13184b; background: #fff;
+}
+.week small { font-size: .65rem; margin-top: 4px; }
+
+.week--forgotten { opacity: .35; filter: grayscale(1); }   /* faded past */
+.week--forgotten small { text-decoration: line-through; }  /* crossed-out label */
+
+.week--now {                                /* the only week that matters */
+  border-color: #C05212;
+  box-shadow: 0 0 0 4px #C0521233;          /* soft rust halo */
+}
+.week--next {                               /* the guess */
+  border-style: dashed; color: #C05212;
+  font-family: 'Orbitron', sans-serif;
+}
+.memory-arrow { font-size: 1.6rem; color: #C05212; }

@@ -724,50 +724,6 @@ layout: bttf
       </div>
     </details>
 
-    <p>Let's explore this new entity together so you can get some intuition about what we just built.</p>
-
-    <p>First you might be wondering why we decided to compute everything weekly, 
-      to answer this question let's see what happens to our market if we consider it year by year:
-    </p>
-
-    <figure class="plot">
-      <img src="{{ '/assets/plots/market/annual_returns.png' | relative_url }}"
-          alt="NASDAQ return for each calendar year from 1981 to 2025">
-      <figcaption>NASDAQ return per calendar year.</figcaption>
-    </figure>
-
-    <p>Don't you see something weird about the plot ? <br>
-      If we just look at it, it seems like the market had a great year in 2020, 
-      however (unless you were living under a rock) you would know that we had a rocky time that year. 
-      You'll have to take my word for it but the market actually lost a third of its value in March 2020, 
-      which is totally invisible here.
-    </p>
-    <p>Let's see the crashes now, using our drawdown value: </p>
-
-    <figure class="plot">
-      <img src="{{ '/assets/plots/market/drawdown.png' | relative_url }}"
-          alt="NASDAQ drawdown: how far below its previous record the index was, 1980 to 2025">
-      <figcaption><strong>NASDAQ drawdown, 1980–2025.</strong>
-        Each valley is a crash: its depth is the loss from the previous peak, its width the time to recover.
-        </figcaption>
-    </figure>
-
-    <p> With this view of the market we can clearly see the March 2020 crash we talked about earlier.</p>
-
-    <p>Now you may think I am being too dramatic by using all these maths 
-      and that the market, much like many things in life, simply follows a normal distribution. 
-      Well allow me to prove you wrong...
-    </p>
-
-    <figure class="plot">
-      <img src="{{ '/assets/plots/market/return_distribution.png' | relative_url }}"
-          alt="Histogram of weekly NASDAQ log returns compared with a normal distribution">
-      <figcaption>Weekly NASDAQ log returns compared with a normal distribution</figcaption>
-    </figure>
-
-    <p>Clearly you can see that it doesn't, the market follows some more complicated rules... 
-      So let's continue our journey and dive into the market !</p>
-
 
     <p>If you remember, I talked about market cycles and states earlier, but this is too generic for us, we're true ADA scientists so we need a plan.</p>
     
@@ -937,7 +893,7 @@ layout: bttf
     </figure>
 
     <p>Alright now that we have isolated swings let's measure them: 
-      we want compare their duration and amplitude to see if there is anything interesting there.
+      we want to compare their duration and amplitude to see if there is anything interesting there.
     </p>
 
     <figure class="plot">
@@ -1023,62 +979,15 @@ layout: bttf
       </figcaption>
     </figure>
 
-    <p>Look at the top panel first: almost every bar sits inside the band. Knowing whether the market went up
-      or down this week tells you nothing about next week. 
-      Now look below: the bars are above the band, at every single lag.</p>
+    <p>Look at the top panel first: almost every bar sits inside the band, this tell us that knowing whether the market went up
+      or down a certain week doesn't tell us anything about the direction it will take the following weeks.
+    </p>
 
-    <p>However simply judging bar one by one can full us, let's test the significance of our findings using the Ljung-Box test</p>
+    <p>Now look below: for absolute returns, the bars are above the band at every single lag, 
+      starting near $0.27$ and still above $0.1$ a year later.
+    That's about <strong>20 times more</strong> explained variation than the best bar for the direction of returns.</p>
 
-    <details class="deep-dive">
-      <summary>⚠️ Open this at your own risk</summary>
-      <p>To test all lags at once instead of one bar at a time, we use the Ljung-Box statistic</p>
-      <p>$$Q(k) = n(n+2)\sum_{j=1}^{k}\frac{\hat\rho(j)^2}{n-j}$$</p>
-      <p> With the following hypotheses</p>
-      <p>$H_0$: $\rho(1) = \dots = \rho(k) = 0$ (no memory up to lag $k$). $H_1$: at least one is non-zero.</p>
-    </details>
-
-    <p> The idea of this test is to answer the following question: </p>
-
-    <div class="verdict">
-      <p class="verdict__q">Taken together, are the first $k$ autocorrelations all zero?</p>
-      <div class="verdict__paths">
-        <div class="verdict__path">
-          <span>p ≥ 5%</span>
-          <strong>Could be luck</strong>
-          <p>the squared sum of autocorrelations is too small</p>
-        </div>
-        <div class="verdict__path verdict__path--yes">
-          <span>p &lt; 5%</span>
-          <strong>The market remembers</strong>
-          <p>The squared sum of autocorrelations gets large enough to be significant</p>
-        </div>
-      </div>
-    </div>
-  
-    <p>Let's run it looking back a month, a quarter, half a year and a full year. But a good scientist never trusts a
-      single number, so we also consioder the autocorrelation $\rho(k)$ itself: how strong the memory is,
-      from 0 (none) to 1 (a perfect copy).</p>
-
-    <table class="versus">
-      <thead>
-        <tr><th rowspan="2">Horizon $k$</th><th colspan="2">Direction $r_t$</th><th colspan="2">Size $|r_t|$</th></tr>
-        <tr><th>$\rho(k)$</th><th>p-value</th><th>$\rho(k)$</th><th>p-value</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>one month</td>   <td>-0.01</td><td>0.098</td>            <td class="big">0.24</td><td class="big">&lt; 0.0001</td></tr>
-        <tr><td>one quarter</td> <td>-0.01</td><td class="weak">0.002</td><td class="big">0.15</td><td class="big">&lt; 0.0001</td></tr>
-        <tr><td>half a year</td> <td>0.03</td> <td class="weak">0.014</td><td class="big">0.15</td><td class="big">&lt; 0.0001</td></tr>
-        <tr><td>one year</td>    <td>-0.04</td><td class="weak">0.002</td><td class="big">0.13</td><td class="big">&lt; 0.0001</td></tr>
-      </tbody>
-    </table>
-
-    <div class="note">
-      With about 2,400 weeks, the test is powerful enough to detect even very small autocorrelations. 
-      A significant result therefore says that some memory exists, not that it is large: 
-      this is why we consider the p-values together with the size of the autocorrelations.
-    </div>
-
-    <p> Well the test does confirm our intial suspicions: the market seems to remember its size but not its direction.</p>
+    <p> It seems like the market remembers its size but not its direction.</p>
 
     <p>And that's a very interesting clue... If the market switches between calm and stormy periods that last,
       maybe we can describe it as having <strong>moods</strong>. Let's find out!</p>
@@ -1094,8 +1003,16 @@ layout: bttf
       <div class="data-card"><strong>Bearish</strong><p>The market is falling.</p></div>
     </div>
     
-    <p>Now you might ask: how do we decide which mood the market is in? Remember our trend line (the average price over the last 40 weeks)? That's our referee. If the index level $P$ is above it, today's price is higher than its recent average, so the market has been climbing and we call the week <span class="tag tag-blue">Bullish</span>! And if $P$ is below the trend line? You guessed it, the market has been sliding down and the week is <span class="tag tag-orange">Bearish</span>.</p>
-    <p>But we don't want to react to every tiny move though. If $P$ is within 2% of the trend line, we call the week <span class="tag tag-neutral">Neutral</span>, so that small (and probably meaningless) moves don't count as a real change of mood.</p>
+    <p>Now you might ask: how do we decide which mood the market is in? 
+      Remember our trend line (the average price over the last 40 weeks)? That's our referee. 
+      If the index level $P$ is above it, today's price is higher than its recent average, 
+      so the market has been climbing and we call the week <span class="tag tag-blue">Bullish</span>! 
+      And if $P$ is below the trend line? You guessed it, the market has been sliding down and the week is <span class="tag tag-orange">Bearish</span>
+    </p>
+    <p>But we don't want to react to every tiny move though. 
+      If $P$ is within 2% of the trend line, we call the week <span class="tag tag-neutral">Neutral</span>, 
+      so that small (and probably meaningless) moves don't count as a real change of mood.
+    </p>
     <p>Enough theory, let's see what the NASDAQ's mood looked like over the last 45 years:</p>
     <figure class="plot">
       <img src="{{ '/assets/plots/market/rule_states.png' | relative_url }}"
@@ -1103,14 +1020,35 @@ layout: bttf
       <figcaption></figcaption>
     </figure>
 
-    <p>See those long navy stretches during the big rallies? Those are the <span class="tag tag-bull">Bullish</span> moments: the market was riding high. And the orange blocks sitting right on top of the crashes? That's the <span class="tag tag-bear">Bearish</span> state: the market was in a very bad mood.</p>
-    <p>Quick terminology break before we go further: we'll call a run of consecutive weeks in the same mood a spell.</p>
+    <p>See those long navy stretches during the big rallies? 
+      Those are the <span class="tag tag-blue">Bullish</span> moments: the market was riding high. 
+      And the orange blocks sitting right on top of the crashes? 
+      That's the <span class="tag tag-orange">Bearish</span> state: the market was in a very bad mood.</p>
+    
+    <div class="pinned">
+      <p>Quick terminology break before we go further: we'll call a run of consecutive weeks in the same mood a spell.</p>
+    </div>
 
     <hr class="divider">
 
     <h4>Following the moods of the market</h4>
-    <p>Now that every week has a label, let's play a little game: if we know the market's mood this week, can we guess its mood next week?</p>
-    <p>To make the game simple, we'll make one bold assumption: to guess next week's mood, this week's mood is all we need. What happened last month, or during the 2000 crash, does not matter anymore. In other words, the market has a very short memory: it only remembers the current week. Mathematicians call this kind of goldfish a Markov chain.</p>
+
+      <p>Now that every week has a label, let's play a little game:</p>
+
+      <div class="game">
+        <p class="game__q">Can we guess next week's mood?</p>
+
+        <div class="memory-strip">
+          <span class="week week--forgotten">⛈️<small>2000 crash</small></span>
+          <span class="week week--forgotten">☀️<small>last month</small></span>
+          <span class="week week--now">🌥️<small>this week</small></span>
+          <span class="memory-arrow">→</span>
+          <span class="week week--next">?<small>next week</small></span>
+        </div>
+
+        <p class="game__rule"><strong>The one rule:</strong> only the preivous week's mood counts, everything before is forgotten.</p>
+        <p class="game__name">🐟 this kind of goldfish memory has a name: <strong>Markov chain</strong> 🐟</p>
+      </div>
 
 
     <details class="deep-dive">
@@ -1121,8 +1059,6 @@ layout: bttf
       <p>$$\hat p_{ij} = \frac{n_{ij}}{\sum_k n_{ik}}$$</p>
       <p>These 9 numbers (3 moods × 3 moods) are the arrows of the diagram below.</p>
     </details>
-
-    <p>Under this assumption, everything there is to know about the market fits into one picture: how likely it is to move from one mood to another.</p>
     
     <figure class="plot plot--small">
       <img src="{{ '/assets/plots/market/transition_diagram.png' | relative_url }}"
@@ -1130,18 +1066,20 @@ layout: bttf
       <figcaption></figcaption>
     </figure>
 
-    
-    <div class="stats">
-      <div><span>95.4%</span>of Bullish weeks stay Bullish</div>
-      <div><span>89.5%</span>of Bearish weeks stay Bearish</div>
-      <div><span>0.6%</span>jump straight from Bullish to Bearish</div>
-      <div><span>~2.5 wks</span>average Neutral break</div>
-    </div>
-
-    <p>Look closely and you'll notice something: the market is stubborn! Each mood "sticks". A Bullish week is followed by another Bullish week 95.4% of the time, and a Bearish week stays Bearish 89.5% of the time. Once the market picks a mood, it keeps it for a while.</p>
-    <p>And when it finally does change its mind, it almost never jumps straight from one extreme to the other: going directly from <span class="tag tag-blue">Bullish</span> to <span class="tag tag-orange">Bearish</span> happens only 0.6% of the time. Instead, the market usually takes a short break in <span class="tag tag-neutral">Neutral</span> first, and that break really is short: on average a Neutral spell lasts barely 2 and a half weeks before the market picks a side again.</p>
-    <p>Remember our bold assumption? We said the market is a bit of a goldfish: to guess next week's mood, all it needs to know is this week's mood. Well, as true ADA scientists, we're not going to just take that for granted. Let's put the goldfish to the test!</p>
-    <p>If the market really has no memory beyond the current week, then every single week a Bullish spell has the same 95.4% chance of carrying on, whether it started last week or a whole year ago. A bull run doesn't get "tired", and a crash doesn't get "stuck". This gives us a very precise prediction for how long spells should last.</p>
+    <p>Look closely and you'll notice something: the market is stubborn! Each mood "sticks".
+      Once the market picks a mood, it seems to keep it for a while.
+    </p>
+    <p>And when the market finally does change its mind, it almost never jumps straight from one extreme to the other.
+      Instead, it usually takes a short break in Neutral first, on average for two and a half weeks before picking a side again.
+    </p>
+    <p>Remember our bold assumption? We said the market is a bit of a goldfish: 
+      to guess next week's mood, all it needs to know is this week's mood. 
+      But as true ADA scientists, we're not going to just take that for granted. Let's put the goldfish to the test!
+    </p>
+    <p>If the market really has no memory beyond the current week, then every single week a Bullish spell has the same 95.4% chance of carrying on, 
+      whether it started last week or a whole year ago. 
+      A bull run doesn't get "tired", and a crash doesn't get "stuck". 
+      This gives us a very precise prediction for how long spells should last.</p>
 
     <details class="deep-dive">
       <summary>⚠️ Open this at your own risk</summary>
@@ -1152,11 +1090,13 @@ layout: bttf
     </details>    
 
     <p>So let's compare that prediction with what really happened. Before you look, a quick reading guide:</p>
-    <ul>
-      <li>each curve tells you what share of spells lasted at least $x$ weeks, so it always starts at 100% and goes down</li>
-      <li>the y-axis is logarithmic, which means a memoryless market draws a straight dashed line</li>
-      <li>if the real curve sits above the line, spells last longer than our goldfish would expect and below it, they end sooner.</li>
-    </ul>
+    <div class="pinned">
+      <ul>
+        <li>Each curve tells you what share of spells lasted at least $x$ weeks, so it always starts at 100% and goes down</li>
+        <li>The y-axis is logarithmic, which means a memoryless market draws a straight dashed line</li>
+        <li>If the real curve sits above the line, spells last longer than our goldfish would expect and below it, they end sooner.</li>
+      </ul>
+    </div>
 
     
     <details class="guess">
@@ -1171,33 +1111,53 @@ layout: bttf
       <figcaption></figcaption>
     </figure>
 
-    <p>Well, our goldfish doesn't look so convincing anymore... The real curves are not straight at all: they drop quickly at first, then flatten out. This tells us there are actually two very different kinds of spells.</p>
-    <p>First the short ones. Right at the start the real curves fall below the dashed line: almost half of all Bullish spells are over within about 4 weeks, which is more than the Markov chain predicts. These are false starts, with the market hesitating around its trend line before making up its mind.</p>
-    <p>Then there are the long ones. Once a spell survives its first few weeks, it lasts much longer than predicted, and the real curves climb above the dashed line. This is especially clear for Bearish spells: the Markov chain calls a 62-week bear market almost impossible, yet one of our 58 bear markets did exactly that.</p>
+    <p>Well, our goldfish doesn't look so convincing anymore... The real curves drop quickly at first, then flatten out.
+      This tells us there are  actually two very different kinds of spells:</p>
 
-    <table class="versus">
-      <thead>
-        <tr><th></th><th>Goldfish predicts</th><th>Reality</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Bullish spells over within 4 weeks</td>       <td>~17%</td>  <td class="big">~50%</td></tr>
-        <tr><td>Bearish spells still going after 40 weeks</td><td>~1%</td>   <td class="big">~5%</td></tr>
-        <tr><td>Bearish spells still going after 62 weeks</td><td>~0.1%</td> <td class="big">1 in 58</td></tr>
-      </tbody>
-    </table>
-
-    <p>So the longer the market has been in a mood, the less likely it is to snap out of it. The market is not a goldfish after all: it remembers more than just last week. And that's not only a fun fact: a model that assumes no memory would badly underestimate how long a crisis can drag on!</p>
-    <div class="note">
-      The far right of each curve rests on very few spells (each little step down is a single spell), so take the exact numbers in the tail with a pinch of salt. We'll check later whether this pattern could simply be luck.
+    <div class="data-cards">
+      <div class="data-card">
+        <strong>🐇 Short spells</strong>
+        <p>Right at the start, the real curves fall <strong>below</strong> the dashed line:
+          almost half of all Bullish spells are over within about 4 weeks, more than the Markov chain predicts.
+          The market hesitates around its trend line before making up its mind.</p>
+      </div>
+      <div class="data-card">
+        <strong>🐢 Long spells</strong>
+        <p>Once a spell survives its first few weeks, the curves climb <strong>above</strong> the dashed line.
+          Clearest for Bearish spells: the Markov chain calls a 62-week bear market
+          almost impossible, yet one of our 58 did exactly that.</p>
+      </div>
     </div>
-    <p>But this leaves us with a puzzle: why would the market have short, nervous spells on one side and long and stubborn ones on the other? Maybe the market isn't always the same market. Maybe it secretly switches between different regimes, each with its own behaviour...</p>
+
+    <p>So the longer the market has been in a mood, the less likely it is to snap out of it. 
+      The market is not a goldfish after all: it remembers more than just last week. 
+      And that's not only a fun fact: a model that assumes no memory would badly underestimate how long a crisis can drag on!</p>
+    <div class="note">
+      The far right of each curve rests on very few spells (each little step down is a single spell), 
+      so take the exact numbers in the tail with a pinch of salt. We'll check later whether this pattern could simply be luck.
+    </div>
+    <p>But this leaves us with a puzzle: why would the market have short, nervous spells on one side and long and stubborn ones on the other? 
+      Maybe the market isn't always the same market. 
+      Maybe it secretly switches between different regimes, each with its own behaviour...</p>
 
     <hr class="divider">
 
     <h4>A switching model</h4>
-    <p>Until now, we were the ones who decided what the moods of the market were: we drew a trend line, chose a 2% margin and labelled every week. But what if our rule is missing something? Time to hand the pen over to the data and let the market tell us its moods by itself!</p>
-    <p>Here's the idea. Imagine the market secretly switches between a few hidden regimes, a bit like a weather system. In each regime, weekly returns behave differently: some regimes are calm with small, steady moves, others are wild with huge swings. We can't see these regimes directly, we only see the returns they produce. But just like you can guess it's stormy outside by looking at the waves, a Markov switching model can guess which regime the market was in each week just by looking at how it moved.</p>
-    <p>And yes, you read that right: Markov. The regimes themselves follow a Markov chain, just like our moods did. Except that this time, the chain is hidden behind the returns and the model is the one who has to discover it.</p>
+
+    <p>Until now, we were the ones who decided what the moods of the market were: 
+      we drew a trend line, chose a 2% margin and labelled every week.<br> 
+      But what if our rule is missing something?
+      Time to hand the pen over to the data and let the market tell us its moods by itself!
+    </p>
+    <p>Here's the idea. Imagine the market secretly switches between a few hidden regimes, a bit like a weather system. 
+      In each regime, weekly returns behave differently: some regimes are calm with small, steady moves, others are wild with huge swings. 
+      We can't see these regimes directly, we only see the returns they produce. 
+      But just like you can guess it's stormy outside by looking at the waves,
+       a Markov switching model can guess which regime the market was in each week just by looking at how it moved.
+    </p>
+    <p>And yes, you read that right: Markov. The regimes themselves follow a Markov chain, just like our moods did. 
+      Except that this time, the chain is hidden behind the returns and the model is the one who has to discover it.
+    </p>
     
     <details class="deep-dive">
       <summary>⚠️ Open this at your own risk</summary>
@@ -1208,7 +1168,10 @@ layout: bttf
       <p>The model estimates all the $\mu_s$, $\sigma_s$ and $p_{ij}$ at once by maximum likelihood. It then gives, for every week, the probability of being in each regime knowing the <em>whole</em> history, $P(S_t = s \mid r_1, \dots, r_T)$. That's the bottom panel of the next plot.</p>
     </details>
 
-    <p>We tried with 2 and 3 regimes. In the end, 3 described the market best. Sorting them from the calmest to the most agitated, we called them Calm, Stressed and Crisis. Let's see what the model found:</p>
+    <p>We tried with 2 and 3 regimes. In the end, 3 described the market best. 
+      Sorting them from the calmest to the most agitated, we called them <span class="tag tag-blue">Calm</span>, 
+      <span class="tag tag-orange">Stressed</span> and <span class="tag tag-pink">Crisis</span>. Let's see what the model found:
+    </p>
 
     <figure class="plot">
       <img src="{{ '/assets/plots/market/regimes.png' | relative_url }}"
@@ -1216,7 +1179,11 @@ layout: bttf
       <figcaption></figcaption>
     </figure>
 
-    <p>Pretty impressive, right? Without ever being told what a crash is, the model found all the big storms of the last 45 years by itself: the 1987 crash, the 1998 LTCM crisis, the dot-com burst, the 2008 financial crisis and the COVID crash of 2020. The bottom panel shows how sure the model is about each regime, week by week, and most of the time it's very confident.</p>
+    <p>Pretty impressive, right? Without ever being told what a crash is, the model found all the big storms of the last 45 years by itself: 
+      the 1987 crash, the 1998 LTCM crisis, the dot-com burst, the 2008 financial crisis and the COVID crash of 2020.
+    </p>
+    <p>The bottom panel shows how sure the model is about each regime, week by week, and most of the time it's very confident.</p>
+
     <p>So what makes each regime special? Here's the market's weather forecast:</p>
     <div class="data-cards forecast">
       <div class="data-card">
@@ -1239,18 +1206,33 @@ layout: bttf
       </div>
     </div>
 
-    <p>Notice something familiar? Just like our moods, the regimes are stubborn: once the market is in Crisis, it stays there 95.5% of the time the next week. And it practically never goes directly from Calm to Crisis: it passes through Stressed first. The storm is always announced by some wind!</p>
-    <p>One detail is even more surprising: the Crisis regime starts in January 2000, before the dot-com peak in March. Prices were still going up but they were swinging so wildly that the model already recognised a crisis. The bubble was still inflating, but the market was already shaking. And this crisis didn't let go: it lasted 94 weeks, almost two years!</p>
+    <p>Notice something familiar? Just like our moods, the regimes are stubborn: once the market is in <span class="tag tag-pink">Crisis</span>, 
+      it stays there 95.5% of the time the next week. And it practically never goes directly from <span class="tag tag-blue">Calm</span> to <span class="tag tag-pink">Crisis</span>: 
+      it passes through <span class="tag tag-orange">Stressed</span> first. The storm is always announced by some wind!
+    </p>
+    <p>One detail is even more surprising: the <span class="tag tag-pink">Crisis</span> regime starts in January 2000, before the dot-com peak in March. 
+      Prices were still going up but they were swinging so wildly that the model already recognised a crisis. 
+      The bubble was still inflating, but the market was already shaking. 
+      And this crisis didn't let go: it lasted 94 weeks, almost two years!</p>
     
     <div class="note">
-      Before you rush to build a trading strategy out of this: the model labels each week with hindsight, using the whole history, including what happened after that week. It describes the past very well, but it couldn't have told you in real time that you were entering a crisis.
+      Before you rush to build a trading strategy out of this: the model labels each week with hindsight, using the whole history, 
+      including what happened after that week. It describes the past very well, but it couldn't have told you in real time that 
+      you were entering a crisis.
     </div>
 
     <hr class="divider">
 
     <h4>Decades</h4>
-    <p>We now have two ways of reading the market's moods: our own rule (Bullish, Neutral, Bearish) and the regimes the model found by itself (Calm, Stressed, Crisis). This brings us back to the big question of our journey: has the market always behaved the same way or has it changed over the decades?</p>
-    <p>Let's hop back in the DeLorean and visit each decade one by one. We don't change anything about our methods here: we simply take the labels we already have and count how much time the NASDAQ spent in each mood, decade by decade.</p>
+
+    <p>We now have two ways of reading the market's moods: our own rule (<span class="tag tag-blue">Bullish</span>, 
+      <span class="tag tag-neutral">Neutral</span>, <span class="tag tag-orange">Bearish</span>) and the regimes the model found by itself 
+      (<span class="tag tag-blue">Calm</span>, <span class="tag tag-orange">Stressed</span>, <span class="tag tag-pink">Crisis</span>). 
+      This brings us back to the big question of our journey: has the market always behaved the same way or has it changed over the decades?
+    </p>
+    <p>Let's hop back in the DeLorean and visit each decade one by one. 
+      We don't change anything about our methods here: we simply take the labels we already have and count how much time the NASDAQ spent 
+      in each mood, decade by decade.</p>
 
     <figure class="plot">
       <img src="{{ '/assets/plots/market/decade_shares.png' | relative_url }}"
@@ -1268,10 +1250,11 @@ layout: bttf
           <strong>1980s : Quiet, with one thunderclap</strong>
           <div class="stats">
             <div><span>59%</span>of weeks Bullish</div>
-            <div><span>28%</span>of weeks Bearish</div>
+            <div><span>28%</span>of weeks <span class="tag tag-orange">Bearish</span></div>
             <div><span>82%</span>of weeks Calm</div>
           </div>
-          <p>The calmest decade for the hidden regimes, yet the most Bearish weeks after the 2000s: the market often slid below its trend, but quietly. Its one real storm: the October 1987 crash.</p>
+          <p>The calmest decade for the hidden regimes, yet the most Bearish weeks after the 2000s: the market often slid below its trend, 
+            but quietly. Its one real storm: the October 1987 crash.</p>
         </div>
 
         <div class="data-card">
@@ -1317,13 +1300,28 @@ layout: bttf
 
       <button class="carousel__btn" data-dir="1" aria-label="Next decade">▶</button>
     </div>
-    <p></p>
-    <p>So, has the market changed? Yes and no. The rules of the game stay the same in every decade: moods are stubborn and the market rarely jumps straight from one extreme to the other. What changes is the mix: how much time the market spends in each mood and how nervous it is while it rises. Some decades are smooth rides while others are rollercoasters.</p>
+
+    <p>So, has the market changed? Yes and no. The rules of the game stay the same in every decade: moods are stubborn and the market rarely 
+      jumps straight from one extreme to the other.
+    </p>
+    <p>What changes is the mix: how much time the market spends in each mood and how nervous it is while it rises. 
+      Some decades are smooth rides while others are rollercoasters.
+    </p>
 
     <h4 class="step-title" data-step="3">Is it real?</h4>
-    <p>We've learned a lot about how the market behaves as a whole: it has moods, they're stubborn, it switches between calm and stormy regimes and every decade has its own personality. But before we celebrate, we have to be honest with ourselves.</p>
-    <p>Every tool we used finds something, even in pure noise. The HP filter always produces swings, the periodogram always has a highest peak and our 40-week rule always produces spells. So the real question is: would a market with no structure at all give us the same results? If it does, then we haven't learned anything about the NASDAQ, only about our tools.</p>
-    <p>To find out, we're going to build some fake markets. We take the real weekly returns and shuffle them into a random order. A fake market has exactly the same ingredients as the real one (same average return, same size of moves), but any pattern in it is pure chance. We do it two ways:</p>
+    <p>We've learned a lot about how the market behaves as a whole, but before we celebrate, we have to be honest with ourselves.</p>
+
+    <p>Every tool we used finds something, even in pure noise: The HP filter always produces swings, the periodogram always has 
+      a highest peak and our 40-week rule always produces spells.
+    </p>
+    <p> So the real question is: would a market with no structure at all give us the same results?
+      If it does, then we haven't learned anything about the NASDAQ, only about our tools.
+    </p>
+    <p>To find out, we're going to build some fake markets.
+      We take the real weekly returns and shuffle them into a random order. 
+      A fake market has exactly the same ingredients as the real one (same average return, same size of moves), 
+      but any pattern in it is pure chance. We do it two ways:
+    </p>
     
     <div class="data-cards">
       <div class="data-card"><strong>Single weeks</strong><p>Every week is picked at random, so all the memory is destroyed.</p></div>
@@ -1430,7 +1428,7 @@ layout: bttf
     <hr class="divider">
     
     <h4>So, does history rhyme?</h4>
-    <p>At the start of this part, we wanted to know how the NASDAQ moves through cycles and moods. After 46 years of weekly data, fake markets and a few disappointments, here's what we can say:</p>
+    <p>At the start of this part, we wanted to know how the NASDAQ moves through cycles and moods. After 45 years of weekly data, fake markets and a few disappointments, here's what we can say:</p>
     <ol class="roadmap">
       <li><strong>Rhythm</strong><span>No clock. Booms and slumps come and go, but never on a schedule: our cycles are no stronger than in random markets.</span></li>
       <li><strong>Moods</strong><span>Stubborn. Moods last for weeks or months, and the market almost always takes a short Neutral break before switching sides.</span></li>
