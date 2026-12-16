@@ -33,6 +33,23 @@
       
     </nav>
 
+    <aside class="crew" id="crew">
+      <button class="crew__tab" aria-expanded="false" aria-controls="crew">◀ Crew</button>
+      <div class="crew__panel">
+        <h3>Meet the crew</h3>
+        <ul class="crew__list">
+          <li><span>MA</span>Maxime Albisetti<small>bubble detection</small></li>
+          <li><span>EB</span>Emy Bimond<small>ml on recent data</small></li>
+          <li><span>AC</span>Apolline Colnot<small>market study, datastory website</small></li>
+          <li><span>DG</span>David Gorgiev<small>bubble comparison, additional dataset processing</small></li>
+          <li><span>MV</span>Maélie Vanel<small>market study, README</small></li>
+        </ul>
+        <h3>Check out the code and detailed notebooks</h3>
+        <a class="crew__link" href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15">🛠️ Analysis</a>
+        <a class="crew__link" href="https://github.com/acolnot/bubbles-datastory">🫧 Datastory</a>
+      </div>
+    </aside>
+
     <div class="wrapper">
       {{ content }}
     </div>
@@ -40,6 +57,7 @@
     <script src="{{ '/assets/js/timeline.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/plots.js' | relative_url }}"></script>
     <script src="{{ '/assets/js/carousel.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/crew.js' | relative_url }}"></script>
 
   </body>
 </html>

@@ -2,7 +2,7 @@
 layout: bttf
 ---
 
-<div style="max-width: 800px; margin: 0 auto; padding: 20px 10px; line-height: 1.65;">
+<div style="margin: 0 auto; padding: 20px 10px; line-height: 1.65;">
 
   <!-- Title  -->
   <div style="text-align: center; margin-bottom: 30px;">
@@ -32,6 +32,8 @@ layout: bttf
       To understand why prices soar and crash today, we can't just look at the present. 
       We have to go back—back to the birth of the modern NASDAQ and beyond to see how the market truly behaves!
     </p>
+
+    <hr class="divider">
 
     <h3>But What is a Bubble? </h3>
 
@@ -71,6 +73,8 @@ layout: bttf
         This is why our first goal is to build a bubble detector...
       </p>
 
+      <br>
+
       <h3>Fuel for the Bubble Detector</h3>
 
         <p>This detector needs fuel, we will need data to be able to interpret what has been happening these past four decades!</p>
@@ -97,6 +101,8 @@ layout: bttf
           won't fool our radar! We'll follow historical NASDAQ stocks in the CRSP dataset from 1980 to 2025, 
           including companies that later disappeared from the exchange, to get a broader picture of the market's history.
         </p>
+
+      <hr class="divider">
 
       <h3>Building the Detector</h3>
 
@@ -286,6 +292,8 @@ layout: bttf
           <p class="era-fact"><span>9</span>companies in the bubble at its peak</p>
 
           <p>Most companies had left a year earlier, and the giants of the industry, such as Cisco were the last ones in it.</p>
+        
+        <hr class="divider">
 
         <h3>2009 - Bubbles in the middle of a recovery?</h3>
 
@@ -310,6 +318,8 @@ layout: bttf
             {% include fig.html src="/assets/plots/comparison/appendix-case-finance-recovery.png" 
             alt="Finance group H-090, 2010" 
             caption="" %}
+
+          <hr class="divider">
           
           <h3>2014 - What counts as Manufacturing?</h3> 
 
@@ -321,6 +331,8 @@ layout: bttf
             {% include fig.html src="/assets/plots/comparison/appendix-case-manufacturing-2014.png" 
             alt="Manufacturing group D-122, 2014" 
             caption="<" %}
+
+          <hr class="divider">
 
           <h3>2019 - 1 bubble 2 giants</h3> 
 
@@ -345,8 +357,9 @@ layout: bttf
 
           <p>It looks like the market is reacting to what is going on in the world...</p>
 
-         <h3>2024 - Nvidia takes the stage</h3>
+        <hr class="divider">
 
+         <h3>2024 - Nvidia takes the stage</h3>
 
           {% include fig.html src="/assets/plots/comparison/appendix-case-nvidia-2024.png"
             alt="Manufacturing group D-163, 2024 to 2025, dominated by Nvidia"
@@ -387,6 +400,8 @@ layout: bttf
 
     <p>First let's see how a bubble forms.</p>
 
+    <br>
+
     <h3>How does a bubble happen?</h3>
 
       <p> What better way to understand it than to look at some examples?</p>
@@ -422,6 +437,8 @@ layout: bttf
       </div>
 
       <p>You don't need a soaring price to end up above what a company is estimated to be worth!</p>
+    
+    <hr class="divider">
 
     <h3>So… how do bubbles end?</h3>
 
@@ -458,6 +475,8 @@ layout: bttf
 
       <p>But we have a long time series so let's check if some things change over time.</p>
 
+    <hr class="divider">
+
     <h3>Were 80s bubbles like today's?</h3>
 
       <p>Let's hop between decades and compare. 
@@ -478,6 +497,8 @@ layout: bttf
       <p>Well we're starting to get you the answers you came to me for, 
         let's further explore what's going on today.
       </p>
+    
+    <hr class="divider">
 
     <h3>Is today's tech rally another dot-com?</h3>
 
@@ -506,6 +527,8 @@ layout: bttf
         so the two snapshots don't cover exactly the same market.</p>
       </div>
 
+    <hr class="divider">
+
     <h3>Is tech more crash prone?</h3>
 
       <p>Are you worried about holding too many NVIDIA stocks and wondering 
@@ -517,6 +540,8 @@ layout: bttf
       {% include fig.html src="/assets/plots/comparison/comparison-extra-technology-episodes.png" 
       alt="Technology vs other industries: peak gap and burst rate per decade" 
       caption="<strong>Technology vs other industries.</strong>" %}
+
+    <hr class="divider">
 
     <h3>Can we see a crash coming ?</h3>
 
@@ -607,6 +632,8 @@ layout: bttf
         That's a much smaller difference than you might expect from their raw counts.</p>
 
        <p><em>For the curious: <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/bubble-detection/detection_results.ipynb"> how we built and tested the radar</a>.</em></p>
+
+      <hr class="divider">
     
       <h3>Back to the dot-com boom </h3>
 
@@ -1079,6 +1106,8 @@ layout: bttf
     <p>See those long navy stretches during the big rallies? Those are the <span class="tag tag-bull">Bullish</span> moments: the market was riding high. And the orange blocks sitting right on top of the crashes? That's the <span class="tag tag-bear">Bearish</span> state: the market was in a very bad mood.</p>
     <p>Quick terminology break before we go further: we'll call a run of consecutive weeks in the same mood a spell.</p>
 
+    <hr class="divider">
+
     <h4>Following the moods of the market</h4>
     <p>Now that every week has a label, let's play a little game: if we know the market's mood this week, can we guess its mood next week?</p>
     <p>To make the game simple, we'll make one bold assumption: to guess next week's mood, this week's mood is all we need. What happened last month, or during the 2000 crash, does not matter anymore. In other words, the market has a very short memory: it only remembers the current week. Mathematicians call this kind of goldfish a Markov chain.</p>
@@ -1163,6 +1192,8 @@ layout: bttf
     </div>
     <p>But this leaves us with a puzzle: why would the market have short, nervous spells on one side and long and stubborn ones on the other? Maybe the market isn't always the same market. Maybe it secretly switches between different regimes, each with its own behaviour...</p>
 
+    <hr class="divider">
+
     <h4>A switching model</h4>
     <p>Until now, we were the ones who decided what the moods of the market were: we drew a trend line, chose a 2% margin and labelled every week. But what if our rule is missing something? Time to hand the pen over to the data and let the market tell us its moods by itself!</p>
     <p>Here's the idea. Imagine the market secretly switches between a few hidden regimes, a bit like a weather system. In each regime, weekly returns behave differently: some regimes are calm with small, steady moves, others are wild with huge swings. We can't see these regimes directly, we only see the returns they produce. But just like you can guess it's stormy outside by looking at the waves, a Markov switching model can guess which regime the market was in each week just by looking at how it moved.</p>
@@ -1214,6 +1245,8 @@ layout: bttf
     <div class="note">
       Before you rush to build a trading strategy out of this: the model labels each week with hindsight, using the whole history, including what happened after that week. It describes the past very well, but it couldn't have told you in real time that you were entering a crisis.
     </div>
+
+    <hr class="divider">
 
     <h4>Decades</h4>
     <p>We now have two ways of reading the market's moods: our own rule (Bullish, Neutral, Bearish) and the regimes the model found by itself (Calm, Stressed, Crisis). This brings us back to the big question of our journey: has the market always behaved the same way or has it changed over the decades?</p>
@@ -1393,6 +1426,8 @@ layout: bttf
         <p>The 6.6-year cycle: random markets do just as well.</p></div>
     </div>
     <p>The rock solid result is the strongest of our whole study, and it explains a lot of what we saw: stubborn moods, hidden Calm and Crisis regimes, long bull markets.</p>
+
+    <hr class="divider">
     
     <h4>So, does history rhyme?</h4>
     <p>At the start of this part, we wanted to know how the NASDAQ moves through cycles and moods. After 46 years of weekly data, fake markets and a few disappointments, here's what we can say:</p>
