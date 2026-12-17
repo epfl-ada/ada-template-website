@@ -454,6 +454,23 @@ img, figure {
   }
 }
 
+@media (max-width: 600px) {
+  body { padding: 0 5px 12px; }
+  .wrapper { padding: 20px 6px; overflow-wrap: anywhere; }
+  .chapter-timeline { margin-right: 74px; gap: 20px; }
+  .crew:not(.open) { top: 25px; transform: translate(calc(100% - 74px), -50%); }
+  .crew__tab { writing-mode: horizontal-tb; width: 74px; padding: 10px 0; letter-spacing: 0; }
+  .crew__panel { box-sizing: border-box; width: min(306px, 100vw - 74px); max-height: 95dvh; overflow-y: auto; }
+  .era-timeline { padding-inline: 4px; }
+  .era-timeline__year { display: none; }
+  .era-timeline__stop { font-size: .75rem; white-space: nowrap; }
+  .era-fact { flex-wrap: wrap; }
+  .versus { overflow-wrap: normal; }
+  .versus th, .versus td { padding: 6px 4px; font-size: clamp(.76rem, 3.8vw, .95rem); }
+  .carousel .data-cards { min-width: 0; }
+  mjx-container[display="true"] { max-width: 100%; overflow-x: auto; }
+}
+
 /* ---------- mini-game card ---------- */
 .game {
   position: relative;

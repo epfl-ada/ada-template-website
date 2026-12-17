@@ -1421,7 +1421,7 @@ layout: bttf
 
     <h3>Picking the engine</h3>
 
-    <p>We compared logistic regression, XGBoost and CatBoost on six earlier time blocks, always training on the past. XGBoost had the highest average validation AUC, about 0.78. A score of 0.5 would mean chance and 1 would mean perfect ranking.</p>
+    <p>We compared logistic regression, XGBoost and CatBoost on six earlier time blocks, always training on the past. XGBoost had the highest mean lift in average precision. We divided average precision by the share of positive stock-weeks in each block, then averaged those ratios. We also report AUC, where 0.5 means chance and 1 means perfect ranking.</p>
 
     <details class="deep-dive">
       <summary>Which weeks go into the machine?</summary>
@@ -1440,49 +1440,49 @@ layout: bttf
         alt="Distance to the 52-week high is prominent in both feature importance measures"
         caption="<strong>What the machine uses.</strong> Stock features are navy and market features orange. Related returns can share importance." %}
 
-      <p>Distance to the yearly high, volatility, past returns and size carry much of the signal. Adding market conditions helped slightly on average in validation, but on the test period the stock-only model scored 0.805 AUC versus 0.790 with market conditions included.</p>
+      <p>Distance to the yearly high, volatility, past returns and size carry much of the signal. On the test period the stock-only model scored 0.805 AUC versus 0.790 with market conditions included.</p>
 
     <hr class="divider">
 
     <h3>The test flight</h3>
 
-      <p>Let’s travel to 2023–25. Can XGBoost beat a simple rule that ranks stocks by how close they are to their 52-week high?</p>
+      <p>Let’s travel to 2023–25. Can XGBoost using both stock and market features beat a simple rule that ranks stocks by how close they are to their 52-week high?</p>
 
       {% include fig.html src="/assets/plots/ml/test_flight.png"
-        alt="The pooled top 5% captures 2,309 positive stock-weeks for XGBoost and 1,142 for the baseline"
+        alt="The pooled top 5% captures 2,327 positive stock-weeks for XGBoost and 1,142 for the baseline"
         caption="<strong>The test flight.</strong> Each row shows how many stock-weeks with that outcome fell inside or outside the top 5%. Percentages sum to 100% within each row." %}
 
       <table class="versus">
-        <thead><tr><th>2023–25</th><th>XGBoost</th><th>Distance to 52-week high</th></tr></thead>
+        <thead><tr><th>2023–25</th><th>Full XGBoost</th><th>Distance to 52-week high</th></tr></thead>
         <tbody>
           <tr><td>AUC</td><td class="big">0.790</td><td>0.751</td></tr>
-          <tr><td>Lift at 5%</td><td class="big">7.7×</td><td>3.8×</td></tr>
-          <tr><td>Precision at 5%</td><td class="big">12.5%</td><td>6.2%</td></tr>
-          <tr><td>Recall at 5%</td><td class="big">38.6%</td><td>19.1%</td></tr>
+          <tr><td>Lift at 5%</td><td class="big">7.8×</td><td>3.8×</td></tr>
+          <tr><td>Precision at 5%</td><td class="big">12.6%</td><td>6.2%</td></tr>
+          <tr><td>Recall at 5%</td><td class="big">38.9%</td><td>19.1%</td></tr>
         </tbody>
       </table>
 
-      <p>Of 18,412 XGBoost alerts, 2,309 were followed by a start. That’s <strong>12.5% precision</strong>. Those same alerts account for <strong>38.6% of positive stock-weeks</strong>, about twice the baseline’s recall. At the stricter top 1%, precision rises to 20.2% but recall falls to 12.4%.</p>
+      <p>Of 18,412 alerts from the full model, 2,327 were followed by a start. That’s <strong>12.6% precision</strong>. Those same alerts account for <strong>38.9% of positive stock-weeks</strong>, about twice the baseline’s recall. At the stricter top 1%, precision rises to 21.2% but recall falls to 13.1%.</p>
 
       <div class="pinned">
         <strong>Why so many false alarms?</strong>
-        <p>Only 5,986 of the 368,246 test stock-weeks precede a start (1.63%). Even a perfect ranking could fill just 5,986 of the 18,412 slots with positives, so <strong>precision cannot exceed 32.51% at this fixed 5% cutoff</strong>. The distance from 12.5% to that ceiling still leaves room for better ranking.</p>
+        <p>Only 5,986 of the 368,246 test stock-weeks precede a start (1.63%). They correspond to 407 distinct starts. Even a perfect ranking could fill just 5,986 of the 18,412 slots with positives, so <strong>precision cannot exceed 32.51% at this fixed 5% cutoff</strong>. The distance from 12.6% to that ceiling still leaves room for better ranking.</p>
       </div>
 
       <div class="note">
-        <strong>Price quality matters.</strong> In a retrospective check, we excluded observations ahead of episodes where more than 10% of prices came from bid–ask quotes. XGBoost AUC fell to 0.681. Its top-5% lift fell to 2.69, below the baseline’s 3.22. We only know this information after the episode.
+        <strong>What if we use stock features alone?</strong> At the same pooled 5% cutoff, stock-only XGBoost flags 2,763 of the 5,986 positive stock-weeks. That gives <strong>15.0% precision and 46.2% recall</strong>. Several weeks can point to the same start.
       </div>
 
     <hr class="divider">
 
     <h3>Where it fails</h3>
 
-      <p>For the next two figures we switch to a separate CatBoost experiment with additional features. What distinguishes positive stock-weeks it flags from those it misses?</p>
+      <p>Which positive stock-weeks does stock-only XGBoost flag, and which does it miss?</p>
 
       {% include fig.html src="/assets/plots/ml/detected_vs_missed.png"
-        alt="Extended CatBoost comparison of flagged and missed positive stock-weeks, with recall by year"
+        alt="Stock-only XGBoost comparison of flagged and missed positive stock-weeks, with recall by year"
         caption="<strong>Detected vs missed.</strong> Average within-week rank of each characteristic (0.5 = median) for positive stock-weeks inside and outside the top 5%.
-        The right panel shows recall by year." %}
+        The right panel shows recall by year using the same pooled cutoff." %}
 
       <div class="data-cards">
         <div class="data-card">
@@ -1499,7 +1499,7 @@ layout: bttf
 
     <h3>How far can we travel in time?</h3>
 
-      <p>We compared CatBoost at four horizons of 4, 13, 26 and 52 weeks.</p>
+      <p>We return to XGBoost with both stock and market features and compare four horizons of 4, 13, 26 and 52 weeks.</p>
 
       {% include fig.html src="/assets/plots/ml/horizons.png"
         alt="AUC and top 5 percent lift for 4, 13, 26 and 52 week horizons"
@@ -1507,7 +1507,7 @@ layout: bttf
 
       <div class="stats">
         <div><span>~0.90</span>AUC at 4 weeks</div>
-        <div><span>~0.74</span>AUC at 52 weeks</div>
+        <div><span>~0.73</span>AUC at 52 weeks</div>
       </div>
 
       <p>The closer the destination, the better our machine performs. The further we travel, the foggier it gets.</p>
@@ -1522,7 +1522,7 @@ layout: bttf
 
       <p>As a next step, we could compare class-weighted training with our current sampling method and test shorter alert lists on later years. Better ranking can bring us closer to the precision ceiling. Flagging fewer rows raises the ceiling itself.</p>
 
-      <p><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/context/context_predictability.ipynb">Explore the models and robustness checks</a>.</p>
+      <p><a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/context/context_predictability.ipynb">Explore the models and prediction horizons</a>.</p>
 
   </section>
 
@@ -1539,7 +1539,7 @@ layout: bttf
 
      <p>But you might still be wondering, would it be possible to predict the future of bubbles?</p>
 
-     <p>Our <a href="#ml">test flight</a> picked up some clues. XGBoost’s top 5% captured 38.6% of positive stock-weeks, but only 12.5% of alerts were correct. Spotting an upward explosive start still leaves us without a date for the next crash.
+     <p>Our <a href="#ml">test flight</a> picked up some clues. The full XGBoost model’s top 5% captured 38.9% of positive stock-weeks, but only 12.6% of alerts were correct. Spotting an upward explosive start still leaves us without a date for the next crash.
       You can take another deep dive into
       <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/datastory/ml_addition.ipynb" target="_blank" rel="noopener">my research</a>.
      </p>
