@@ -4,16 +4,49 @@
     <p class="kicker">5 · The medical report</p>
     <h2>Diagnosis</h2>
 
-    <div class="panel">
-        <p class="lead">So, what is happening to Chicago? After four years of listening to its pulse, here is our diagnosis.</p>
+    <div class="report-file" id="report-file">
+      <button class="file-btn" type="button" aria-expanded="false" aria-controls="report">Open the report <span aria-hidden="true">↓</span></button>
+      <div class="report-wrap">
+    <div class="report" id="report">
+      <div class="report-head">
+        <div>
+          <span class="report-label">Medical report</span>
+          <p class="report-title">Patient: Chicago</p>
+        </div>
+        <div class="report-meta">Observed: 2022–2025<br>Examined: 54,057 neighbourhood-days</div>
+      </div>
 
-        <p>The patient has a strong and regular heartbeat. Weekdays, seasons, holidays and the weather explain most of its rhythm, well enough to predict a normal day. When the rhythm breaks, the cause is often visible: half of the irregular rises fall on an event or a holiday, and almost every drop has a cause, most often bad weather. But most events are too quiet to be heard one day at a time in one neighbourhood. Put together, they still show their own symptoms: a late rush home after stadium concerts, a daytime fever of casual riders on race and parade days, and almost nothing for indoor events.</p>
+      <p class="report-lead">So, what is happening to Chicago? After four years of listening to its pulse, here is our diagnosis.</p>
 
+      <span class="report-label">Findings · click to open</span>
+      <details class="finding">
+        <summary><span>Vital signs</span><span class="chip ok">Normal</span></summary>
+        <p>The patient has a strong and regular heartbeat. Weekdays, seasons, holidays and the weather explain most of its rhythm, well enough to predict a normal day.</p>
+      </details>
+      <details class="finding">
+        <summary><span>Abnormal findings</span><span class="chip warn">96 irregular beats</span></summary>
+        <p>When the rhythm breaks, the cause is often visible: half of the irregular rises fall on an event or a holiday, and almost every drop has a cause, most often bad weather. But most events are too quiet to be heard one day at a time in one neighbourhood.</p>
+      </details>
+      <details class="finding">
+        <summary><span>Symptoms</span><span class="chip info">Recognisable</span></summary>
+        <p>Put together, events still show their own symptoms: a late rush home after stadium concerts, a daytime fever of casual riders on race and parade days, and almost nothing for indoor events.</p>
+      </details>
+
+      <div class="report-notes">
+        <span class="report-label">Doctor's notes</span>
         <p>But bicycles do not tell the whole story. Divvy riders represent only part of the population, and bike availability, station locations, weather and alternative transportation options can all influence the patterns we observe. Our event records may also be incomplete, so some irregular days stay unexplained only because we don't know what happened. A neighbourhood needs about twice its usual trips to be flagged, so small events go unnoticed. And a coincidence between an event and an unusual day does not prove that one caused the other.</p>
+      </div>
 
-        <p>Even with these limits, bike-share data can help us listen to the city in a different way, and point to when and where mobility deserves a closer look.</p>
+      <div class="report-rx">
+        <span class="rx">℞</span>
+        <div>
+          <p class="rx-title">Prescription: keep riding.</p>
+          <p>Chicago is in good health. Its pulse is steady, it runs a fever when the crowds come out, and it holds its breath when a storm hits.</p>
+        </div>
+        <div class="stamp" id="stamp">In good health</div>
+      </div>
     </div>
-
-    <p class="takeaway">Our verdict: Chicago is in good health. Its pulse is steady, it runs a fever when the crowds come out, and it holds its breath when a storm hits. Prescription: keep riding.</p>
+      </div>
+    </div>
 
 </section>

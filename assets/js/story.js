@@ -244,4 +244,30 @@
       });
     });
   });
+
+  /* ---------- 8. diagnosis: the button opens the report, then the stamp lands ---------- */
+  var file = document.getElementById("report-file"), stamp = document.getElementById("stamp");
+  if (file) {
+    var btn = file.querySelector(".file-btn");
+    btn.addEventListener("click", function () {
+      var open = file.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open);
+      btn.innerHTML = open ? 'Close the report <span aria-hidden="true">↑</span>' : 'Open the report <span aria-hidden="true">↓</span>';
+      if (open && stamp && !stamp.classList.contains("on")) setTimeout(function () { stamp.classList.add("on"); }, 1100);
+    });
+  }
+
+  /* ---------- 9. reading bar: fills with red as you scroll, the heart follows ---------- */
+  var fill = document.getElementById("read-fill"), heart = document.getElementById("read-heart");
+  if (fill) {
+    var progress = function () {
+      var total = document.documentElement.scrollHeight - innerHeight;
+      var p = total > 0 ? Math.min(1, Math.max(0, scrollY / total)) : 0;
+      fill.style.width = (p * 100) + "%";
+      if (heart) heart.style.left = (p * 100) + "%";
+    };
+    window.addEventListener("scroll", progress, { passive: true });
+    window.addEventListener("resize", progress);
+    progress();
+  }
 })();
