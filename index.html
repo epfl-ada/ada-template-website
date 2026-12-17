@@ -1465,8 +1465,8 @@ layout: bttf
         caption="<strong>What the machine burns.</strong> SHAP: how much each variable pushes predictions up or down. 
         Permutation importance: performance lost when the variable is shuffled." %}
 
-      <p>The model relies mainly on stock variables. The most important are distance to the 52-week high,
-        volatility, past returns and market capitalisation.</p>
+      <p>The most important is distance to the 52-week high aka how far a stock's price is below its best price of the past year. 
+        For example 0% means it's at its yearly peak right now.</p>
 
       <div class="note">
         Past returns are strongly related to each other, so their individual importance should be treated with caution.
@@ -1477,12 +1477,16 @@ layout: bttf
 
     <h3>The test flight</h3>
 
-      <p>Now, we are going to fly the machine to 2023–2025. To see how it performs we compare its performance
-        with the best single variable (52-week high).</p>
+      <p>Now here comes the big moment! We are going to fly the machine to 2023-2025.</p>
+
+      <p>To see how it performs we compare it against a simple baseline, the variable we detected as most important : distance to the 52-week high. 
+       We rank stocks per week according to this variable, and flag the top 5%, just as we do with the model.</p>
+
+      <p>Let's see if our model performs better:</p>
 
       {% include fig.html src="/assets/plots/ml/test_flight.png"
-        alt="Model performance versus the 52-week-high baseline on 2023 to 2025"
-      caption="<strong>Test flight, 2023–2025.</strong> Models trained up to 2022 versus the best single variable (distance to the 52-week high). 
+        alt="Model performance versus the distance to 52-week-high baseline on 2023 to 2025"
+      caption="<strong>Test flight, 2023–2025.</strong> Models trained up to 2022 versus the distance to 52-week high baseline. 
       95% month-block intervals." %}
 
       <table class="versus">
@@ -1494,7 +1498,7 @@ layout: bttf
         </tbody>
       </table>
 
-      <p>It clearly beats the best single variable. However, it has a precision of only 15%.</p>
+      <p>Our model clearly beats the best single variable. However, it has a precision of only 15%.</p>
 
     <hr class="divider">
 
