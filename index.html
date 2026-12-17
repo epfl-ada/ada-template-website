@@ -50,6 +50,9 @@ layout: bttf
         <li>
           <a href="#market">Does the NASDAQ as a whole move through regular cycles and persistent states, and has its behaviour changed across decades?</a>
         </li>
+        <li>
+          <a href="#ml">Can four decades of history help us understand, or even anticipate, the episodes of 2020-25?</a>
+        </li>
       </ul>
     </div>
 
@@ -1372,6 +1375,188 @@ layout: bttf
 
   <hr>
 
+  <!-- Section 6: ML -->
+  <section id="ml" class="chapter">
+
+    <h2>The Future is Now</h2>
+
+    <p>So far our radar only looks backwards: it can only recognize a bubble from the past.
+      But as time travelers we want to spot them before they start, so let's build a time machine.</p>
+
+    <p>To build it we will train different models on the data from 1980 to 2022 and then see how it performs on the data from 2023 to 2025.</p>
+
+    <h3>The fuel</h3>
+
+      <p>Just like the detector, our time machine needs fuel. This time we will be using the characteristics of 40 years of stock-weeks.</p>
+
+      <p>Let's look at what stocks characteristics look like around the start of an explosive episode:</p>
+
+      {% include fig.html src="/assets/plots/ml/before_start.png"
+        alt="Median stock characteristics in the weeks around the start of an explosive episode"
+        caption="<strong>A stock before its episode.</strong> Median across episodes (line), interquartile range (band) and median episode duration (shaded), 
+        from 52 weeks before to 52 weeks after the start."%}
+
+      <p>Well here's what these plots are telling us: </p>
+
+      <div class="data-cards">
+        <div class="data-card">
+          <strong>Price</strong>
+          <p>The typical stock has its price rising for a year and peaks close to its 52-week high.</p>
+        </div>
+        <div class="data-card">
+          <strong>Volume</strong>
+          <p>Starts to rise about 25 weeks before the start.</p>
+        </div>
+        <div class="data-card">
+          <strong>Volatility</strong>
+          <p>Only rises about ten weeks before the start.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+    <h3>The machine settings</h3>
+
+    <div class="data-cards">
+      <div class="data-card">
+        <strong>The destination</strong>
+        <p>Predict whether an explosive episode will start within the next 26 weeks after a given week.</p>
+      </div>
+      <div class="data-card">
+        <strong>The alarm threshold</strong>
+        <p>Every week, the machine gives a bubble risk score to each stock, we only consider the 5% of stocks with the highest risk score</p>
+      </div>
+    </div>
+
+     <h3>Picking the Enginge</h3>
+
+      <p>We are true scientists so we don't want to immediatly restrict ourselves to one model! 
+        The idea is to compare different ones and keep the one that performs better.
+      </p>
+
+      <p>We compare a logistic regression, XGBoost and CatBoost, chosen by cross-validation that only trains on the past,
+        with a gap of 26 weeks before each validation block.
+      </p>
+
+      <div class="stats">
+        <div><span>XGBoost</span>best model by cross-validation</div>
+        <div><span>0.78</span>AUC</div>
+      </div>
+
+    <hr class="divider">
+
+    <h3>Fuel consumption</h3>
+
+      <p>To see what the machine actually burns, we use two tools.</p>
+
+      <div class="data-cards">
+        <div class="data-card">
+          <strong>SHAP</strong>
+          <p>Measures how much each variable pushes the predictions up or down.</p>
+        </div>
+        <div class="data-card">
+          <strong>Permutation importance</strong>
+          <p>Measures how much the performance drops when we shuffle a variable.</p>
+        </div>
+      </div>
+
+      {% include fig.html src="/assets/plots/ml/importance.png"
+        alt="SHAP values and permutation importance of each variable"
+        caption="<strong>What the machine burns.</strong> SHAP: how much each variable pushes predictions up or down. 
+        Permutation importance: performance lost when the variable is shuffled." %}
+
+      <p>The model relies mainly on stock variables. The most important are distance to the 52-week high,
+        volatility, past returns and market capitalisation.</p>
+
+      <div class="note">
+        Past returns are strongly related to each other, so their individual importance should be treated with caution.
+        Also, these results apply only to upward explosive episodes, not all explosive price movements.
+      </div>
+
+    <hr class="divider">
+
+    <h3>The test flight</h3>
+
+      <p>Now, we are going to fly the machine to 2023–2025. To see how it performs we compare its performance
+        with the best single variable (52-week high).</p>
+
+      {% include fig.html src="/assets/plots/ml/test_flight.png"
+        alt="Model performance versus the 52-week-high baseline on 2023 to 2025"
+      caption="<strong>Test flight, 2023–2025.</strong> Models trained up to 2022 versus the best single variable (distance to the 52-week high). 
+      95% month-block intervals." %}
+
+      <table class="versus">
+        <thead><tr><th></th><th>Our machine</th><th>52-week high alone</th></tr></thead>
+        <tbody>
+          <tr><td>AUC</td><td class="big">0.79</td><td class="weak">0.75</td></tr>
+          <tr><td>Starts in the top 5%, vs random</td><td class="big">×8</td><td class="weak">×3.8</td></tr>
+          <tr><td>Starts detected</td><td class="big">47%</td><td class="weak">19%</td></tr>
+        </tbody>
+      </table>
+
+      <p>It clearly beats the best single variable. However, it has a precision of only 15%.</p>
+
+    <hr class="divider">
+
+    <h3>Where it fails</h3>
+
+      <p>What type of episodes does our model detect and which ones are missed?
+        We compare the average of each variable for detected and missed starts.
+        The longer the grey line, the more the two groups differ on that characteristic.</p>
+
+      {% include fig.html src="/assets/plots/ml/detected_vs_missed.png"
+        alt="Average characteristics of detected versus missed episode starts"
+        caption="<strong>Detected vs missed.</strong> Average within-week rank of each characteristic (0.5 = median) for starts flagged in the top 5% and for missed ones. 
+        Longer grey segment = bigger difference." %}
+
+      <div class="data-cards">
+        <div class="data-card">
+          <strong>Detected</strong>
+          <p>The machine mostly finds starts in stable stocks that are already rising and close to their 52-week high.</p>
+        </div>
+        <div class="data-card">
+          <strong>Missed</strong>
+          <p>It misses starts in ordinary stocks, with no clear warning sign in their past prices or trading volume.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+    <h3>How far can we travel in time?</h3>
+
+      <p>We retrained the machine for four destinations: the next 4, 13, 26 and 52 weeks.</p>
+
+      {% include fig.html src="/assets/plots/ml/horizons.png"
+        alt="AUC and top 5 percent lift for 4, 13, 26 and 52 week horizons"
+        caption="<strong>How far can we travel?</strong> AUC (left) and top-5% lift (right) on the test period for each horizon. Dashed line: chance." %}
+
+      <div class="stats">
+        <div><span>~0.90</span>AUC at 4 weeks</div>
+        <div><span>~0.75</span>AUC at 52 weeks, still better than chance</div>
+      </div>
+
+      <p>The closer the destination, the better our machine performs. The further we travel, the foggier it gets.</p>
+
+      <div class="note">
+        The start of an episode is dated after the fact, so short horizons look a bit easier than they would be in real life.
+      </div>
+
+    <h3>What do we do with our machine?</h3>
+
+      <p>Well we've seen that it detects about half of the starts, but has many false alarms. So should you use it to travel to the future and bet on stocka ?</p>
+      
+      <p>Sadly no...</p>
+
+      <p>However we still learn some things from the time machine.</p>
+
+      <div class="pinned">
+        <strong>What we learned:</strong>
+        <ul>
+          <li>The characteristics of the stock carry almost all the signal.</li>
+          <li>The market tells us when starts are more frequent, but not which stock will start one.</li>
+        </ul>
+      </div>
+
   </section>
 
   <!-- Section 7: Conclusion -->
@@ -1383,12 +1568,14 @@ layout: bttf
        I hope this trip gave you all the answers you wanted!
       </p>
 
-     <p>But you might still be wondering, would it be possible to predict the  future of bubbles?</p>
+      <p>Bubbles are almost a sure thing, they've always existed, in every decade and today they seems to be made of a handful of giants,
+        but predicting when they will form and when they will pop is pretty tricky.
+      </p>
+      <p>The market also follows rules but isn't a clock, we've certainly seen some patterns 
+        like moods and regimes repeating but once again this isn't enough to have a foolproof method to become rich.</p>
 
-     <p>I guess you already know the answer, if we could build a model powerful enough to predict where the stocks and the market
-      are going, every trader in the world would already be using it and you probably would be as well. 
-      But if you're curious to see how a model fails, you can do another deep dive, into 
-      <a href="https://github.com/epfl-ada/ada2026-ada-2026-project-group-15/blob/main/notebooks/datastory/ml_addition.ipynb" target="_blank" rel="noopener">my research</a> this time.
-     </p>
+     <p>It may be a little disapointing to know that we cannot predict the future but at least 
+      now you're equipped to navigate the NASDAQ by yourself!
+    </p>
   
   </section>
