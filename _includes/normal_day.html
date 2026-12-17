@@ -1,0 +1,256 @@
+<!-- WHAT IS A NORMAL DAY? (Laure) · version 2, follows the plan: rhythm, calendar, weather (text only), model, cells
+     Rule for titles: kicker = the real topic, title = the medical metaphor.
+     Plots: assets/plots/normal_rhythm.html, normal_calendar.html, normal_holidays.html, normal_model.html -->
+<style>
+  #normal-day.tight .section,
+  #normal-day-b.tight .section,
+  #normal-day-cells.tight .section {
+    padding-top: 26px;
+    padding-bottom: 26px;
+  }
+
+  #normal-day.tight .section:first-child {
+    padding-top: 0;
+  }
+</style>
+
+<section id="normal-day" class="tight">
+
+  <!-- 0. Intro -->
+  <div class="section">
+    <div class="panel">
+      <p class="lead">To spot an irregular beat, we first need to know the healthy rhythm. We listen to the city's pulse
+        through the year and the week, look at the two organs that push it faster or slower (the calendar and the
+        weather), and build a model that tells us, for every day, how many trips to expect.</p>
+    </div>
+  </div>
+
+  <!-- 1. Zoom on the heart: the rhythm of the city -->
+  <div class="section">
+    <p class="kicker">Daily, weekly and seasonal patterns</p>
+    <h2>The resting heartbeat</h2>
+    <div class="panel">
+      <p class="lead">Before we can say that a day is sick, we need to know what a healthy one looks like. A normal day
+        is not a flat line: Chicago's heart slows down and speeds up all the time, and most of these changes are
+        healthy. Our task is to learn this rhythm so well that only the real irregularities stand out.</p>
+      <p>On a typical day, about 14,900 Divvy trips are taken, but the range is wide: 261 trips on the quietest day of
+        2022–2025 (winter storm Elliott, 23 December 2022) and 35,280 on the busiest (9 July 2022). Most of this
+        variation is regular, and it comes in two beats of different speed.</p>
+      <ul>
+        <li><strong>The year.</strong> One smooth wave: the median July day has about 5.8 times the trips of the median
+          January day, with the same shape every year.</li>
+        <li><strong>The week.</strong> It changes with the season. In summer, trips climb through the week and peak on
+          Saturday. In winter, Monday to Thursday are the busiest and the weekend, especially Sunday, is the quietest.
+        </li>
+      </ul>
+      <p class="hint">Switch between the tabs, and pick a year or a season. Hover over a box or a bar to read the
+        numbers.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/normal_rhythm.html' | relative_url }}?v={{ site.time | date: '%s' }}"
+          height="420" loading="lazy" title="The rhythm of the city through the year and the week"></iframe>
+      </div>
+      <p class="caption">Daily trips in 2022–2025. Through the year: the middle half of the days in each month. Through
+        the week: typical trips on each weekday as a share of the week's average, on ordinary days (no holiday, school
+        break or day around a holiday). Both rhythms must be in the model: a model that thinks every weekday looks the
+        same would be wrong in either season.</p>
+    </div>
+  </div>
+
+  <!-- 2. The organs: calendar (and weather in text) -->
+  <div class="section">
+    <p class="kicker">Calendar effects</p>
+    <h2>The first organ: the calendar</h2>
+    <div class="panel">
+      <p class="lead">Two things push the beat away from its usual rhythm: the calendar and the weather. We start with
+        the calendar. Not every part of it matters, so we tested them one by one.</p>
+      <p>We built our own calendar of 2022–2025: public holidays, the winter and spring breaks of Chicago's public
+        schools, and the days around the holidays (the day before, the bridge day after, long weekends, Thanksgiving
+        week). Each day is compared with an ordinary day of the same weekday in the same season, so that a July 4th is
+        not compared with a January Monday.</p>
+      <p class="hint">Hover over a day to see what it is.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/normal_calendar.html' | relative_url }}?v={{ site.time | date: '%s' }}"
+          height="270" loading="lazy" title="The calendar of 2022 to 2025, day by day"></iframe>
+      </div>
+      <p class="caption">Every day of 2022–2025, one row per year. Most days are ordinary. The special days come in
+        small groups: a handful of holidays, days around them, and the two school breaks.</p>
+
+      <h3 class="signs-title">Which parts of the calendar change the heartbeat?</h3>
+      <div class="signs">
+        <div class="card"><span class="part">Kept in the model</span>
+          <p>Christmas, Thanksgiving Day and the rest of Thanksgiving week, New Year, Labor Day. Clear effect, same
+            direction every year.</p>
+        </div>
+        <div class="card"><span class="part">Tested, not kept</span>
+          <p>Bridge days and the day before a holiday, Juneteenth, Memorial Day and July 4th, and the winter break. They
+            did not make the model better on days it had not seen.</p>
+        </div>
+        <div class="card"><span class="part">No effect</span>
+          <p>Spring break, long weekends and the minor holidays (Martin Luther King Day, Presidents' Day, Columbus Day,
+            Veterans Day…). Most people still work.</p>
+        </div>
+      </div>
+
+      <p><strong>Holidays.</strong> They do not all behave alike. Christmas runs at about a quarter of a normal day
+        (−73&nbsp;%) and Thanksgiving Day at about a third (−63&nbsp;%), and the rest of Thanksgiving week is 29&nbsp;%
+        lower. New Year's Day (−9&nbsp;%) and Labor Day (+10&nbsp;%) are small and uncertain once the season and the
+        weekday are taken into account, with only four occurrences of each. We keep them anyway: in the raw comparison
+        New Year was about 25&nbsp;% quieter and Labor Day 13&nbsp;% busier, and adding them slightly improved the
+        model. Memorial Day and July 4th look like ordinary days in the total, but this hides two opposite movements:
+        members ride 20–30&nbsp;% less (no commute) while casual riders ride 40–90&nbsp;% more (leisure), and the two
+        cancel out.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/normal_holidays.html' | relative_url }}?v={{ site.time | date: '%s' }}"
+          height="300" loading="lazy" title="Effect of each holiday on a normal day"></iframe>
+      </div>
+      <p class="caption">Effect of each kept holiday on a normal day in model A (calendar only): ×1 is a normal day.
+        Lines show the 95&nbsp;% interval. Blue: the interval excludes ×1, a clear effect. Grey: the effect is small or
+        uncertain.</p>
+
+      <p><strong>School breaks.</strong> Winter break looks about 16&nbsp;% quieter on weekdays, but this is mixed with
+        the cold of late December and with people who are off between Christmas and New Year. Once Christmas and New
+        Year are in the model, the winter break adds almost nothing and predicts unseen days slightly worse, so we leave
+        it out. Spring break has no effect (−2&nbsp;%, the interval includes zero).</p>
+    </div>
+  </div>
+
+  <!-- 2b. Weather: text only (the weather plots belong to the next section) -->
+  <div class="section">
+
+    <p class="kicker">Weather effects</p>
+    <h2>The second organ: the weather</h2>
+
+    <div class="panel">
+      <p class="lead">
+        The calendar knows that it is a Saturday in July, but not whether it is
+        raining. Is the weather the second thing that changes the beat?
+      </p>
+
+      <p>
+        We first examined the relationship between the number of daily bike-share
+        trips and the available weather variables. Temperature showed the
+        strongest Pearson correlation with daily trips: warmer days were
+        associated with more bike-share activity.
+      </p>
+
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-variables.html' | relative_url }}?v={{ site.time | date: '%s' }}"
+          height="550" loading="lazy" title="Weather conditions and daily bike-share trips">
+        </iframe>
+      </div>
+
+      <p class="caption">
+        Each point represents a daily observation. Hover over a point to inspect
+        its weather value and number of trips. These plots show unadjusted
+        relationships and do not establish causality.
+      </p>
+
+      <p>
+        We use three signals: how far the temperature is from the usual for that
+        date, the rain and the snow. How much they matter is the question of the
+        next screens. We first look at what the calendar alone can explain
+        (model A), then at what the weather adds (model B).
+      </p>
+    </div>
+
+    <!-- Expandable explanation -->
+    <details class="casefile">
+
+      <summary>
+        <span class="cf-label">Behind the examination</span>
+        <span class="cf-title">A first look on the effects of weather</span>
+        <span class="cf-btn" aria-hidden="true"></span>
+      </summary>
+
+      <div class="cf-body">
+
+        <p>
+          Temperature had a strong positive Pearson correlation with daily trips
+          (<strong>r = 0.88</strong>). Although snowfall and rainfall showed weaker
+          negative correlations with daily trips, we included them in subsequent
+          linear regression models to examine whether they provided additional
+          information beyond temperature.
+        </p>
+
+        <p>
+          The model including temperature, rainfall and snowfall had a higher
+          <strong>adjusted R<sup>2</sup></strong> than the temperature-only model,
+          indicating that it accounted for more variation in daily trip counts
+          after adjusting for the number of predictors. The fitted equation was:
+        </p>
+
+        <p style="overflow-wrap: anywhere;">
+          <strong>
+            \[ \widehat{\text{trips}}_d = 7440.48 + 730.27\,T_d - 122.36\,R_d - 579.56\,S_d \]
+          </strong>
+        </p>
+
+        <p>
+          Here, <em>T</em> is temperature, <em>R</em> is rainfall and
+          <em>S</em> is snowfall.
+        </p>
+
+        <p>
+          The coefficients can be interpreted as follows,
+          <strong>holding the other variables in the model constant</strong>:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Intercept:</strong> Approximately 7,440 predicted daily trips
+            when temperature, rainfall and snowfall are all zero.
+          </li>
+          <li>
+            <strong>Temperature:</strong> A 1°C increase in temperature is
+            associated with approximately 730 more daily trips.
+          </li>
+          <li>
+            <strong>Rainfall:</strong> An additional millimetre of rain is
+            associated with approximately 122 fewer daily trips.
+          </li>
+          <li>
+            <strong>Snowfall:</strong> An additional centimetre of snowfall is
+            associated with approximately 580 fewer daily trips.
+          </li>
+        </ul>
+
+        <p>
+          In this model, higher rainfall and snowfall are associated with fewer
+          bike-share trips. These relationships are observational and do not by
+          themselves establish causality. This analysis provides a first look at
+          how weather variables relate to daily bike-share trips. Further validation
+          was done in the next screens, where we examine the effect of weather on
+          the model's ability to predict normal days and flag irregular ones (model B).
+        </p>
+
+      </div> <!-- closes cf-body -->
+
+    </details>
+
+  </div> <!-- closes section -->
+
+  <!-- 4a. Model A: the calendar only -->
+  <div class="section">
+    <p class="kicker">The model</p>
+    <h2>Reading the normal range</h2>
+    <div class="panel">
+      <p class="lead">The model gives every day an expected number of trips. Like the reference range on a lab result,
+        it is not a single value but a range inside which a healthy day falls.</p>
+      <p>Real days scatter around the expectation, and bike trips scatter more than a simple coin-toss model allows. We
+        therefore use a negative binomial distribution, which has its own parameter for the noise. A day is flagged only
+        when it falls so far outside its range that chance is a poor explanation, whether it is a rise or a drop.</p>
+      <p>We start with the simplest version, <strong>model A</strong>, which knows only the calendar: season, weekday,
+        the five kept holidays and the level of each year.</p>
+      <p class="hint">Choose a year to see the normal range and the days flagged by model A.</p>
+      <div class="figure">
+        <iframe
+          src="{{ '/assets/plots/normal_model.html' | relative_url }}?year=2024&lock=A&v={{ site.time | date: '%s' }}"
+          height="460" loading="lazy" title="Observed and expected trips with their normal range, model A"></iframe>
+      </div>
+      <p class="caption">Band: the range in which 95&nbsp;% of normal days should fall. Dotted line: expected trips.
+        Blue: observed trips. Red crosses: days flagged by model A.</p>
+      <p>Over the four years, model A flags 9 days. But the calendar is not the only thing that moves the pulse: if the model also knows the weather, do these flags become sharper? The next screens look at the weather.</p>
+    </div>
+  </div>
+
+</section>

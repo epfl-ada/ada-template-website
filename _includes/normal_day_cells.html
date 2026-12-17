@@ -1,0 +1,52 @@
+<section id="normal-day-cells" class="tight">
+
+  <!-- 6. Cell-level model -->
+  <div class="section">
+    <p class="kicker">Cell-level model</p>
+    <h2>Listening to each part of the city</h2>
+    <div class="panel">
+      <p class="lead">The city's heart is steady, but a festival, a parade or a closed bridge moves one neighbourhood, not the whole city. To hear these, we have to listen closer.</p>
+      <p>We cut Chicago into 37 cells and fit the same model to each one. A cell starts from the city's expectation, with the weather already inside it, and learns only its own rhythm of the week and the season. Cells are very unequal: over the year, from a median of 13 trips a day in the quietest cell to 2,775 in the busiest. A quiet cell has a wide normal range, so only a big change stands out there. This cell model is our reference for the next section: for every neighbourhood and every day, it tells us what a healthy pulse sounds like.</p>
+      <p class="hint">Hover over a triangle to read the day. Rings mark the days of the events we know about.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/cells_overview.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="560" loading="lazy" title="Every flagged day in every cell"></iframe>
+      </div>
+      <p class="caption">Each row is a cell, the busiest at the top, with its median trips per day. Red triangles: flagged rises and drops. Rings: days of the events we used to test the model (Riot Fest, the Chicago Marathon expo and the Chicago Half Marathon).</p>
+    </div>
+
+    <!-- Expandable explanation: cell model -->
+    <details class="casefile">
+
+    <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How does each cell get its own normal?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+
+    <div class="cf-body">
+
+      <p>
+        <strong>The model.</strong>
+        For each cell \(c\) and day \(d\):
+        \[ N_{c,d} \sim \mathrm{NegBin}(\mu_{c,d}, \alpha_c), \qquad \log \mu_{c,d} = \log \hat{\mu}^{\,\text{city}}_d + s_c + \text{wave}_c(t_d) + \big( \omega_c + \omega_{c,\text{season}(d)} \big)\, \text{weekend}_d \]
+        that is, the city's expected trips that day, the cell's usual share \(s_c\), its own yearly wave, and its own weekend and weekend × season pattern. The city's expectation already contains the calendar and the weather, so each cell only learns how it differs from the city.
+      </p>
+
+      <p>
+        <strong>Why start from the city?</strong>
+        Many cells are quiet. Learning the weather or the holidays again in each cell would mean estimating many parameters from few trips. Borrowing them from the city keeps every cell's model stable.
+      </p>
+
+      <p>
+        <strong>Why one noise level per cell?</strong>
+        A busy cell and a quiet cell do not vary in the same way. Each cell gets its own α, so its normal range has the right width.
+      </p>
+
+      <p>
+        <strong>Limits.</strong>
+        Every cell reacts to the weather like the city does. In the next section, we adjust the model slightly (see "How did we find the irregular days?").
+      </p>
+
+    </div>
+
+  </details>
+    <p class="takeaway">Weekdays, seasons and holidays set the city's rhythm, and storms and cold can break it: knowing both, the model predicts a normal day reasonably well, for the whole city and for each of its 37 neighbourhoods.</p>
+  </div>
+
+</section>

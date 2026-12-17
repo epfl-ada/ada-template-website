@@ -1,9 +1,26 @@
 theme: jekyll-theme-minimal
-title: ADA Template Website
-description: A template website for ADA
-show_downloads: True
+
+title: "The City's Heartbeat: Bikeshare as a Social Sensor"
+
+description: >-
+  Exploring Chicago's bike-sharing patterns to understand
+  urban mobility, weather effects, and unexpected events.
+
+url: "https://beth-la.github.io"
+baseurl: "/chicago-bikeshare-story"
+
+show_downloads: false
+
 navigation:
-  - title: Home
-    url: /
-  - title: Example
-    url: example
+  - title: Introduction
+    url: /#intro
+  - title: Data
+    url: /#data
+  - title: RQ1
+    url: /#rq1
+  - title: RQ2
+    url: /#rq2
+  - title: RQ3
+    url: /#rq3
+  - title: RQ4
+    url: /#rq4

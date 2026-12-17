@@ -1,0 +1,99 @@
+<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>The rhythm of the city</title></head><body><div id='c' role='img' aria-label="Interactive chart of Divvy trips through the year, the week and the day"></div><script>
+
+const Q=new URLSearchParams(location.search);
+const THEME=Q.get('theme')||'dark';           // 'dark' or 'light': change the default here to match the site
+const PAL={dark:{text:'#e8f0ff',muted:'#9fb4d8',grid:'rgba(130,175,255,.16)',blue:'#3d8bff',orange:'#cfe3ff',red:'#ff4d5e',grey:'#8fa3c7',band:'rgba(130,175,255,.22)',tipbg:'#0a1630',tipbd:'rgba(130,175,255,.32)'},
+           light:{text:'#1d2733',muted:'#5b6776',grid:'rgba(0,0,0,.10)',blue:'#1f6fb5',orange:'#c8651b',red:'#c62d22',grey:'#8a94a0',band:'rgba(90,110,135,.17)',tipbg:'#ffffff',tipbd:'rgba(0,0,0,.18)'}};
+const C=PAL[THEME]||PAL.dark;
+document.documentElement.style.setProperty('--text',C.text);
+const st=document.createElement('style');
+st.textContent=`html,body{margin:0;height:100%;background:transparent;color:${C.text};font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#c{position:absolute;inset:0}
+svg{display:block}text{font-family:inherit}
+.tip{position:fixed;display:none;pointer-events:none;background:${C.tipbg};border:1px solid ${C.tipbd};border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.45;z-index:9;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.tip b{font-weight:600}
+.btns{position:absolute;right:10px;top:4px;display:flex;gap:6px;z-index:5}
+.btns button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.btns button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.btns button:focus-visible{outline:2px solid ${C.blue}}`;
+document.head.appendChild(st);
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in (attrs||{}))e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,s,attrs){const e=el('text',attrs,parent);e.textContent=s;return e}
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+const lin=(d0,d1,r0,r1)=>v=>r0+(v-d0)*(r1-r0)/(d1-d0);
+const pathOf=(xs,ys)=>xs.map((x,i)=>(i?'L':'M')+x.toFixed(1)+' '+ys[i].toFixed(1)).join('');
+const DAY=864e5;
+const dstr=t=>new Date(t).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const tip=document.createElement('div');tip.className='tip';document.body.appendChild(tip);
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display='block';const w=tip.offsetWidth,h=tip.offsetHeight;let l=x+14,t=y-h-10;if(l+w>innerWidth-4)l=x-w-14;if(l<4)l=4;if(t<4)t=y+16;tip.style.left=l+'px';tip.style.top=t+'px'}
+function hideTip(){tip.style.display='none'}
+function cross(parent,x,y,col){el('path',{d:`M${x-4.5} ${y-4.5}L${x+4.5} ${y+4.5}M${x-4.5} ${y+4.5}L${x+4.5} ${y-4.5}`,stroke:col,'stroke-width':2,fill:'none','stroke-linecap':'round'},parent)}
+function legend(parent,items,x0,y0){let x=x0;items.forEach(it=>{
+  if(it.kind==='cross')cross(parent,x+7,y0,it.col);
+  else if(it.kind==='band')el('rect',{x:x,y:y0-5,width:14,height:10,fill:it.col,rx:2},parent);
+  else el('line',{x1:x,x2:x+14,y1:y0,y2:y0,stroke:it.col,'stroke-width':2,'stroke-dasharray':it.dash||''},parent);
+  const t=txt(parent,it.label,{x:x+20,y:y0+4,fill:C.muted,'font-size':11.5});x+=24+t.getComputedTextLength()+14})}
+const root=document.getElementById('c');
+function timeAxis(svg,x,m,W,H,yearsFrom,yearsTo){for(let yr=yearsFrom;yr<=yearsTo;yr++){const t=Date.UTC(yr,0,1);el('line',{x1:x(t),x2:x(t),y1:m.t,y2:H-m.b,stroke:C.grid},svg);txt(svg,yr,{x:x(t)+4,y:H-8,fill:C.muted,'font-size':11})}}
+function yAxis(svg,y,ticks,m,W,f){ticks.forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v===0?C.muted:C.grid},svg);txt(svg,f?f(v):fmt(v),{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})})}
+
+const st2=document.createElement('style');
+st2.textContent=`.bar{position:absolute;left:8px;right:8px;top:2px;display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;z-index:5}
+.grp{display:flex;gap:6px;flex-wrap:wrap}
+.bar button{font:inherit;font-size:12px;color:${C.muted};background:transparent;border:1px solid ${C.tipbd};border-radius:14px;padding:3px 11px;cursor:pointer}
+.bar button[aria-pressed=true]{color:${C.text};border-color:${C.text}}
+.bar button:focus-visible{outline:2px solid ${C.blue}}
+.bar .tabs button{border-radius:6px}`;
+document.head.appendChild(st2);
+function mkGroup(bar,cls,items,get,set){const g=document.createElement('div');g.className='grp '+cls;items.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{set(v);render()};g.appendChild(b)});bar.appendChild(g);return {g,sync(){[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(get())))}}}
+
+const D={"months":{"all":[[1779,2810,4234,5920,8138],[2608,4088,5812,7703,9873],[4691,6920,8576,10338,15829],[6745,9949,12159,14903,22021],[9427,15025,19000,22317,26653],[14902,21268,23732,25832,30708],[17680,22382,24649,26624,30347],[17074,22613,24810,26387,30865],[16882,21534,23602,26049,29974],[10756,15785,18483,21824,25177],[3087,8307,11553,14716,18029],[1837,3920,5623,7452,10188]],"2022":[[1816,2371,3021,4172,5658],[1952,2735,3983,4997,6320],[4934,6134,7588,9218,18553],[6991,9733,11449,12493,19050],[8655,14984,21221,24316,30661],[16963,23035,25122,27585,32033],[20889,23554,25761,28416,32158],[17334,23436,25238,26610,30624],[17658,20014,22790,25600,29918],[12008,14246,17439,20014,24756],[4608,7725,9568,14450,20482],[466,3902,6197,7913,10264]],"2023":[[2830,4644,5892,7172,9142],[3383,5271,6956,8017,8991],[4577,6937,8271,9226,11140],[6974,9782,12845,16399,23258],[10034,16360,20569,22482,23719],[13807,21325,23490,25504,32021],[15366,23206,25119,26694,28979],[17848,22051,24675,26397,31190],[14022,19900,22346,24655,27251],[8663,14624,16981,19628,24073],[4306,8761,13080,14881,17574],[3364,4735,6408,9344,11632]],"2024":[[850,2571,4225,7040,7870],[4412,6124,7460,8516,11762],[5448,7492,9529,11465,13813],[5353,11012,13716,15655,21453],[12092,16188,19984,22270,25515],[16452,21563,23860,25170,28280],[17306,21132,23896,25772,30021],[19304,21520,23525,25336,30104],[18011,25313,27914,29428,31921],[14231,17976,19271,21893,24956],[2848,9030,11516,13995,15671],[2445,3720,5852,7426,8710]],"2025":[[1888,3300,4123,5392,7580],[2644,3927,4824,6429,9326],[4756,7520,8597,10750,15689],[7243,10013,11804,13859,17208],[8896,13544,16037,19422,20608],[14636,19962,22238,24616,27666],[19981,22354,23679,25446,28772],[18140,23506,25089,26604,29318],[19986,21984,22955,24404,25706],[14570,16816,19385,23366,27294],[2049,8716,12052,15549,18290],[1866,3164,4467,5694,6663]]},"week":{"Winter":{"level":5500,"med":[6304,6746,6099,6031,4833,4299,4231],"pct":[114,123,111,110,88,78,77],"n":304},"Spring":{"level":12400,"med":[12513,13768,13697,12578,12533,12259,9486],"pct":[101,111,110,101,101,99,76],"n":336},"Summer":{"level":24800,"med":[21188,23576,24420,24796,25838,29361,24207],"pct":[86,95,99,100,104,119,98],"n":353},"Autumn":{"level":18600,"med":[17110,18783,18958,20773,18498,20760,15260],"pct":[92,101,102,112,99,112,82],"n":328}},"days":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"calendar_n_ordinary":1321};
+
+let TAB='year',YR='all',SEA='Winter',DT='weekday';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const bar=document.createElement('div');bar.className='bar';document.body.appendChild(bar);
+const tabs=[['year','Through the year'],['week','Through the week']];if(D.hours)tabs.push(['hour','Through the day']);
+const gT=mkGroup(bar,'tabs',tabs,()=>TAB,v=>TAB=v);
+const gY=mkGroup(bar,'sub',[['all','All years'],[2022,'2022'],[2023,'2023'],[2024,'2024'],[2025,'2025']],()=>YR,v=>YR=v);
+const gS=mkGroup(bar,'sub',Object.keys(D.week).map(k=>[k,k]),()=>SEA,v=>SEA=v);
+const gD=mkGroup(bar,'sub',[['weekday','Weekdays'],['weekend','Weekends']],()=>DT,v=>DT=v);
+function render(){root.innerHTML='';gT.sync();gY.sync();gS.sync();gD.sync();
+ gY.g.style.display=TAB==='year'?'flex':'none';gS.g.style.display=TAB==='week'?'flex':'none';gD.g.style.display=TAB==='hour'?'flex':'none';
+ const W=innerWidth,H=innerHeight,m={l:46,r:14,t:bar.offsetHeight+34,b:28};const svg=el('svg',{width:W,height:H},root);
+ if(TAB==='year')yearTab(svg,W,H,m);else if(TAB==='week')weekTab(svg,W,H,m);else hourTab(svg,W,H,m)}
+function yearTab(svg,W,H,m){const rows=D.months[String(YR)],y=lin(0,38000,H-m.b,m.t),bw=(W-m.l-m.r)/12;
+ yAxis(svg,y,[0,10000,20000,30000],m,W);
+ txt(svg,W<560?'Box: middle half of the days · line: 90 %':'Trips per day, month by month · box: the middle half of the days · line: 90 % of the days',{x:8,y:m.t-12,fill:C.muted,'font-size':11.5});
+ rows.forEach((q,i)=>{const cx=m.l+bw*(i+.5),w=Math.min(bw*.5,34);
+  el('line',{x1:cx,x2:cx,y1:y(q[4]),y2:y(q[0]),stroke:C.blue,'stroke-width':1.4,opacity:.8},svg);
+  el('rect',{x:cx-w/2,y:y(q[3]),width:w,height:Math.max(2,y(q[1])-y(q[3])),fill:C.blue,opacity:.55,rx:3},svg);
+  el('line',{x1:cx-w/2,x2:cx+w/2,y1:y(q[2]),y2:y(q[2]),stroke:C.text,'stroke-width':2},svg);
+  txt(svg,MN[i],{x:cx,y:H-9,'text-anchor':'middle',fill:C.muted,'font-size':11});
+  const hit=el('rect',{x:m.l+bw*i,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
+  hit.addEventListener('pointermove',e=>showTip(`<b>${MN[i]}${YR==='all'?', all years':' '+YR}</b><br>Median day: ${fmt(q[2])} trips<br>Middle half of days: ${fmt(q[1])} to ${fmt(q[3])}<br>90 % of days: ${fmt(q[0])} to ${fmt(q[4])}`,e.clientX,e.clientY));hit.addEventListener('pointerleave',hideTip)})}
+function weekTab(svg,W,H,m){const S=D.week[SEA],y=lin(0,135,H-m.b,m.t),bw=(W-m.l-m.r)/7;
+ [0,50,100].forEach(v=>{el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:v===100?C.muted:C.grid,'stroke-dasharray':v===100?'4 3':''},svg);txt(svg,v+'%',{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})});
+ txt(svg,W<560?`${SEA}, ordinary days · about ${fmt(S.level)} trips a day`:`${SEA}, ordinary days · a typical day has about ${fmt(S.level)} trips · dashed line: the week's average`,{x:8,y:m.t-12,fill:C.muted,'font-size':11.5});
+ const mx=Math.max(...S.pct),mn=Math.min(...S.pct);
+ S.pct.forEach((v,i)=>{const w=bw*.62,bx=m.l+i*bw+(bw-w)/2,hot=v===mx||v===mn;
+  el('rect',{x:bx,y:y(v),width:w,height:y(0)-y(v),fill:C.blue,opacity:hot?1:.55,rx:3},svg);
+  txt(svg,v+'%',{x:bx+w/2,y:y(v)+17,'text-anchor':'middle',fill:'#fff','font-size':12,'font-weight':hot?700:500});
+  txt(svg,D.days[i].slice(0,3),{x:bx+w/2,y:H-9,'text-anchor':'middle',fill:C.muted,'font-size':11.5});
+  const hit=el('rect',{x:m.l+i*bw,y:m.t,width:bw,height:H-m.t-m.b,fill:'transparent'},svg);
+  hit.addEventListener('pointermove',e=>showTip(`<b>${D.days[i]}, ${SEA.toLowerCase()}</b><br>Typical day: ${fmt(S.med[i])} trips<br>${v} % of the week's average`,e.clientX,e.clientY));hit.addEventListener('pointerleave',hideTip)})}
+function hourTab(svg,W,H,m){const Hh=D.hours[DT],keys=Object.keys(Hh),ymax=Math.ceil(Math.max(...keys.flatMap(k=>Hh[k]))/2)*2+1,y=lin(0,ymax,H-m.b,m.t),x=lin(0,23,m.l+6,W-m.r-6);
+ const step=ymax>12?4:2;for(let v=0;v<=ymax;v+=step){el('line',{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:C.grid},svg);txt(svg,v+'%',{x:m.l-6,y:y(v)+4,'text-anchor':'end',fill:C.muted,'font-size':11})}
+ [0,6,12,18].forEach(h=>txt(svg,String(h).padStart(2,'0')+':00',{x:x(h),y:H-9,'text-anchor':'middle',fill:C.muted,'font-size':11}));
+ txt(svg,'Share of each rider type\'s trips that start in each hour',{x:8,y:m.t-12,fill:C.muted,'font-size':11.5});
+ const sty={member:{col:C.blue,dash:'',lab:'Members'},casual:{col:C.orange,dash:'2 3',lab:'Casual riders'}};
+ legend(svg,keys.map(k=>({label:sty[k].lab,col:sty[k].col,dash:sty[k].dash})),W-m.r-230,m.t-16);
+ keys.forEach(k=>{const v=Hh[k];el('path',{d:pathOf(v.map((_,h)=>x(h)),v.map(y)),fill:'none',stroke:sty[k].col,'stroke-width':2,'stroke-dasharray':sty[k].dash},svg);
+  const pk=v.indexOf(Math.max(...v));el('circle',{cx:x(pk),cy:y(v[pk]),r:3.5,fill:sty[k].col},svg)});
+ const hit=el('rect',{x:m.l,y:m.t,width:W-m.l-m.r,height:H-m.t-m.b,fill:'transparent'},svg),vl=el('line',{y1:m.t,y2:H-m.b,stroke:C.muted,visibility:'hidden'},svg);
+ hit.addEventListener('pointermove',e=>{const r=svg.getBoundingClientRect(),h=Math.max(0,Math.min(23,Math.round((e.clientX-r.left-m.l-6)/(W-m.l-m.r-12)*23)));vl.setAttribute('x1',x(h));vl.setAttribute('x2',x(h));vl.setAttribute('visibility','visible');
+  showTip(`<b>${String(h).padStart(2,'0')}:00</b><br>`+keys.map(k=>`${sty[k].lab}: ${Hh[k][h].toFixed(1)} % of their trips`).join('<br>'),e.clientX,e.clientY)});
+ hit.addEventListener('pointerleave',()=>{hideTip();vl.setAttribute('visibility','hidden')})}
+render();addEventListener('resize',render);
+
+</script></body></html>

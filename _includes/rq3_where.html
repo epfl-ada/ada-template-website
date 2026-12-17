@@ -1,0 +1,35 @@
+<!-- 4. RQ3/4, where (Gresi): does the change stay in the event's neighbourhood or spread?
+     Analysis: spatial_analysis.ipynb, src/models/spatial.py (main repo) -->
+
+<!-- 1. Spatial footprint by event type -->
+  <div class="section">
+    <p class="kicker">Spatial footprints</p>
+    <h2>How each illness spreads through the body</h2>
+    <div class="panel">
+      <p>Every illness has its own way of spreading through the body: symptoms differ not only in intensity, but also in which part of the body they affect. Here, we look at how each type of event spreads through Chicago.</p>
+      <p>Stadium concerts, outdoor games and parades raise the trips locally, and the effect fades within about 2.5 km. Races raise the trips along their route, while the areas around it stay slightly below the expected level, maybe because of closed roads. Festivals are the only events still felt 2.5 to 5 km away. Club concerts and indoor games stay at the expected level.</p>
+      <p class="hint">Choose a type of event.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_spatial_decay.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="450" loading="lazy" title="Spatial footprint by event type"> </iframe>
+      </div>
+      <p class="caption">Median observed/expected ratio across event location / route, 0–2.5 km from the event or route and 2.5–5 km from the event or route. Dotted line is the expected activity (ratio 1).</p> <br> 
+      
+      <!-- 2. Individual event maps -->
+      <p>To see where the symptoms appear, an X-ray of our patient is taken. These scans reveal if changes in bike trips are concentrated around a venue, follow the route of a race or parade, or spread into surrounding neighbourhoods.</p>
+      <p class="hint">Choose a type of event.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/rq3_spatial_maps.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="650" loading="lazy" title="Spatial maps of individual events"></iframe>
+      </div>
+      <p class="caption">Observed vs expected trips for typical events. Star: the venue. White outline: the cells crossed by the route. Red: more trips than expected, blue: fewer.</p>
+    </div>
+      
+    <details class="casefile">
+      <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How is the spatial footprint generated?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+      <div class="cf-body">
+        <p><b>For point events: specific location.</b> The event coordinates were used to calculate the distance from the event location to all the cells of our grid. Cells were divided into event cells (0 km), nearby cells (within 2.5 km of the event location) and distant cells (2.5–5 km from the event location).</p>
+        <p><b>For route events: the cells along the route.</b> The cells crossed by the route are the event cells. The other cells are grouped by their distance to the centre of the crossed cells: up to 2.5 km, and 2.5 to 5 km.</p>
+        <p><b>Observed / expected activity ratio.</b> The ratio was calculated for each event and cell, then grouped into the spatial groups above (event cells, nearby cells, distant cells). A ratio of 1 means the observed activity equals the expected activity, a ratio greater than 1 means an increase in activity, and a ratio lower than 1 a decrease.</p>
+        <p><b>What is plotted?</b> All events were aggregated by type, and the median ratio of each spatial group was plotted.</p>
+      </div>
+    </details>
+  </div>

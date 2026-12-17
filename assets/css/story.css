@@ -1,0 +1,397 @@
+/* The Heartbeat of Chicago — medical monitor + glass theme
+   One blue everywhere (same as the plots), red only for anomalies. */
+:root {
+  --blue: #3d8bff;          /* main blue: lines, highlights (= BLUE in web_plots.py) */
+  --blue-strong: #2f6bff;   /* buttons, active items */
+  --blue-soft: rgba(61, 139, 255, 0.18);
+  --red: #ff4d5e;           /* anomalies only */
+  --text: #e8f0ff;
+  --muted: #9fb4d8;
+  --glass: rgba(14, 30, 64, 0.42);
+  --glass-strong: rgba(10, 22, 48, 0.62);
+  --line: rgba(130, 175, 255, 0.20);
+  --radius: 18px;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", "SFMono-Regular", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 400;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--text);
+  background: #061127;
+}
+a { color: var(--blue); }
+
+/* ---------- living background ---------- */
+.bg {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden;
+  background: radial-gradient(120% 90% at 20% 0%, #0f2a5c 0%, #081a3c 45%, #050e24 100%);
+}
+.halo { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; }
+.h1 { width: 55vw; height: 55vw; left: -10vw; top: 10vh; background: #1f4fd6; animation: drift1 26s ease-in-out infinite alternate; }
+.h2 { width: 45vw; height: 45vw; right: -12vw; top: 35vh; background: #1767c9; opacity: 0.45; animation: drift2 32s ease-in-out infinite alternate; }
+.h3 { width: 35vw; height: 35vw; left: 35vw; bottom: -15vh; background: #3a3fd8; opacity: 0.35; animation: drift3 38s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(18vw, 20vh) scale(1.15); } }
+@keyframes drift2 { to { transform: translate(-20vw, -15vh) scale(0.9); } }
+@keyframes drift3 { to { transform: translate(-15vw, -25vh) scale(1.2); } }
+
+/* ---------- floating menu ---------- */
+.menu {
+  position: fixed; left: 22px; top: 50%; transform: translateY(-50%); z-index: 20;
+  display: flex; flex-direction: column; gap: 6px; padding: 8px;
+  background: var(--glass-strong); border: 1px solid var(--line); border-radius: 22px;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.menu a {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  width: 64px; padding: 10px 4px 8px; border-radius: 16px;
+  color: var(--muted); text-decoration: none; font-size: 11px; letter-spacing: 0.02em;
+  transition: background 0.25s, color 0.25s;
+}
+.menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.menu a:hover { color: var(--text); background: rgba(61, 139, 255, 0.12); }
+.menu a.active { color: #fff; background: rgba(156, 196, 255, 0.08); box-shadow: 0 0 0 1.5px #9cc4ff, 0 0 14px rgba(156, 196, 255, 0.85), inset 0 0 12px rgba(156, 196, 255, 0.35); }
+
+/* ---------- layout ---------- */
+main { padding-left: 110px; }
+.section { max-width: 1080px; margin: 0 auto; padding: 90px 32px; }
+.kicker { font-family: var(--mono); font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue); margin: 0 0 10px; }
+h1, h2, h3 { font-weight: 500; line-height: 1.2; margin: 0 0 18px; }
+h2 { font-size: 36px; }
+h3 { font-size: 24px; }
+p { margin: 0 0 14px; }
+.lead { font-size: 17px; color: var(--text); }
+.hint { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0.04em; color: var(--blue); margin: 0 0 10px; }
+.hint::before { content: "◉ "; }
+.muted { color: var(--muted); }
+
+/* glass panels (transparency on transparency: .card inside .panel) */
+.panel {
+  background: var(--glass); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 32px; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  margin-bottom: 26px;
+}
+.card {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+}
+.number { font-family: var(--mono); font-weight: 500; font-size: 34px; color: #fff; letter-spacing: -0.01em; }
+.number small { font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+/* plots */
+.figure { margin: 6px 0 8px; position: relative; }
+.figure iframe { width: 100%; border: 0; display: block; background: transparent; }
+.caption { font-size: 14px; color: var(--muted); margin: 8px 2px 0; }
+.caption::before { content: "▸ "; color: var(--blue); }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 0 32px; }
+#ecg { position: absolute; left: 0; right: 0; bottom: 4vh; width: 100%; height: 160px; opacity: 0.9; }
+.hero-text { position: relative; max-width: 760px; margin-top: -16vh; }
+.hero h1 { font-size: clamp(44px, 7vw, 86px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; text-shadow: 0 0 40px rgba(61, 139, 255, 0.45); }
+.hero .subtitle { font-family: var(--mono); letter-spacing: 0.32em; text-transform: uppercase; color: var(--blue); font-size: 15px; margin-bottom: 34px; }
+.hero .caption-hero { font-size: 17px; color: var(--text); }
+.hero .caption-hero p { margin: 0 0 12px; }
+.scroll-hint { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.2em; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+
+/* doctors */
+.doctors { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.doctor { text-align: center; }
+.avatar { width: 120px; height: 120px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(circle at 30% 30%, #4f8fff, #1b3c86); border: 2px solid rgba(160, 200, 255, 0.45);
+  box-shadow: 0 0 22px rgba(61, 139, 255, 0.4); font-family: var(--mono); font-size: 24px; color: #fff; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.doctor b { display: block; font-weight: 500; }
+.doctor span { font-size: 13px; color: var(--muted); }
+
+/* patient card */
+.patient { display: grid; grid-template-columns: 1fr 1fr; gap: 0 36px; font-size: 16px; }
+.patient div { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.patient dt { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.patient dd { margin: 2px 0 0; }
+.file-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.file-head .id { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.12em; }
+
+/* reason for examination */
+.questions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.question { display: block; text-decoration: none; color: var(--text); transition: transform 0.25s, border-color 0.25s; }
+.question:hover { transform: translateY(-4px); border-color: var(--blue); }
+.question .n { font-family: var(--mono); color: var(--blue); font-size: 13px; letter-spacing: 0.15em; }
+.question b { display: block; font-weight: 500; font-size: 19px; margin: 6px 0; }
+.question span { color: var(--muted); font-size: 15px; }
+
+/* ---------- stethoscope (the mouse becomes a stethoscope over .listen plots) ---------- */
+.pulse { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: none; z-index: 2;
+  border: 2px solid var(--red); opacity: 0; }
+.pulse.on { animation: ping 1.4s ease-out 3; }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(3.2); opacity: 0; } }
+
+/* ---------- the body: points on the organs, a small box appears next to the organ ---------- */
+.body-stage { position: relative; margin: 10px 0 34px; }
+.body-img { position: relative; width: 390px; max-width: 100%; margin: 0 auto; }
+.body-img img { width: 100%; display: block; mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 62%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 62% at 50% 50%, #000 62%, transparent 100%); }
+.body-img::before { content: ""; position: absolute; inset: 8% 10%; border-radius: 50%; background: radial-gradient(closest-side, rgba(61, 139, 255, 0.35), transparent); filter: blur(30px); z-index: -1; }
+.dot { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; z-index: 2;
+  background: #fff; box-shadow: 0 0 0 3px var(--blue), 0 0 14px 5px rgba(255, 255, 255, 0.55); }
+/* white ring that grows and fades, so the points stand out on the blue body */
+.dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #fff; pointer-events: none; animation: ping 2.2s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(2); opacity: 0; } }
+.dot span { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); white-space: nowrap; pointer-events: none;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #cfe0ff; text-shadow: 0 0 6px #000; }
+.dot.right span { right: auto; left: 20px; }
+.dot:hover, .dot.active { transform: scale(1.3); }
+.dot.active::after { animation: none; opacity: 0; }
+.dot.active span { color: #fff; }
+@keyframes beacon { 50% { box-shadow: 0 0 16px 6px rgba(61, 139, 255, 0.6); } }
+.glow { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, rgba(200, 225, 255, 1) 0%, rgba(90, 160, 255, 0.85) 22%, rgba(61, 139, 255, 0.35) 45%, transparent 70%); mix-blend-mode: screen; transition: opacity 0.4s; }
+.glow.on { opacity: 1; animation: breathe 2.2s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.15); } }
+.bubble { position: absolute; width: 270px; padding: 10px 14px; border-radius: 14px; z-index: 3;
+  background: rgba(10, 22, 48, 0.72); border: 1px solid var(--blue); box-shadow: 0 0 26px rgba(61, 139, 255, 0.3);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; pointer-events: none; transform: scale(0.95); transition: opacity 0.3s, transform 0.3s; }
+.bubble.left { right: calc(50% + 200px); }
+.bubble.right { left: calc(50% + 200px); }
+.bubble.open { opacity: 1; pointer-events: auto; transform: scale(1); }
+.bubble .close { position: absolute; top: 6px; right: 8px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
+.bubble .close:hover { color: #fff; }
+.bubble .part { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.bubble .number { font-family: var(--mono); font-size: 19px; display: block; margin: 2px 0 3px; }
+.bubble .number small { font-size: 12px; }
+.bubble p { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 0; }
+.body-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.body-lines line { stroke: var(--blue); stroke-width: 1.4; }
+
+/* growth number + two plots */
+.two-col { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; align-items: start; }
+
+/* body controls */
+.body-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.show-all { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: #fff; background: var(--blue-strong); border: 0; border-radius: 999px;
+  padding: 7px 16px; cursor: pointer; box-shadow: 0 0 18px rgba(47, 107, 255, 0.45); }
+.show-all:hover { background: var(--blue); }
+
+/* patient card with ID photo */
+.patient-row { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: start; }
+.id-photo { margin: 4px 0 0; }
+.id-photo img { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); display: block; box-shadow: 0 0 22px rgba(61, 139, 255, 0.35); }
+.id-photo figcaption { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--muted); text-align: center; margin-top: 6px; }
+
+/* three signs of a stable patient */
+.signs-title { font-size: 18px; margin: 22px 0 12px; }
+.signs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.signs .part, .bubble .part { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.signs p { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+
+/* X-ray light box: a radiograph hung on a panel lit from behind */
+.lightbox { position: relative; padding: 16px; border-radius: 16px; margin: 6px 0 4px;
+  background: radial-gradient(120% 120% at 50% 50%, #eaf3ff 0%, #b9d4ff 45%, #6f9cf0 100%);
+  box-shadow: 0 0 50px rgba(150, 195, 255, 0.45), inset 0 0 30px rgba(255, 255, 255, 0.6); }
+.lightbox .clip { position: absolute; top: -8px; width: 46px; height: 18px; border-radius: 4px; background: #1c2740; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5); z-index: 4; }
+.lightbox .c1 { left: 22%; } .lightbox .c2 { right: 22%; }
+.film { position: relative; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(90% 80% at 50% 50%, #0b1730 0%, #03070f 100%); }
+.film::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; opacity: 0.18;   /* film grain + vignette */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.8) 100%); }
+.film .tag { position: absolute; z-index: 4; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: rgba(220, 235, 255, 0.75); pointer-events: none; }
+.tag.tl { top: 12px; left: 16px; } .tag.tr { top: 12px; right: 16px; }
+.tag.ml { top: 50%; left: 14px; font-size: 20px; } .tag.mr { top: 50%; right: 14px; font-size: 20px; }
+.compare { position: relative; height: 640px; }
+.compare iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+.side-label { position: absolute; bottom: 14px; z-index: 4; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #fff; background: rgba(47, 107, 255, 0.55); padding: 4px 10px; border-radius: 999px; pointer-events: none; }
+.side-label.left { left: 16px; } .side-label.right { right: 16px; }
+.handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; margin-left: -1.5px; z-index: 5; cursor: ew-resize; touch-action: none;
+  background: linear-gradient(transparent, #cfe3ff 15%, #cfe3ff 85%, transparent); box-shadow: 0 0 14px rgba(160, 200, 255, 0.9); }
+.handle .knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 14px; color: #0a1630; background: #e8f1ff; box-shadow: 0 0 18px rgba(160, 200, 255, 0.9); }
+
+/* RQ2: same text size everywhere, red rule box, tighter spacing */
+.tight .section { padding-top: 46px; padding-bottom: 46px; }
+.rule { margin-top: 18px; padding: 14px 18px; border-left: 3px solid var(--red); background: rgba(255, 77, 94, 0.06); border-radius: 0 12px 12px 0; }
+.rule p { margin: 0 0 8px; }
+.rule b { font-weight: 500; }
+.behind { font-size: 13.5px; color: var(--muted); margin: 0 !important; }
+.behind span { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-right: 8px; }
+.signs.compact .card { padding: 10px 14px; }
+.signs.compact p { font-size: 13px; margin-top: 4px; }
+.replay { position: absolute; right: 6px; bottom: 6px; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--text);
+  background: var(--glass-strong); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+.replay:hover { border-color: var(--blue); color: #fff; }
+
+/* method panels ("case file"): darker than the text, blue edge, explicit open button */
+.casefile { margin-top: 18px; border-left: 3px solid var(--blue); background: rgba(3, 10, 26, 0.55); }
+.casefile summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; padding: 12px 16px; }
+.casefile summary::-webkit-details-marker { display: none; }
+.cf-label { grid-column: 1; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); }
+.cf-title { grid-column: 1; font-size: 15.5px; color: var(--text); }
+.cf-btn { grid-column: 2; grid-row: 1 / span 2; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--blue); border: 1px solid var(--blue); padding: 3px 9px; }
+.cf-btn::after { content: "OPEN +"; }
+.casefile[open] .cf-btn::after { content: "CLOSE −"; }
+.casefile summary:hover .cf-btn { background: var(--blue-soft); }
+.cf-body { padding: 2px 16px 14px; }
+.cf-body p { font-size: 14.5px; color: var(--muted); margin: 0 0 10px; }
+.cf-body p.lead { font-size: 14.5px; }
+.cf-body b, .cf-body strong { color: var(--text); font-weight: 500; }
+
+/* data labels ("lab record") pointing to the Data sources section */
+.lab-label { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #bfe0ff; text-decoration: none;
+  border: 1px solid var(--blue); background: rgba(61, 139, 255, 0.12); padding: 3px 9px; }
+.lab-label:hover { background: rgba(61, 139, 255, 0.28); color: #fff; }
+
+/* Data sources section */
+.record { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.record:last-child { border-bottom: 0; }
+.record .part { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); }
+.record p { margin: 4px 0 6px; font-size: 14.5px; color: var(--muted); }
+.record.todo p { font-style: italic; opacity: 0.7; }
+.source-link { font-family: var(--mono); font-size: 12px; color: var(--blue); text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
+/* "In short": the takeaway at the end of each part (no bubble, blue lines, small label) */
+.takeaway { margin: 34px 0 0; padding: 14px 4px; border-top: 1px solid rgba(61, 139, 255, 0.55); border-bottom: 1px solid rgba(61, 139, 255, 0.55);
+  font-size: 16px; line-height: 1.65; color: var(--text); }
+.takeaway::before { content: "In short"; display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); }
+
+/* team placeholders */
+.placeholder { border-style: dashed; }
+.owner { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; color: var(--muted); text-transform: uppercase; }
+
+.footer { text-align: center; padding: 50px 0 70px 110px; font-family: var(--mono); font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 40px; }
+.footer p { margin: 0 0 8px; }
+.footer .footer-title { color: var(--text); font-size: 13px; letter-spacing: 0.08em; }
+.footer a { color: var(--blue); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 900px) {
+  main { padding-left: 0; padding-bottom: 80px; }
+  .menu { left: 50%; top: auto; bottom: 12px; transform: translateX(-50%); flex-direction: row; }
+  .menu a { width: 52px; }
+  .section { padding: 60px 18px; }
+  .doctors { grid-template-columns: repeat(2, 1fr); }
+  .questions, .two-col, .patient, .signs, .patient-row { grid-template-columns: 1fr; }
+  .compare { height: 480px; }
+  .body-img { width: 260px; }
+  .bubble { position: relative; left: auto; right: auto; width: auto; margin: 0 0 12px; display: none; transform: none; top: auto !important; }
+  .bubble.open { display: block; transform: none; }
+  .body-lines { display: none; }
+  .footer { padding-left: 0; }
+  h2 { font-size: 30px; }
+}
+
+/* ---------- reading bar: a thin line that fills with red as you scroll, with a beating heart at its tip ---------- */
+.read-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 50; pointer-events: none; background: rgba(255, 255, 255, 0.10); }
+.read-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--red); box-shadow: 0 0 8px rgba(255, 77, 94, 0.8); }
+.read-heart { position: absolute; top: 3px; left: 0; width: 16px; height: 16px; margin: 0 0 0 -8px; color: var(--red);
+  filter: drop-shadow(0 0 4px rgba(255, 77, 94, 0.9)); animation: heartbeat 1.1s ease-in-out infinite; }
+@keyframes heartbeat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } }
+@media (prefers-reduced-motion: reduce) { .read-heart { animation: none; } }
+
+/* ---------- the diagnosis: a medical report on paper ---------- */
+/* the report opens from a single button; the paper slides out under it */
+.report-file { max-width: 760px; margin: 10px auto 0; }
+.file-btn { display: inline-block; cursor: pointer; font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+  background: var(--blue-strong); border: 1px solid rgba(255, 255, 255, 0.55); border-radius: 999px; padding: 12px 26px;
+  box-shadow: 0 0 22px rgba(47, 107, 255, 0.6); transition: box-shadow 0.3s, transform 0.2s; }
+.file-btn:hover { box-shadow: 0 0 32px rgba(47, 107, 255, 0.85); transform: translateY(-1px); }
+.report-file.open .report-wrap { margin-top: 18px; }
+.report-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.8s ease, margin-top 0.8s ease; }
+.report-wrap > .report { overflow: hidden; min-height: 0; }
+.report-file.open .report-wrap { grid-template-rows: 1fr; }
+.report-file:not(.open) .report { padding-top: 0; padding-bottom: 0; }
+.report-file:not(.open) .report { box-shadow: none; }
+
+.report { position: relative; margin: 0; padding: 30px 34px 34px; border-radius: 6px;
+  background: #f4f1e8; color: #1b2a4a; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45); transition: padding 0.8s ease; }
+.report p { color: #1b2a4a; }
+.report-label { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue-strong); margin-bottom: 6px; }
+.report-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 12px; border-bottom: 1px solid #c9c3b3; }
+.report-title { font-size: 20px; font-weight: 500; margin: 0; }
+.report-meta { font-family: var(--mono); font-size: 12px; line-height: 1.7; color: #6b7690; text-align: right; }
+.report-lead { font-size: 16px; margin: 16px 0 18px; }
+.finding { border-top: 1px solid #d9d3c4; }
+.finding:last-of-type { border-bottom: 1px solid #d9d3c4; }
+.finding summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 2px; font-size: 16px; font-weight: 500; }
+.finding summary::-webkit-details-marker { display: none; }
+.finding summary::before { content: "+"; font-family: var(--mono); color: var(--blue-strong); margin-right: 10px; }
+.finding[open] summary::before { content: "−"; }
+.finding summary span:first-child { flex: 1; }
+.finding p { font-size: 15px; line-height: 1.6; margin: 0 0 14px 22px; }
+.chip { font-family: var(--mono); font-size: 11.5px; font-weight: 400; padding: 3px 10px; border-radius: 999px; border: 1.5px solid; white-space: nowrap; }
+.chip.ok { color: #1f8a57; border-color: #1f8a57; }
+.chip.warn { color: #c46a00; border-color: #c46a00; }
+.chip.info { color: var(--blue-strong); border-color: var(--blue-strong); }
+.report-notes { margin-top: 20px; }
+.report-notes p { font-size: 14px; line-height: 1.6; color: #4a5570; margin: 0; }
+.report-rx { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; padding-top: 16px; border-top: 1.5px dashed #9aa6c4; }
+.report-rx .rx { font-family: Georgia, "Times New Roman", serif; font-size: 40px; line-height: 1; color: var(--blue-strong); }
+.report-rx .rx-title { font-size: 19px; font-weight: 500; margin: 2px 0 4px; }
+.report-rx p { margin: 0; font-size: 15px; }
+.report-rx { position: relative; }
+.report-rx > div:not(.stamp) { padding-right: 200px; }
+.stamp { position: absolute; right: 4px; top: 14px; padding: 7px 14px; border: 3px solid #d8323f; border-radius: 6px; color: #d8323f;
+  font-family: var(--mono); font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0; transform: rotate(-12deg) scale(2.2); pointer-events: none; }
+.stamp.on { animation: stamp 0.5s cubic-bezier(0.2, 1.5, 0.4, 1) forwards; }
+@keyframes stamp { to { opacity: 0.85; transform: rotate(-12deg) scale(1); } }
+@media (max-width: 700px) {
+  .report { padding: 22px 18px 24px; transform: none; }
+  .report-head { flex-direction: column; }
+  .report-meta { text-align: left; }
+  .report-rx > div:not(.stamp) { padding-right: 0; }
+  .stamp { position: static; display: inline-block; margin-top: 14px; font-size: 13px; }
+  .report-rx { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .stamp.on { animation: none; opacity: 0.85; transform: rotate(-12deg); } }
+
+/* ---------- big parts (Data, the 3 research questions, the report): a patient wristband above the title ---------- */
+.band { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; padding: 7px 16px; border: 1px solid #9cc4ff; border-radius: 999px;
+  background: rgba(156, 196, 255, 0.08); box-shadow: 0 0 12px rgba(156, 196, 255, 0.35); font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); }
+.band::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 8px rgba(255, 77, 94, 0.8); }
+.band .code { font-size: 12px; letter-spacing: -1px; color: var(--muted); }
+h2.rq-title { color: #cfe2ff; text-shadow: 0 0 14px rgba(156, 196, 255, 0.75); }
+/* sub-part titles a little smaller than the big parts, so the research questions stand out */
+main h2:not(.rq-title) { font-size: 31px; }
+@media (max-width: 700px) { main h2:not(.rq-title) { font-size: 26px; } }
+.question .band-sm { display: inline-flex; margin: 0 0 4px; padding: 4px 11px; gap: 8px; font-size: 11px; letter-spacing: 0.14em; color: var(--text); }
+.question .band-sm::before { width: 8px; height: 8px; }
+.question b { color: #9cc4ff; }
+@media (max-width: 700px) { .band .code { display: none; } }
+
+/* intro: the question in red */
+.alarm { color: var(--red); font-weight: 500; }
+
+/* families of events under the symptom chart */
+.families { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.families b { color: var(--text); font-weight: 500; }
+
+/* formulas (KaTeX) inside the method panels */
+.cf-body .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.cf-body .katex { font-size: 1.02em; color: var(--text); }
+
+/* ---------- intro: the hero stays pinned while the 3 sentences appear one by one (only when JS adds .scrolly) ---------- */
+.hero-wrap.scrolly { height: 260vh; }
+.hero-wrap.scrolly .hero { position: sticky; top: 0; height: 100vh; min-height: 0; }
+.hero-wrap.scrolly .caption-hero .ln { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.hero-wrap.scrolly .caption-hero .ln.on { opacity: 1; transform: none; }
+.hero-wrap.scrolly .caption-hero .ln.on.dim { opacity: 0.45; }
+.hero-wrap.scrolly .scroll-hint { transition: opacity 0.4s; }
+.hero-wrap.scrolly.done .scroll-hint { opacity: 0; }
+
+/* intro alarm: the question in red neon, and a red flash on the edges of the screen */
+.hero .caption-hero .hero-q { margin: 18px 0 0; font-size: 30px; font-weight: 600; color: var(--red); text-shadow: 0 0 18px rgba(255, 77, 94, 0.85); }
+.hero-wrap.scrolly .hero-q { opacity: 0; transform: scale(0.9); transition: opacity 0.5s ease, transform 0.5s ease; }
+.hero-wrap.scrolly .hero-q.on { opacity: 1; transform: none; }
+.hero-vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none; box-shadow: inset 0 0 0 rgba(255, 77, 94, 0); transition: box-shadow 0.5s ease; }
+.hero-vignette.on { box-shadow: inset 0 0 160px rgba(255, 77, 94, 0.55); }

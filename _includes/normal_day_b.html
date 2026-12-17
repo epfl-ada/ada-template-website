@@ -1,0 +1,75 @@
+<section id="normal-day-b" class="tight">
+
+  <!-- 4b. Model A vs model B (short: the detailed comparison is in the weather section) -->
+  <div class="section">
+    <p class="kicker">Model A vs model B</p>
+    <h2>Does the weather sharpen the pulse?</h2>
+    <div class="panel">
+      <p class="lead">Does model B hear the pulse better than model A? We compare them on the same days.</p>
+      <p><strong>Model B</strong> is model A plus three weather signals: how far the temperature is from the usual for that date, the rain and the snow. Each degree warmer than usual brings about 4&nbsp;% more trips. Rain removes trips (roughly 28&nbsp;% fewer with 10&nbsp;mm), and snow removes more (roughly a third fewer with 5&nbsp;cm). <!-- CHECK the units of precipitation_sum (mm) and snowfall_sum (cm) in the weather file before publishing these two figures. --> Wind was tested and did not improve the predictions, so it stays out.</p>
+      <p class="hint">Start on 2024 with model A: three days in January are flagged. Then click "Model B".</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/normal_model.html' | relative_url }}?year=2024&model=A&v={{ site.time | date: '%s' }}" height="460" loading="lazy" title="Observed and expected trips with their normal range, model A and model B"></iframe>
+      </div>
+      <p class="caption">Band: the range in which 95&nbsp;% of normal days should fall. Dotted line: expected trips. Blue: observed trips. Red crosses: flagged days.</p>
+      <div class="signs" style="margin-top:18px">
+        <div class="card"><span class="part">Error on unseen days</span><p>From 15.8&nbsp;% with model A to 11.6&nbsp;% with model B.</p></div>
+        <div class="card"><span class="part">Noise of a normal day</span><p>From 31&nbsp;% to 20&nbsp;% of the trips: a smaller deviation is already unusual.</p></div>
+        <div class="card"><span class="part">Flagged days</span><p>From 9 days with model A to 5 with model B.</p></div>
+      </div>
+      <p>Yes: model B predicts days it has not seen with a smaller error, and it flags fewer days. The next screen looks at the days where the two models disagree.</p>
+    </div>
+
+    <!-- Expandable explanation: the model -->
+    <details class="casefile">
+
+    <summary><span class="cf-label">Behind the examination</span><span class="cf-title">How does the model decide what is normal?</span><span class="cf-btn" aria-hidden="true"></span></summary>
+
+    <div class="cf-body">
+
+      <p class="lead">
+        The model predicts the number of trips of each day from the calendar and the weather. It is a negative binomial regression with a log link, so every effect is a multiplier.
+      </p>
+
+      <p>
+        <strong>The model:</strong>
+        For each day \(d\), the number of trips \(N_d\) follows
+        \[ N_d \sim \mathrm{NegBin}(\mu_d, \alpha), \qquad \mathrm{Var}(N_d) = \mu_d + \alpha\,\mu_d^2 \]
+        \[ \log \mu_d = \beta_{\text{weekday}(d)} + \sum_{k=1}^{3} \Big( a_k \sin \tfrac{2\pi k\, t_d}{365.25} + b_k \cos \tfrac{2\pi k\, t_d}{365.25} \Big) + \gamma_{\text{season}(d)}\, \text{weekend}_d + \sum_{h=1}^{5} \delta_h\, \text{holiday}_{h,d} + \eta_{\text{year}(d)} \]
+        where \(t_d\) is the day of the year and the 5 holiday flags are Christmas, Thanksgiving Day, Thanksgiving week, New Year and Labor Day. In step 2, the weather adds
+        \[ +\; f(\Delta T_d) + \lambda_r \log(1 + \text{rain}_d) + \lambda_s \log(1 + \text{snow}_d) \]
+        where \(\Delta T_d\) is the temperature compared with its usual value for that date, with a curved term \(f\).
+        It has 24 parameters with the calendar only and 28 with the weather. The noise level α is 0.094 with the calendar alone and 0.040 with the weather.
+      </p>
+
+      <p>
+        <strong>Why a negative binomial?</strong>
+        Daily counts vary more than a Poisson distribution allows. A Poisson model would flag many normal days.
+      </p>
+
+      <p>
+        <strong>Why a smooth wave and not 12 month effects?</strong>
+        The season is one smooth hump with no jump between months, and it has the same shape every year. Six parameters describe it, instead of twelve.
+      </p>
+
+      <p>
+        <strong>How do we keep only useful terms?</strong>
+        A term stays only if it lowers the error on days the model has not seen. We cut the period into blocks of 14 days, fit the model without one block and predict it. The typical error falls from 15.8&nbsp;% (calendar only) to 11.6&nbsp;% (calendar and weather).
+      </p>
+
+      <p>
+        <strong>How is a day flagged?</strong>
+        Each day gets a two-sided p-value: how unlikely is a count at least this far from the expectation, if the day is normal? With 1,461 days tested, we use the Benjamini–Hochberg procedure at 5&nbsp;%, which keeps false alarms below 5&nbsp;% of the flagged days.
+      </p>
+
+      <p>
+        <strong>Limits.</strong>
+        One noise level covers the whole year, but winter is noisier than summer. Wind and the specific reaction of each cell to the weather are not modelled. A flag says that a day is unusual, not why.
+      </p>
+
+    </div>
+
+  </details>
+  </div>
+
+</section>

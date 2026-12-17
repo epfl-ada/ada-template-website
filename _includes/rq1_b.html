@@ -1,0 +1,30 @@
+<!-- WEATHER ANALYSIS (Beth), second part: A vs B -->
+<section id="weather-analysis-b" class="tight">
+
+  <!-- Screen 5: calendar and weather models -->
+  <div class="section">
+    <p class="kicker">Comparing the readings</p>
+    <h2>What changes when the model knows the weather?</h2>
+    <div class="panel">
+      <p>Of the 9 days flagged by model A, four are no longer flagged by model B. The weather explains part of what model A missed on those days.</p>
+      <p>Five days remained flagged after weather variables were included. These include days that coincided with a severe winter storm in February 2022, severe winter conditions before Christmas 2022, and flash flooding in July 2023. Weather probably played a part, but model B's three weather signals may not capture it fully, and other causes are possible.</p>
+      <p>On March 5, 2022, both models expected far fewer trips than observed. It was an unusually warm Saturday for early March, and the whole city rode much more. The Chicago Fire also played its home opener at Soldier Field that day, which may have added trips around the stadium.</p>
+      <p class="hint">Hover over the bars to compare observed trips, predictions and Pearson residuals.</p>
+      <div class="figure">
+        <iframe src="{{ '/assets/plots/weather-model-comparison.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="650" loading="lazy" title="Predictions and Pearson residuals for flagged days"></iframe>
+      </div>
+      <p class="caption">Upper panel: observed trips and predicted means from A and B. Lower panel: Pearson residuals, standardized using each model's estimated variability. Labels identify which model flagged each day.</p>
+      <p>A flag that disappears does not mean that the weather explains the whole anomaly: the two models also have different noise levels, which change the flags too.</p>
+    </div>
+  </div>
+
+  <!-- Screen 6: limits and transition -->
+  <div class="section">
+    <p class="kicker">The weather report</p>
+    <h2>Time to listen closer</h2>
+    <div class="panel">
+      <p class="lead">Weather clearly slows the city's pulse: on winter storm days, trips fall by about three quarters, and a model that knows the weather predicts these days much better. These are associations, not proof of cause, but they are strong and consistent. Still, a view of the whole city can hide what happens in one neighbourhood.</p>
+    </div>
+  </div>
+
+</section>
