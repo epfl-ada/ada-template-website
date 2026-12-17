@@ -32,7 +32,7 @@ Local Address:
 http://127.0.0.1:4000/
 ```
 
-## Project Structure
+## Project structure
 
 ```
 bubbles-datastory/
@@ -60,4 +60,5 @@ bubbles-datastory/
 ├── Gemfile              # Ruby dependencies for Jekyll
 ├── Gemfile.lock
 ├── LICENSE
+└── README.md
 ```
