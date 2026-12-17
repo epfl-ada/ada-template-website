@@ -12,10 +12,37 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var base = document.querySelector('link[rel="stylesheet"][href*="story.css"]').getAttribute("href").replace(/assets\/css\/story\.css.*$/, "");
 
+  /* ---------- 0. intro: the 3 sentences appear one by one as you scroll (pinned hero) ---------- */
+  var heroStage = 3, heroWrap = document.getElementById("hero-wrap"), heroAlarm = false, onHeroAlarm = function () {};
+  if (heroWrap && !reduceMotion && window.matchMedia("(min-width: 701px)").matches) {
+    var lines = heroWrap.querySelectorAll(".caption-hero .ln");
+    heroWrap.classList.add("scrolly");
+    var heroScroll = function () {
+      var top = heroWrap.getBoundingClientRect().top + scrollY;
+      var p = (scrollY - top) / Math.max(heroWrap.offsetHeight - innerHeight, 1);
+      heroStage = p < 0.15 ? 1 : p < 0.5 ? 2 : 3;
+      lines.forEach(function (el, i) { el.classList.toggle("on", i < heroStage); el.classList.toggle("dim", i < heroStage - 1); });
+      heroWrap.classList.toggle("done", heroStage === 3);
+      // the alarm: when the third sentence appears, the heart races, one big irregular beat crosses the screen,
+      // the edges flash red once and the question appears; scrolling back up calms everything down
+      var alarm = heroStage === 3;
+      if (alarm !== heroAlarm) {
+        heroAlarm = alarm;
+        var q = document.getElementById("hero-q"), vig = document.getElementById("hero-vignette");
+        if (q) q.classList.toggle("on", alarm);
+        if (alarm && vig) { vig.classList.add("on"); setTimeout(function () { vig.classList.remove("on"); }, 900); }
+        onHeroAlarm(alarm);
+      }
+    };
+    window.addEventListener("scroll", heroScroll, { passive: true });
+    heroScroll();
+  }
+
   /* ---------- 1. ECG ---------- */
   var canvas = document.getElementById("ecg");
   if (canvas) {
-    var ctx = canvas.getContext("2d"), offset = 0, beatW = 170;
+    var ctx = canvas.getContext("2d"), offset = 0, beatW = 170, alarmBeat = null;
+    onHeroAlarm = function (on) { alarmBeat = on ? Math.floor((offset + canvas.clientWidth * 0.95) / beatW) : null; };
     var resize = function () {
       canvas.width = canvas.clientWidth * devicePixelRatio;
       canvas.height = canvas.clientHeight * devicePixelRatio;
@@ -24,8 +51,8 @@
     resize();
     window.addEventListener("resize", resize);
     // one heartbeat (P wave, QRS spike, T wave) as a function of t in [0, 1)
-    var beat = function (t, big) {
-      var a = big ? 1.55 : 1;
+    var beat = function (t, irregular, big) {
+      var a = big ? 2.1 : irregular ? 1.55 : 1;
       if (t > 0.10 && t < 0.20) return 0.10 * Math.sin((t - 0.10) / 0.10 * Math.PI);
       if (t > 0.26 && t < 0.29) return -0.12 * a;
       if (t > 0.29 && t < 0.33) return a * (t < 0.31 ? (t - 0.29) / 0.02 : (0.33 - t) / 0.02);
@@ -40,8 +67,9 @@
       var prevK = null;
       for (var x = 0; x <= w; x += 2) {
         var phase = (x + offset) / beatW, k = Math.floor(phase), t = phase - k;
-        var irregular = k % 7 === 5;                       // one irregular beat every 7
-        var y = mid - amp * beat(irregular ? Math.min(t * 1.25, 0.99) : t, irregular);
+        var big = k === alarmBeat;                          // the big irregular beat of the alarm
+        var irregular = big || (heroStage >= 3 && k % 7 === 5); // then one irregular beat every 7
+        var y = mid - amp * beat(irregular ? Math.min(t * (big ? 1.4 : 1.25), 0.99) : t, irregular, big);
         if (k !== prevK) {
           if (prevK !== null) ctx.stroke();
           ctx.beginPath(); ctx.moveTo(x, y);
@@ -56,7 +84,7 @@
       ctx.globalCompositeOperation = "destination-out"; ctx.shadowBlur = 0;
       ctx.fillStyle = g; ctx.fillRect(w - 140, 0, 140, h);
       ctx.globalCompositeOperation = "source-over";
-      offset += 1.2;
+      offset += heroAlarm ? 2.6 : 1.2;                     // the heart races during the alarm
       if (!reduceMotion) requestAnimationFrame(draw);
     };
     draw();

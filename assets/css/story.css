@@ -56,7 +56,7 @@ a { color: var(--blue); }
 }
 .menu svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .menu a:hover { color: var(--text); background: rgba(61, 139, 255, 0.12); }
-.menu a.active { color: #fff; background: var(--blue-strong); box-shadow: 0 0 24px rgba(47, 107, 255, 0.55); }
+.menu a.active { color: #fff; background: rgba(156, 196, 255, 0.08); box-shadow: 0 0 0 1.5px #9cc4ff, 0 0 14px rgba(156, 196, 255, 0.85), inset 0 0 12px rgba(156, 196, 255, 0.35); }
 
 /* ---------- layout ---------- */
 main { padding-left: 110px; }
@@ -92,8 +92,8 @@ p { margin: 0 0 14px; }
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; padding: 0 32px; }
-#ecg { position: absolute; left: 0; right: 0; bottom: 9vh; width: 100%; height: 200px; opacity: 0.9; }
-.hero-text { position: relative; max-width: 760px; margin-top: -12vh; }
+#ecg { position: absolute; left: 0; right: 0; bottom: 4vh; width: 100%; height: 160px; opacity: 0.9; }
+.hero-text { position: relative; max-width: 760px; margin-top: -16vh; }
 .hero h1 { font-size: clamp(44px, 7vw, 86px); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; text-shadow: 0 0 40px rgba(61, 139, 255, 0.45); }
 .hero .subtitle { font-family: var(--mono); letter-spacing: 0.32em; text-transform: uppercase; color: var(--blue); font-size: 15px; margin-bottom: 34px; }
 .hero .caption-hero { font-size: 17px; color: var(--text); }
@@ -354,3 +354,44 @@ p { margin: 0 0 14px; }
   .report-rx { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .stamp.on { animation: none; opacity: 0.85; transform: rotate(-12deg); } }
+
+/* ---------- big parts (Data, the 3 research questions, the report): a patient wristband above the title ---------- */
+.band { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; padding: 7px 16px; border: 1px solid #9cc4ff; border-radius: 999px;
+  background: rgba(156, 196, 255, 0.08); box-shadow: 0 0 12px rgba(156, 196, 255, 0.35); font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); }
+.band::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--red); flex: none; box-shadow: 0 0 8px rgba(255, 77, 94, 0.8); }
+.band .code { font-size: 12px; letter-spacing: -1px; color: var(--muted); }
+h2.rq-title { color: #cfe2ff; text-shadow: 0 0 14px rgba(156, 196, 255, 0.75); }
+/* sub-part titles a little smaller than the big parts, so the research questions stand out */
+main h2:not(.rq-title) { font-size: 31px; }
+@media (max-width: 700px) { main h2:not(.rq-title) { font-size: 26px; } }
+.question .band-sm { display: inline-flex; margin: 0 0 4px; padding: 4px 11px; gap: 8px; font-size: 11px; letter-spacing: 0.14em; color: var(--text); }
+.question .band-sm::before { width: 8px; height: 8px; }
+.question b { color: #9cc4ff; }
+@media (max-width: 700px) { .band .code { display: none; } }
+
+/* intro: the question in red */
+.alarm { color: var(--red); font-weight: 500; }
+
+/* families of events under the symptom chart */
+.families { font-size: 13.5px; color: var(--muted); margin: 6px 0 0; }
+.families b { color: var(--text); font-weight: 500; }
+
+/* formulas (KaTeX) inside the method panels */
+.cf-body .katex-display { margin: 10px 0; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+.cf-body .katex { font-size: 1.02em; color: var(--text); }
+
+/* ---------- intro: the hero stays pinned while the 3 sentences appear one by one (only when JS adds .scrolly) ---------- */
+.hero-wrap.scrolly { height: 260vh; }
+.hero-wrap.scrolly .hero { position: sticky; top: 0; height: 100vh; min-height: 0; }
+.hero-wrap.scrolly .caption-hero .ln { opacity: 0; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.hero-wrap.scrolly .caption-hero .ln.on { opacity: 1; transform: none; }
+.hero-wrap.scrolly .caption-hero .ln.on.dim { opacity: 0.45; }
+.hero-wrap.scrolly .scroll-hint { transition: opacity 0.4s; }
+.hero-wrap.scrolly.done .scroll-hint { opacity: 0; }
+
+/* intro alarm: the question in red neon, and a red flash on the edges of the screen */
+.hero .caption-hero .hero-q { margin: 18px 0 0; font-size: 30px; font-weight: 600; color: var(--red); text-shadow: 0 0 18px rgba(255, 77, 94, 0.85); }
+.hero-wrap.scrolly .hero-q { opacity: 0; transform: scale(0.9); transition: opacity 0.5s ease, transform 0.5s ease; }
+.hero-wrap.scrolly .hero-q.on { opacity: 1; transform: none; }
+.hero-vignette { position: fixed; inset: 0; z-index: 0; pointer-events: none; box-shadow: inset 0 0 0 rgba(255, 77, 94, 0); transition: box-shadow 0.5s ease; }
+.hero-vignette.on { box-shadow: inset 0 0 160px rgba(255, 77, 94, 0.55); }

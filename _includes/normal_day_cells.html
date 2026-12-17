@@ -23,7 +23,9 @@
 
       <p>
         <strong>The model.</strong>
-        For each cell, trips ~ NegBin(μ, α), with log μ = log(city expected trips that day) + the cell's usual share + its own yearly wave + its own weekend and weekend × season pattern. The city's expectation already contains the calendar and the weather, so each cell only learns how it differs from the city.
+        For each cell \(c\) and day \(d\):
+        \[ N_{c,d} \sim \mathrm{NegBin}(\mu_{c,d}, \alpha_c), \qquad \log \mu_{c,d} = \log \hat{\mu}^{\,\text{city}}_d + s_c + \text{wave}_c(t_d) + \big( \omega_c + \omega_{c,\text{season}(d)} \big)\, \text{weekend}_d \]
+        that is, the city's expected trips that day, the cell's usual share \(s_c\), its own yearly wave, and its own weekend and weekend × season pattern. The city's expectation already contains the calendar and the weather, so each cell only learns how it differs from the city.
       </p>
 
       <p>
@@ -44,7 +46,7 @@
     </div>
 
   </details>
-    <p class="takeaway">Weekdays, seasons and holidays set the city's rhythm, and storms and cold can break it: knowing both, the model predicts a normal day well, for the whole city and for each of its 37 neighbourhoods.</p>
+    <p class="takeaway">Weekdays, seasons and holidays set the city's rhythm, and storms and cold can break it: knowing both, the model predicts a normal day reasonably well, for the whole city and for each of its 37 neighbourhoods.</p>
   </div>
 
 </section>

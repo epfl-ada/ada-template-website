@@ -20,8 +20,8 @@ permalink: /
 
   <!-- Laure's section -->
   <div class="section" style="padding-bottom:0">
-    <p class="kicker">2 · Vital signs</p>
-    <h2>What is a normal day?</h2>
+    <p class="band">Research question 1 · Vital signs<span class="code" aria-hidden="true">|||| ||| |||| || |||</span></p>
+    <h2 class="rq-title">What is a normal day?</h2>
   </div>
   {% include normal_day.html %}
   {% include rq1.html %}
@@ -42,8 +42,8 @@ permalink: /
 
 <!-- 6. Data sources (lab records) -->
 <section class="section" id="sources">
-  <p class="kicker">Data sources</p>
-  <h2>The patient's lab records</h2>
+  <p class="band">Part 6 · Data sources<span class="code" aria-hidden="true">|||| ||| |||| || |||</span></p>
+  <h2 class="rq-title">The patient's lab records</h2>
   <div class="panel">
     <div class="record">
       <span class="part">Bike trips · Divvy</span>

@@ -33,8 +33,12 @@
 
       <p>
         <strong>The model:</strong>
-        trips ~ NegBin(μ, α), with variance μ + αμ².
-        log μ = weekday + smooth annual wave (3 sine and cosine pairs) + weekend × season + 5 holiday flags (Christmas, Thanksgiving Day, Thanksgiving week, New Year, Labor Day) + year level, and, in step 2, temperature compared with its usual value (with a curved term) + log(1 + rain) + log(1 + snow).
+        For each day \(d\), the number of trips \(N_d\) follows
+        \[ N_d \sim \mathrm{NegBin}(\mu_d, \alpha), \qquad \mathrm{Var}(N_d) = \mu_d + \alpha\,\mu_d^2 \]
+        \[ \log \mu_d = \beta_{\text{weekday}(d)} + \sum_{k=1}^{3} \Big( a_k \sin \tfrac{2\pi k\, t_d}{365.25} + b_k \cos \tfrac{2\pi k\, t_d}{365.25} \Big) + \gamma_{\text{season}(d)}\, \text{weekend}_d + \sum_{h=1}^{5} \delta_h\, \text{holiday}_{h,d} + \eta_{\text{year}(d)} \]
+        where \(t_d\) is the day of the year and the 5 holiday flags are Christmas, Thanksgiving Day, Thanksgiving week, New Year and Labor Day. In step 2, the weather adds
+        \[ +\; f(\Delta T_d) + \lambda_r \log(1 + \text{rain}_d) + \lambda_s \log(1 + \text{snow}_d) \]
+        where \(\Delta T_d\) is the temperature compared with its usual value for that date, with a curved term \(f\).
         It has 24 parameters with the calendar only and 28 with the weather. The noise level α is 0.094 with the calendar alone and 0.040 with the weather.
       </p>
 
