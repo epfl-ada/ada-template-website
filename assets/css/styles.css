@@ -57,6 +57,19 @@ body {
 .plot--small { max-width: 640px; margin-left: auto; margin-right: auto; }
 .plot--small img { aspect-ratio: 1380 / 810; object-fit: cover; object-position: top; }
 
+/* mission checklist inside a pinned note */
+.mission ul { list-style: none; padding-left: 0; }
+.mission li { position: relative; padding-left: 30px; margin-bottom: 14px; }
+.mission li::before {                       /* empty checkbox */
+  content: "☐"; position: absolute; left: 0; top: -2px;
+  font-size: 1.2rem; color: #C05212;
+}
+.mission.done li::before { content: "☑"; }  /* ticked version for the conclusion */
+.mission a { color: #13184b; text-decoration: none; border-bottom: 1px dashed #C05212; }
+.mission a:hover { color: #C05212; }
+.mission small { display: block; font-size: .75rem; color: #C05212; margin-top: 2px; }
+.mission .answer { display: block; margin-top: 4px; font-style: italic; }
+
 /* datasets presentation */
 /* carousel: arrows on the sides, cards in one horizontal row that snaps card by card */
 .carousel { display: flex; align-items: center; gap: 10px; }
@@ -302,8 +315,13 @@ body {
   font-family: 'Orbitron', sans-serif; font-size: .7rem;
 }
 .crew__list small { opacity: .6; font-size: .75rem; }
-.crew__link { display: block; margin-bottom: 8px; color: #fdfbf7; text-decoration: none; }
-.crew__link:hover { color: #C05212; }
+.crew__name,
+.crew__name:visited { color: #fdfbf7; text-decoration: none; }
+.crew__name:hover   { color: #fdfbf7; text-decoration: underline; }
+
+.crew__link,
+.crew__link:visited { display: block; margin-bottom: 8px; color: #fdfbf7; text-decoration: none; }
+.crew__link:hover   { text-decoration: underline; }
 
 
 
