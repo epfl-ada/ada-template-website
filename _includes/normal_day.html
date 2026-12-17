@@ -47,7 +47,7 @@
         numbers.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/normal_rhythm.html' | relative_url }}?v={{ site.time | date: '%s' }}"
-          height="420" loading="lazy" title="The rhythm of the city through the year, the week and the day"></iframe>
+          height="420" loading="lazy" title="The rhythm of the city through the year and the week"></iframe>
       </div>
       <p class="caption">Daily trips in 2022–2025. Through the year: the middle half of the days in each month. Through
         the week: typical trips on each weekday as a share of the week's average, on ordinary days (no holiday, school
@@ -181,7 +181,7 @@
 
         <p style="overflow-wrap: anywhere;">
           <strong>
-            Predicted daily trips = 7,440.48 + 730.27T − 122.36R − 579.56S
+            \[ \widehat{\text{trips}}_d = 7440.48 + 730.27\,T_d - 122.36\,R_d - 579.56\,S_d \]
           </strong>
         </p>
 
@@ -249,8 +249,7 @@
       </div>
       <p class="caption">Band: the range in which 95&nbsp;% of normal days should fall. Dotted line: expected trips.
         Blue: observed trips. Red crosses: days flagged by model A.</p>
-      <p>Over the four years, model A flags 9 days. What do these days have in common? The next screens look at the
-        weather.</p>
+      <p>Over the four years, model A flags 9 days. But the calendar is not the only thing that moves the pulse: if the model also knows the weather, do these flags become sharper? The next screens look at the weather.</p>
     </div>
   </div>
 

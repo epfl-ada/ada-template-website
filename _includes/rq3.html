@@ -5,8 +5,8 @@
 
   <!-- 1. the question -->
   <div class="section">
-    <p class="kicker">4 · Symptoms and causes</p>
-    <h2>Does each kind of event leave its own trace?</h2>
+    <p class="band">Research question 3 · Symptoms and causes<span class="code" aria-hidden="true">|||| ||| |||| || |||</span></p>
+    <h2 class="rq-title">Does each kind of event leave its own trace?</h2>
     <div class="panel">
       <p class="lead">In RQ2, most events were too quiet to be heard one day at a time. Here, we group the events by type. Each type of event is an illness, and the trace it leaves in the trips is its symptoms. Do different types of events leave different symptoms, and do events of the same type look alike?</p>
       <p>For every event, we compare the trips of its neighbourhood with a normal day of that neighbourhood, and read four kinds of symptoms: <b>when</b> people ride (time of day), <b>who</b> rides (members or casual riders, e-bikes), <b>how much</b> the trips rise, and <b>where</b> the change spreads. Then comes a blind test: we hide the type of an event and try to guess it from its symptoms alone.</p>
@@ -19,7 +19,7 @@
     <p class="kicker">Time of day</p>
     <h2>Every illness has its own heartbeat</h2>
     <div class="panel">
-      <p>Events move trips to other hours of the day. After a stadium concert, the share of the day's trips that start at 23:00 jumps from 2 % to almost 10 %: the whole crowd rides home at once. Outdoor games and festivals add a smaller evening peak. Races move trips to the morning (at 10:00, 11 % of the day's trips instead of 6 %), and parades a little to midday. Indoor games and club concerts barely change the rhythm.</p>
+      <p>Some events shift the hours when people ride. After a stadium concert, the share of the day's trips that start at 23:00 jumps from 2 % to almost 10 %: the whole crowd rides home at once. Outdoor games and festivals add a smaller evening peak. Races move trips to the morning (at 10:00, 11 % of the day's trips instead of 6 %), and parades a little to midday. Indoor games and club concerts barely change the rhythm.</p>
       <p class="hint">Choose a type of event in the menu.</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/rq3_heartbeat.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="400" loading="lazy" title="Share of the day's trips per hour, event days vs normal days"></iframe>
@@ -41,7 +41,7 @@
   <!-- 3. who -->
   <div class="section">
     <p class="kicker">Members vs casual riders</p>
-    <h2>Who catches it</h2>
+    <h2>Which blood type reacts?</h2>
     <div class="panel">
       <p>Remember the two blood types: members mostly ride to work, casual riders ride for pleasure. At events with a crowd outdoors, casual riders react much more than members. After a stadium concert, their trips rise 40 % above the expected level, against 20 % for members; on race days, +99 % against +30 %. At festivals and indoor events, neither group reacts much.</p>
       <div class="figure">
@@ -75,6 +75,7 @@
         <iframe src="{{ '/assets/plots/rq3_symptoms.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="420" loading="lazy" title="The symptoms of each type of event"></iframe>
       </div>
       <p class="caption">Median change per type. Red: above a normal day, blue: below, dark: within normal variation. Time of day, casual riders and e-bikes in points of the day's trips; size in units of normal variation; last three columns in % above the expected trips.</p>
+      <p class="families"><b>Street events:</b> races, parades · <b>Open-air stadium events:</b> stadium concerts, outdoor games · <b>Indoor events:</b> indoor games, club concerts · <b>Atypical:</b> festivals</p>
 
       <h3 class="signs-title">Asymptomatic and atypical cases</h3>
       <div class="signs compact">
