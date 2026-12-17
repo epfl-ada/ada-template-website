@@ -54,7 +54,8 @@ bubbles-datastory/
 │       ├── intro/
 │       ├── detection/
 │       ├── comparison/
-│       └── market/
+│       ├── market/
+│       └── ml/
 ├── index.html           # the datastory itself 
 ├── Gemfile              # Ruby dependencies for Jekyll
 ├── Gemfile.lock
