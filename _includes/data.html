@@ -19,8 +19,8 @@
       <div class="body-img">
         <img src="{{ '/assets/img/body.jpg' | relative_url }}" alt="Translucent human body">
         <!-- organ positions in % of the image (x, y) -->
-        <button class="dot" data-organ="brain" style="left:50%; top:6%" aria-label="Brain"><span>Brain</span></button>
-        <button class="dot" data-organ="eyes" style="left:50%; top:10.5%" aria-label="Eyes"><span>Eyes</span></button>
+        <button class="dot" data-organ="brain" style="left:50%; top:3.2%" aria-label="Brain"><span>Brain</span></button>
+        <button class="dot" data-organ="eyes" style="left:50%; top:6.9%" aria-label="Eyes"><span>Eyes</span></button>
         <button class="dot" data-organ="blood" style="left:52.5%; top:24%" aria-label="Blood"><span>Blood</span></button>
         <button class="dot right" data-organ="kidneys" style="left:50%; top:34%" aria-label="Kidneys"><span>Kidneys</span></button>
         <button class="dot right" data-organ="vessels" style="left:75%; top:42%" aria-label="Blood vessels"><span>Vessels</span></button>
@@ -109,7 +109,7 @@
     <h2>X-ray: 37 neighbourhoods</h2>
     <div class="panel">
       <p class="lead">Chicago has 77 community areas, but they are very unequal: from 0 to 2,775 trips a day. In a quiet area, a few trips more or less already look like a big change, so we would only hear noise.</p>
-      <p>To hear every part of the city, we grouped quiet neighbouring areas into larger cells. Each cell must have at least 20 trips on 90 % of days from April to October. We set the rule on these months because in winter almost the whole city is quiet: asking for 20 trips in January would merge Chicago into a few huge cells and lose where things happen. Busy areas stay alone, quiet ones are grouped: 37 cells.</p>
+      <p>To hear every part of the city, we grouped quiet neighbouring areas into larger cells. Each cell must have at least 20 trips on 90 % of days from April to October. We set the rule on these months because in winter almost the whole city is quiet: asking for 20 trips in January would merge Chicago into a few huge cells and lose where things happen. Busy areas stay alone, and quiet ones are grouped together, which gives 37 cells.</p>
       <p>We also count trips per day, not per hour. Per hour, the city is almost silent: in the 77 areas, 92 % of area-hours have fewer than 20 trips. Per day it is better, but 62 % of area-days are still below 20, which is why quiet areas had to be merged. After merging, 85 % of cell-days have at least 20 trips (38 % with the 77 areas).</p>
 
       <p class="hint">Drag the handle to compare the city before and after merging.</p>
@@ -132,7 +132,6 @@
       </div>
       <p class="caption">Bright = at least 20 trips on 90 % of warm days. With 77 areas, only 25 reach this level; once quiet areas are merged, 33 of 37 cells do.</p>
     </div>
-    <p class="lead muted">One last page of the file before the examination: the patient's medical history.</p>
   </div>
 
 </section>

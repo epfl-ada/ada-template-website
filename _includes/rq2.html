@@ -4,8 +4,8 @@
 
   <!-- 1. listening to every day -->
   <div class="section">
-    <p class="kicker">3 · Anomaly detection</p>
-    <h2>When the rhythm breaks</h2>
+    <p class="kicker">3 · Abnormal findings</p>
+    <h2>Which days break the rhythm, and why?</h2>
     <div class="panel">
       <p>For each of the 37 neighbourhoods, the model of a normal day from RQ1 tells us how many trips to expect. Now we listen for the days that don't fit.</p>
       <p>We listened to every neighbourhood, every day of 2022–2025: 54,057 days in total. Only 96 beat differently: 55 with far more trips than expected, 41 with far fewer.</p>
@@ -34,7 +34,7 @@
     <h2>The diagnosis</h2>
     <div class="panel">
       <p>For each irregular day, we looked for a cause on the same day and in the same place: an event (a game, a festival, a race…), a holiday, or a storm.</p>
-      <p class="hint">Hover a square to read its diagnosis.</p>
+      <p class="hint">Hover over a square to read its diagnosis.</p>
       <div class="figure triage">
         <iframe src="{{ '/assets/plots/rq2_triage.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="360" loading="lazy" title="The 96 irregular days sorted by cause"></iframe>
         <button class="replay" type="button">Mix again</button>
@@ -81,18 +81,14 @@
     </div>
   </div>
 
-  <!-- 4. members vs casual riders -->
+  <!-- 4. members vs casual riders (short: the details per type are in RQ3) -->
   <div class="section">
     <p class="kicker">Members vs casual riders</p>
-    <h2>Two blood types, two reactions</h2>
+    <h2>Two blood types</h2>
     <div class="panel">
-      <p>Members and casual riders don't react the same way. Members mostly ride to work: their trips follow the city's routine, so events change them only a little. Casual riders ride for pleasure: they come out for festivals and games, and react about twice as strongly. When a storm hits, everyone stays home.</p>
-      <div class="figure">
-        <iframe src="{{ '/assets/plots/rq2_riders.html' | relative_url }}?v={{ site.time | date: '%s' }}" height="390" loading="lazy" title="Members vs casual riders"></iframe>
-      </div>
-      <p class="caption">Casual riders follow celebrations; storms stop everyone.</p>
+      <p>Bike-share has two blood types. Members mostly ride to work, casual riders ride for pleasure. When we model them separately, their irregular days are not the same: members' are mostly drops (storms, holidays), while casual riders' are mostly rises (events, holidays). Casual riders also react about twice as strongly to events. How each kind of event affects them is the next doctors' question.</p>
     </div>
-    <p class="lead muted">In short, bikes hear the big shocks well — storms, major festivals — but most of the city's events are too quiet for one day in one neighbourhood. Does each kind of event leave its own trace? That is what our next doctors examine.</p>
+    <p class="takeaway">Bikes hear the big shocks well — storms, major festivals — but most of the city's events are too quiet for one day in one neighbourhood. Taken together, though, events of the same kind may still leave a trace: that is what our next doctors examine.</p>
   </div>
 
 </section>
