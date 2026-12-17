@@ -1,6 +1,10 @@
 # Back to the Future of Bubbles - Data Story
 
-## Set up 
+This is the repository with the source code of the website for the EPFL CS-401 Applied Data Analysis semester project.
+
+You can visit the datastory [here](https://acolnot.github.io/bubbles-datastory/).
+
+## Set up for contributors
 
 ### 1. Prerequisites
 
@@ -28,29 +32,32 @@ Local Address:
 http://127.0.0.1:4000/
 ```
 
-## Project Structure
+## Project structure
 
 ```
 bubbles-datastory/
+├── _config.yml          # Jekyll site settings (title, theme, base URL)
+├── _includes/
+│   └── fig.html         # reusable figure block: image + caption
 ├── _layouts/
-│   ├── default.html        # Provided layout
-│   ├── full.html           # Provided layout
-│   └── bttf.html           # Custom Back to the Future layout
-├── _site/
-├── .sass-cache/
+│   └── bttf.html        # custom page layout
 ├── assets/
 │   ├── css/
-│   │   └── styles.css
-│   ├── img/
-│   │   └── icon.png
-│   └── js/
-│       └── scale.fix.js
-├── _config.yml             # Site configuration
-├── .gitignore
-├── Gemfile                 # Ruby dependencies
+│   │   └── styles.css   # all site styling (palette, components, timeline)
+│   ├── img/             # static images
+│   ├── js/
+│   │   ├── carousel.js  # arrows to browse card carousels
+│   │   ├── crew.js      # opens/closes the crew pull-out tab
+│   │   ├── plots.js     # loads interactive Plotly figures
+│   │   └── timeline.js  # sticky chapter bar and era timeline
+│   └── plots/           # figures exported from the analysis repo
+│       ├── intro/
+│       ├── detection/
+│       ├── comparison/
+│       └── market/
+├── index.html           # the datastory itself 
+├── Gemfile              # Ruby dependencies for Jekyll
 ├── Gemfile.lock
-├── README.md               
 ├── LICENSE
-├── index.md                # Homepage
-└── theory.md               # Bubbles mathematics
+└── README.md
 ```
