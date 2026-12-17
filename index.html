@@ -98,7 +98,7 @@ layout: bttf
 
         <p>This detector needs fuel, we will need data to be able to interpret what has been happening these past four decades!</p>
 
-        <p>Thankfully I have already done my reasearch and we will be using the following datasets:</p>
+        <p>Thankfully I have already done our research and we will be using the following datasets:</p>
 
   
         <div class="carousel">
@@ -147,7 +147,7 @@ layout: bttf
 
         <ol class="roadmap">
           <li><strong>1 - Estimate F</strong><span>Residual Income Model: book value plus the extra profits a company makes above what investors require.</span></li>
-          <li><strong>2 - Measure the gap</strong><span>$G_t = P_t / F_t - 1$. A price 50% above $F$ means a gap of 50%.</li>
+          <li><strong>2 - Measure the gap</strong><span>We express the gap as a share of the price, $g_t = 1 - \widehat F_t/P_t$. For a \$100 share with an estimated value of \$30, the gap is 70%.</span></li>
           <li><strong>3 - Flag episodes</strong><span>Look for a price above $F$ and a valuation ratio unusually high for the stock's own recent history. Keep stretches of at least three consecutive weeks.</span></li>
         </ol>
 
@@ -250,12 +250,12 @@ layout: bttf
         <h3>1984 - Manufacturing gets ahead of itself</h3>
 
           {% include fig.html src="/assets/plots/comparison/appendix-case-early-manufacturing.png"
-            alt="Manufacturing group, 1984 to 1987: market value vs estimated value, median gap and active companies"
+            alt="Manufacturing group, 1984 to 1985: market value vs estimated value, median gap and active companies"
             caption="" %}
 
           <p class="era-fact"><span>118</span>companies above our estimate in the same week</p>
 
-          <p>Incredible! Here is our first bubble, it lasted about 6 months, 
+          <p>Incredible! Here is our first bubble, it lasted about 22 months,
             during which the companies were trading above our fundamental value estimate for a combined \$11.37 billion.</p>
 
           <p>It makes perfect sense that this period led to a manufacturing bubble, indeed it was the early beginning of 
@@ -288,9 +288,9 @@ layout: bttf
             alt="Services group I-063 around the March 2000 peak, led by Oracle"
             caption="" %}
 
-          <p>Hold on tight we're arriving to the peak of the bubble! In the week of March 6th 2000, the gap had grown to $336 billion.</p>
+          <p>Hold on tight we're arriving to the peak of the bubble! In the week of March 6th 2000, the gap had grown to $336.75 billion.</p>
 
-          <p> And you know what that tells us kid? That our detector seems to work.</p>
+          <p> And you know what that tells us? That our detector seems to work.</p>
 
           <p>This detected bubble perfectly matches historical data! Indeed on March 10th the NASDAQ composite hit its all-time high of 5,048.62!</p>
 
@@ -343,7 +343,7 @@ layout: bttf
             <p>Well, let me tell you something surprising, in 2014 a manufacturing bubble formed yet again (as you can see below).</p>
 
             <p>And here are the two biggest contributors: Micron a chipmaker and Vertex, a drugmaker. 
-              This teaches us something new, a sector specific bubble can be extremely broad in terms of businesses invovled.</p>
+              This teaches us something new, a sector specific bubble can be extremely broad in terms of businesses involved.</p>
 
             {% include fig.html src="/assets/plots/comparison/appendix-case-manufacturing-2014.png" 
             alt="Manufacturing group D-122, 2014" 
@@ -358,7 +358,7 @@ layout: bttf
 
             <p class="era-fact"><span>90%</span>of a $1.32 trillion gap by Microsoft & Alphabet alone</p>
 
-            <p>Again! Only a couple of company represent most of the bubble, history does seem to repeat in some kind of way...</p>
+            <p>Again! Only a couple of companies represent most of the bubble, history does seem to repeat in some kind of way...</p>
       </section>
 
       <section id="trip-2020" class="era" data-year="2020">
@@ -395,11 +395,11 @@ layout: bttf
 
           <p>Phew, what a trip! Forty years of bubbles, from Intel in 1984 to Nvidia in 2024.</p>
 
-          <p>But this is only showing us snapshots of singular bubbles across time, and we we wouldn't be true ADA scientists 
+          <p>But this is only showing us snapshots of singular bubbles across time, and we wouldn't be true ADA scientists
             if we simply drew conclusions from these examples.
           </p>
 
-          <p>This means we need to formally compare the bubbles kid!</p>
+          <p>This means we need to formally compare the bubbles!</p>
 
       </section>
   </section>
@@ -465,8 +465,8 @@ layout: bttf
         It crashes to \$60: that's a 40% loss, and yet it's still worth twice our estimate.
       </p>
 
-      <p>So what is a burst exactly? Thankfully my friends <a href="https://www.sciencedirect.com/science/article/pii/S0304405X1830254X">Greenwood, Shleifer and You</a>
-        already defined it for us.</p>
+      <p>So what is a burst exactly? We adapt the 40% threshold from <a href="https://www.sciencedirect.com/science/article/pii/S0304405X1830254X">Greenwood, Shleifer and You</a>
+        to individual stocks.</p>
         <p>According to their research, a burst is a fall of at least 40% from the episode's daily price peak. 
           After the gap peaks, we count it as closed the first time the stock ends a week at or below our fundamental value estimate.
       </p>
@@ -483,10 +483,9 @@ layout: bttf
         <div><span>1.9%</span>quietly deflated without a burst</div>
       </div>
 
-      <p>Well we're learning something new here: a bubble that bursts is not a bubble that's gone: 
-        most crashes leave the stock still expensive. 
-        But bubbles do almost always burst, the gap never gently goes back down.
-      </p>
+      <p>Well we're learning something new here. Of the 7,836 bursts with known closure status, 5,781 (73.8%) had no recorded closure in the valuation window.</p>
+
+      <p>Counting all 16,423 episodes with known price outcomes, 9,627 burst (58.6%).</p>
 
       <p>But we have a long time series so let's check if some things change over time.</p>
 
@@ -772,7 +771,7 @@ layout: bttf
     
     <p>However what this tells us is that in order to find cycles, we first need to remove the overall trend $T_t$!</p>
 
-    <p>Thankfully, my good friends <a href="https://en.wikipedia.org/wiki/Hodrick–Prescott_filter">Hodrick & Prescott</a>
+    <p>Thankfully, our good friends <a href="https://en.wikipedia.org/wiki/Hodrick–Prescott_filter">Hodrick & Prescott</a>
        built a filter for exactly this: it draws the smoothest possible line that still follows the market. 
       That line is the trend $T_t$, and whatever is left over is the swing $S_t$.
     </p>
@@ -808,7 +807,7 @@ layout: bttf
     </div>
 
     <p>So now we have removed the trend from the market and are left with the swings, 
-      we will once again need to use some of my tools to explore them:
+      we will once again need to use some of our tools to explore them:
      </p>
 
     <ol class="roadmap">
@@ -839,14 +838,14 @@ layout: bttf
         <li>$t$: week number, $N \approx 2{,}400$ weeks</li>
         <li>$f$: frequency (cycles per week), so the wave length is $1/f$ weeks</li>
       </ul>
-      <p>The power of each frequency is $P(f) = |X(f)|^2 / N$. The powers of all the waves add up to the
-        variance of the swings, so $P(f) / \sum P$ is the share of the swinging carried by that wave.
+      <p>The power of each frequency is $P(f) = |X(f)|^2 / N$. We divide by the sum over positive frequencies
+        to get the share of spectral power carried by each wave, $P(f)/\sum P$.
         The plot of all these shares is the periodogram.</p>
     </details>
     
     <div class="pinned">
-      We only look for cycles between 1.5 and 15 years: shorter ones are noise,
-      and longer ones wouldn't repeat enough times in our 45 years of data.
+      We only look for cycles between 1.5 and 15 years: shorter ones can reflect short-term noise,
+      and longer ones wouldn't repeat enough times in our 46 years of data.
     </div>
 
     <p>Now enough talking, let's get to plotting!</p>
@@ -855,7 +854,7 @@ layout: bttf
       <img src="{{ '/assets/plots/market/periodogram.png' | relative_url }}"
           alt="Periodogram of the swings, 1980–2025">
       <figcaption><strong>Periodogram of $S_t$: share $P(f)/\sum P$ per period $1/f$.</strong>
-        In the 1.5–15 y band, peaks at 6.6 y (≈ 17%) and 3.6 y (≈ 16%) carry about a third of the variance.</figcaption>
+        In the 1.5–15 y band, peaks at 6.6 y (≈ 17%) and 3.6 y (≈ 16%) carry about a third of total spectral power.</figcaption>
     </figure>
 
     <p>Well... Do you understand what this plot is telling us ? </p>
@@ -871,7 +870,7 @@ layout: bttf
     <figure class="plot">
       <img src="{{ '/assets/plots/market/wave_overlay.png' | relative_url }}"
           alt="Overlay of the swings with a 6.6-year sine wave">
-      <figcaption><strong>$S_t$ vs its $k = 7$ Fourier component (period $N/k \approx 6.6$ y).</strong>
+      <figcaption><strong>$S_t$ vs its $k = 7$ Fourier component (period $N/(52k) \approx 6.6$ y).</strong>
         The wave's amplitude (~0.09) is far below the swings' extremes (+0.8, -0.58).</figcaption>
     </figure>
 
@@ -953,7 +952,7 @@ layout: bttf
       If $P$ is within 2% of the trend line, we call the week <span class="tag tag-neutral">Neutral</span>, 
       so that small (and probably meaningless) moves don't count as a real change of mood.
     </p>
-    <p>Enough theory, let's see what the NASDAQ's mood looked like over the last 45 years:</p>
+    <p>Enough theory, let's see what the NASDAQ's mood looked like over the last 46 years:</p>
     <figure class="plot">
       <img src="{{ '/assets/plots/market/rule_states.png' | relative_url }}"
           alt="NASDAQ index level with trend line and market states">
@@ -987,7 +986,7 @@ layout: bttf
           <span class="week week--next">?<small>next week</small></span>
         </div>
 
-        <p class="game__rule"><strong>The one rule:</strong> only the preivous week's mood counts, everything before is forgotten.</p>
+        <p class="game__rule"><strong>The one rule:</strong> only the previous week's mood counts, everything before is forgotten.</p>
         <p class="game__name">🐟 this kind of goldfish memory has a name: <strong>Markov chain</strong> 🐟</p>
       </div>
 
@@ -1121,7 +1120,7 @@ layout: bttf
       <figcaption></figcaption>
     </figure>
 
-    <p>Pretty impressive, right? Without ever being told what a crash is, the model found all the big storms of the last 45 years by itself: 
+    <p>Pretty impressive, right? Without ever being told what a crash is, the model picked up several big storms of the last 46 years by itself:
       the 1987 crash, the 1998 LTCM crisis, the dot-com burst, the 2008 financial crisis and the COVID crash of 2020.
     </p>
     <p>The bottom panel shows how sure the model is about each regime, week by week, and most of the time it's very confident.</p>
@@ -1337,7 +1336,7 @@ layout: bttf
       And calm weeks are mostly rising weeks. Keep that idea in mind, we'll come back to it in a second.
     </p>
     
-    <p>Alright so now we have a clearer pictur of our findings, they fall into three groups:</p>
+    <p>Alright so now we have a clearer picture of our findings.</p>
 
     <div class="data-cards">
       <div class="data-card"><strong>Rock solid</strong>
@@ -1353,7 +1352,7 @@ layout: bttf
     <h4>So, does history rhyme?</h4>
 
       <p>At the start of this part, we wanted to know how the NASDAQ moves through cycles and moods. 
-        After 45 years of weekly data, fake markets and a few disappointments, here's what we can say:
+        After 46 years of weekly data, fake markets and a few disappointments, here's what we can say:
       </p>
       <ol class="roadmap">
         <li><strong>Rhythm</strong><span>No clock. Booms and slumps come and go, but never on a schedule: our cycles are no stronger than in random markets.</span></li>
@@ -1361,7 +1360,7 @@ layout: bttf
         <li><strong>Is it real?</strong><span>The memory of size. The market remembers how nervous it is, not where it's going: calm follows calm, storms follow storms.</span></li>
       </ol>
 
-      <p>A model that knew nothing about crashes even found the big crises of the last 45 years on its own.</p>
+      <p>A model that knew nothing about crashes even found the big crises of the last 46 years on its own.</p>
 
       <blockquote>History doesn't repeat itself, but it often rhymes. (Mark Twain)</blockquote>
 
@@ -1492,13 +1491,18 @@ layout: bttf
       <table class="versus">
         <thead><tr><th></th><th>Our machine</th><th>52-week high alone</th></tr></thead>
         <tbody>
-          <tr><td>AUC</td><td class="big">0.79</td><td class="weak">0.75</td></tr>
-          <tr><td>Starts in the top 5%, vs random</td><td class="big">×8</td><td class="weak">×3.8</td></tr>
-          <tr><td>Starts detected</td><td class="big">47%</td><td class="weak">19%</td></tr>
+          <tr><td>AUC</td><td class="big">0.805</td><td class="weak">0.75</td></tr>
+          <tr><td>Starts in the top 5%, vs random</td><td class="big">×9.2</td><td class="weak">×3.8</td></tr>
+          <tr><td>Starts detected</td><td class="big">46.2%</td><td class="weak">19.1%</td></tr>
         </tbody>
       </table>
 
       <p>Our model clearly beats the best single variable. However, it has a precision of only 15%.</p>
+
+      <div class="pinned">
+        <strong>Why so many false alarms?</strong>
+        <p>Only 5,986 of the 368,246 test stock-weeks precede a start (1.63%). They correspond to 407 distinct starts. Even a perfect ranking could fill just 5,986 of the 18,412 slots with positives, so <strong>precision cannot exceed 32.51% at this fixed 5% cutoff</strong>.</p>
+      </div>
 
     <hr class="divider">
 
@@ -1536,7 +1540,7 @@ layout: bttf
 
       <div class="stats">
         <div><span>~0.90</span>AUC at 4 weeks</div>
-        <div><span>~0.75</span>AUC at 52 weeks, still better than chance</div>
+        <div><span>~0.73</span>AUC at 52 weeks, still better than chance</div>
       </div>
 
       <p>The closer the destination, the better our machine performs. The further we travel, the foggier it gets.</p>
@@ -1547,7 +1551,7 @@ layout: bttf
 
     <h3>What do we do with our machine?</h3>
 
-      <p>Well we've seen that it detects about half of the starts, but has many false alarms. So should you use it to travel to the future and bet on stocka ?</p>
+      <p>Well we've seen that it detects about 46.2% of the starts, but has many false alarms. So should you use it to travel to the future and bet on stocka ?</p>
       
       <p>Sadly no...</p>
 
@@ -1560,6 +1564,8 @@ layout: bttf
           <li>The market tells us when starts are more frequent, but not which stock will start one.</li>
         </ul>
       </div>
+
+      <p>As a next step, we could compare class-weighted training with our current sampling method and test shorter alert lists on later years. Better ranking can bring us closer to the precision ceiling. Flagging fewer rows raises the ceiling itself.</p>
 
   </section>
 
