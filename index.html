@@ -1440,13 +1440,15 @@ layout: bttf
         alt="Distance to the 52-week high is prominent in both feature importance measures"
         caption="<strong>What the machine uses.</strong> Stock features are navy and market features orange. Related returns can share importance." %}
 
-      <p>Distance to the yearly high, volatility, past returns and size carry much of the signal. On the test period the stock-only model scored 0.805 AUC versus 0.790 with market conditions included.</p>
+      <p>Our strongest clue is the distance to the 52-week high. It tells us how far a stock’s price is below its highest weekly close over the past year. A distance of 0% means the stock is at that high. Volatility, past returns and size also carry much of the signal. On the test period the stock-only model scored 0.805 AUC versus 0.790 with market conditions included.</p>
 
     <hr class="divider">
 
     <h3>The test flight</h3>
 
-      <p>Let’s travel to 2023–25. Can XGBoost using both stock and market features beat a simple rule that ranks stocks by how close they are to their 52-week high?</p>
+      <p>Now here comes the big moment! Let’s fly our machine to 2023–25.</p>
+
+      <p>Can XGBoost with both stock and market features beat a simple baseline that uses our strongest clue alone? Each week, the baseline ranks stocks by how close they are to their 52-week high. For both methods, we pool the scores across the entire test period and flag the top 5%.</p>
 
       {% include fig.html src="/assets/plots/ml/test_flight.png"
         alt="The pooled top 5% captures 2,327 positive stock-weeks for XGBoost and 1,142 for the baseline"
