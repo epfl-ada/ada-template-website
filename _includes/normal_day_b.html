@@ -6,7 +6,7 @@
     <h2>Does the weather sharpen the pulse?</h2>
     <div class="panel">
       <p class="lead">Does model B hear the pulse better than model A? We compare them on the same days.</p>
-      <p><strong>Model B</strong> is model A plus three weather signals: how far the temperature is from the usual for that date, the rain and the snow. Each degree warmer than usual brings about 4&nbsp;% more trips. Rain removes trips (roughly 28&nbsp;% fewer with 10&nbsp;mm), and snow removes more (roughly a third fewer with 5&nbsp;cm). <!-- CHECK the units of precipitation_sum (mm) and snowfall_sum (cm) in the weather file before publishing these two figures. --> Wind was tested and did not improve the predictions, so it stays out.</p>
+      <p><strong>Model B</strong> is model A plus three weather signals: how far the temperature is from the usual for that date, the rain and the snow. Each degree warmer than usual brings about 4&nbsp;% more trips. Rain removes trips (roughly 28&nbsp;% fewer with 10&nbsp;mm), and snow removes more (roughly a third fewer with 5&nbsp;cm). Wind was tested and did not improve the predictions, so it stays out.</p>
       <p class="hint">Start on 2024 with model A: three days in January are flagged. Then click "Model B".</p>
       <div class="figure">
         <iframe src="{{ '/assets/plots/normal_model.html' | relative_url }}?year=2024&model=A&v={{ site.time | date: '%s' }}" height="460" loading="lazy" title="Observed and expected trips with their normal range, model A and model B"></iframe>
